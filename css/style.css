@@ -1,0 +1,24 @@
+
+/* ========================================= */
+/* 1. ORDEN DE CAPAS */
+/* ========================================= */
+
+@layer theme, base, components, utilities;
+
+
+/* ========================================= */
+/* 2. MODO OSCURO */
+/* ========================================= */
+
+.dark {
+    --color-azulclaro: #54749A;
+    --color-azuloscuro: #C8D2DC;
+    --color-blanco: #1C1C1C ;
+    --color-negro: #E2DCD7;
+    --color-detalleoscuro: #E8D4D3;
+    --color-detalleclaro: #5C4747;
+    --color-hovernegro: #5C4747;
+    --color-hoverblanco: #E8D4D3;
+
+    color-scheme: dark;
+}
