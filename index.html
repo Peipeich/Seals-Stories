@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seals & Stories</title>
+
+    <!-- FAVICON -->
+    <link href="" rel="icon" type="image/x-icon">
+
+    <!-- LIBRERÍAS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" rel="stylesheet">
+
+    <!-- CSS PROPIO -->
+    <link href="css/styles.css" rel="stylesheet">
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- VARIABLES Y TEMA -->
+    <style type="text/tailwindcss">
+
+        @custom-variant dark (&:where(.dark, .dark *));
+
+        @theme static {
+
+            /* COLORES */
+            --color-azulclaro: #C8D2DC;
+            --color-azuloscuro: #54749A;
+            --color-blanco: #E2DCD7;
+            --color-negro: #1C1C1C;
+            --color-detalleoscuro: #5C4747;
+            --color-detalleclaro: #E8D4D3;
+            --color-hovernegro: #1C1C1C;
+            --color-hoverblanco: #E2DCD7;
+
+            /* FUENTES */
+            --font-mona: "Mona Sans", sans-serif;
+            --font-labrada: "Labrada", serif;
+        }
+
+    </style>
+
+</head>
+
+
+<body class="m-0 w-full overflow-hidden bg-azulclaro font-mona">
+
+
+    <!-- =====================================
+       LOADER
+  ====================================== -->
+
+  <section
+    id="loader"
+    class="fixed inset-0 z-[9999] h-dvh w-full overflow-hidden bg-blanco will-change-transform"
+  >
+
+    <!-- Agua -->
+    <canvas
+      id="waterCanvas"
+      class="absolute inset-0 h-full w-full"
+    ></canvas>
+
+    <!-- Fallback -->
+    <div
+      id="waterFallback"
+      class="absolute bottom-0 left-0 hidden h-0 w-full bg--azulclaro]"
+    ></div>
+
+    <!-- Indicación -->
+    <div
+      id="loaderInfo"
+      class="absolute bottom-[3%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-azuloscuro opacity-0 transition-opacity duration-700"
+    >
+
+      <span class="font-mona text-xs tracking-[0.2em]">
+        SCROLL TO CONTINUE
+      </span>
+
+      <span class="animate-bounce text-2xl font-light">
+        ↓
+      </span>
+
+    </div>
+
+    <!-- Porcentaje -->
+    <div
+      class="absolute bottom-8 right-8 z-10 font-[var(--font-mona)] text-sm tracking-wider text-azuloscuro"
+    >
+      <span id="percentage">0</span>%
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       HOME
+  ====================================== -->
+
+  <main
+    id="home"
+    class="min-h-screen bg-blanco"
+  >
+
+    <!-- EJEMPLO: sustituye por tu contenido real -->
+    <section class="flex min-h-screen items-center justify-center px-8">
+
+      <h1 class="font-[var(--font-labrada)] text-center text-6xl text-negro">
+        Seals & Stories
+      </h1>
+
+    </section>
+
+  </main>
+
+
+    <!-- ====================================== -->
+    <!-- SCRIPTS -->
+    <!-- ====================================== -->
+
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- SLICK CAROUSEL -->
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <!-- AOS ANIMATIONS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- FEATHER ICONS -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <script>
+        feather.replace();
+    </script>
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+
+    <!-- Lenis: smooth scroll -->
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+
+    <!-- JAVASCRIPT PROPIO -->
+    <script src="js/carga.js"></script>
+     <script src="js/script.js"></script>
+
+</body>
+</html>
