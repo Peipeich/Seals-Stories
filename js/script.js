@@ -1,49 +1,64 @@
 
-    // ======================================
-    // 1. MODO OSCURO
-    // ======================================
+/* =========================================
+   LENIS
+========================================= */
 
-    const raiz = $('html');
-    const botonTema = $('#boton-tema');
+const lenis = new Lenis({
+  autoRaf: true,
+  smoothWheel: true,
+  lerp: 0.08,
+  wheelMultiplier: 1
+});
 
-    if (localStorage.getItem('tema') === 'oscuro') {
-        raiz.addClass('dark');
-    }
+// Mientras está el loader, Lenis permanece parado.
+lenis.stop();
 
-    function actualizarTema() {
 
-        const oscuro = raiz.hasClass('dark');
+/* =========================================
+   MODO OSCURO
+========================================= */
 
-        botonTema.html(
-            oscuro
-                ? '<i data-feather="moon"></i>'
-                : '<i data-feather="sun"></i>'
-        );
+const raiz = $('html');
+const botonTema = $('#boton-tema');
 
-        botonTema.attr('aria-pressed', oscuro);
+if (localStorage.getItem('tema') === 'oscuro') {
+  raiz.addClass('dark');
+}
 
-        if (typeof feather !== 'undefined') {
-            feather.replace();
-        }
-    }
+function actualizarTema() {
 
-    if (botonTema.length) {
+  const oscuro = raiz.hasClass('dark');
 
-        actualizarTema();
+  botonTema.html(
+    oscuro
+      ? '<i data-feather="moon"></i>'
+      : '<i data-feather="sun"></i>'
+  );
 
-        botonTema.on('click', function () {
+  botonTema.attr('aria-pressed', oscuro);
 
-            raiz.toggleClass('dark');
+  if (typeof feather !== 'undefined') {
+    feather.replace();
+  }
+}
 
-            const oscuro = raiz.hasClass('dark');
+if (botonTema.length) {
 
-            localStorage.setItem(
-                'tema',
-                oscuro ? 'oscuro' : 'claro'
-            );
+  actualizarTema();
 
-            actualizarTema();
+  botonTema.on('click', function () {
 
-        });
+    raiz.toggleClass('dark');
 
-    }
+    const oscuro = raiz.hasClass('dark');
+
+    localStorage.setItem(
+      'tema',
+      oscuro ? 'oscuro' : 'claro'
+    );
+
+    actualizarTema();
+
+  });
+}
+
