@@ -79,21 +79,14 @@ body {
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }
-
-  .enlace-texto {
-    display: inline-block;
-    padding-bottom: 2px;
-    background-image: linear-gradient(currentColor, currentColor);
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 2px;
-    transition: background-size 0.3s ease;
+  
+    .enlace-texto {
+    transition: color 0.2s ease;
   }
   .enlace-texto:hover,
   .enlace-texto:focus-visible {
-    background-size: 100% 2px;
+    color: var(--color-detalleoscuro);
   }
-
   .enlace-logo {
     transition: opacity 0.2s ease;
   }
