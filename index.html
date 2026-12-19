@@ -97,6 +97,64 @@
 
   </section>
 
+  <!-- =====================================
+     NAV
+====================================== -->
+
+<header class="absolute inset-x-0 top-0 z-50 font-mona text-negro">
+
+  <div class="flex items-center justify-between bg-blanco px-6 py-4 md:px-8 xl:px-[5%]">
+  
+    <a href="index.html" class="enlace-nav enlace-logo absolute left-1/2 z-10 -translate-x-1/2 md:hidden" aria-label="Inicio">
+      <span class="block h-12 w-10 border border-azuloscuro"></span>
+    </a>
+  
+    <button
+      id="boton-menu"
+      type="button"
+      class="group enlace-nav relative z-10 ml-auto md:hidden"
+      aria-expanded="false"
+      aria-controls="menu"
+      aria-label="Abrir o cerrar el menú"
+    >
+      <i data-feather="menu" class="group-aria-expanded:hidden"></i>
+      <i data-feather="x" class="hidden group-aria-expanded:block"></i>
+    </button>
+  
+    <nav
+      id="menu"
+      aria-label="Principal"
+      data-abierto="false"
+            class="invisible fixed inset-0 translate-x-full grid grid-cols-2 grid-rows-[auto_1fr] gap-y-6 bg-azulclaro px-6 pt-24 pb-10 transition-[translate,visibility] duration-500 ease-out motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:translate-x-0 md:visible md:static md:flex md:flex-1 md:translate-x-0 md:items-center md:justify-between md:gap-6 md:bg-transparent md:p-0 md:transition-none"
+    >
+  
+      <button type="button" class="btn-claro enlace-nav col-start-1 row-start-1 justify-self-start" aria-label="Modo claro" aria-pressed="true">
+        <i data-feather="sun"></i>
+      </button>
+  
+      <ul class="col-span-2 row-start-2 flex flex-col justify-evenly text-3xl uppercase text-detalleoscuro md:flex-1 md:flex-row md:items-center md:justify-evenly md:text-lg md:lowercase md:text-negro xl:text-2xl">
+        <li class="pl-8 md:hidden"><a href="index.html" class="enlace-nav enlace-texto">Home</a></li>
+        <li class="self-end pr-2 md:translate-y-1 md:self-auto md:pr-0"><a href="aboutus.html" class="enlace-nav enlace-texto">About us</a></li>
+        <li class="md:translate-y-3 md:text-center"><a href="#" class="enlace-nav enlace-texto">Nuestros<br>animales</a></li>
+        <li class="hidden md:block">
+          <a href="index.html" class="enlace-nav enlace-logo" aria-label="Inicio">
+            <span class="block h-14 w-12 border border-azuloscuro"></span>
+          </a>
+        </li>
+        <li class="self-end pr-12 md:translate-y-2 md:self-auto md:pr-0"><a href="#" class="enlace-nav enlace-texto">Info</a></li>
+        <li class="pl-8 md:-translate-y-3 md:pl-0"><a href="#contacto" class="enlace-nav enlace-texto">Contacto</a></li>
+      </ul>
+  
+      <button type="button" class="btn-oscuro enlace-nav col-start-2 row-start-1 justify-self-end" aria-label="Modo oscuro" aria-pressed="false">
+        <i data-feather="moon"></i>
+      </button>
+  
+    </nav>
+  </div>
+
+</header>
+
+
 
   <!-- =====================================
        HOME
@@ -117,6 +175,77 @@
     </section>
 
   </main>
+
+   <!-- ====================================== -->
+    <!-- FOOTER -->
+    <!-- ====================================== -->
+
+   <footer class="flex min-h-dvh flex-col justify-between gap-8 bg-blanco px-6 py-8 font-mona text-azuloscuro md:px-[5%] md:py-10">
+
+  <p class="text-2x1 uppercase leading-snug text-detalleoscuro md:text-3x1">
+    Bienvenido a<br class="md:hidden">
+    nuestro<br class="md:hidden">
+    refugio<br>
+    bla bla bla
+  </p>
+
+  <div class="grid grid-cols-1 gap-10 md:grid-cols-[12rem_14rem_minmax(0,32rem)] md:gap-x-24 md:px-5">
+
+    <nav aria-label="Índice">
+      <h2 class="mb-5 text-base uppercase md:text-lg">Índice</h2>
+      <ul class="space-y-0.5 whitespace-nowrap text-base uppercase md:text-lg">
+        <li><a href="aboutus.html" class="transition-colors hover:text-hovernegro">About us</a></li>
+        <li><a href="#" class="transition-colors hover:text-hovernegro">Animales</a></li>
+        <li><a href="#" class="transition-colors hover:text-hovernegro">Info</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="mb-5 text-base uppercase md:text-lg">Contact</h2>
+      <ul class="space-y-0.5 whitespace-nowrap text-base uppercase md:text-lg">
+        <li class="flex items-center gap-3">
+          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+          <a href="mailto:" class="transition-colors hover:text-hovernegro">Email</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+          <a href="tel:" class="transition-colors hover:text-hovernegro">Number</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+          <a href="#" class="transition-colors hover:text-hovernegro">Socials</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+          <a href="#" class="transition-colors hover:text-hovernegro">Whatever</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <label for="footer-email" class="mb-4 block text-base uppercase md:text-lg">
+        Suscríbete o ns
+      </label>
+      <input
+        id="footer-email"
+        type="email"
+        autocomplete="email"
+        class="h-16 w-full bg-azulclaro px-4 text-negro outline-none focus-visible:ring-2 focus-visible:ring-azuloscuro"
+      >
+    </div>
+
+  </div>
+
+  <div>
+    <p class="text-[13vw] uppercase leading-[0.95] text-detalleoscuro md:whitespace-nowrap md:text-[7.5vw] md:leading-none">
+      Meet our Animals
+    </p>
+    <small class="mt-4 block text-sm uppercase md:text-base">
+      Copyright
+    </small>
+  </div>
+
+</footer>
 
 
     <!-- ====================================== -->
