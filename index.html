@@ -105,14 +105,14 @@
 
   <div class="flex items-center justify-between bg-blanco px-6 py-4 md:px-8 xl:px-[5%]">
   
-    <a href="index.html" class="enlace-nav enlace-logo relative z-10 md:hidden" aria-label="Inicio">
+    <a href="index.html" class="enlace-nav enlace-logo absolute left-1/2 z-10 -translate-x-1/2 md:hidden" aria-label="Inicio">
       <span class="block h-12 w-10 border border-azuloscuro"></span>
     </a>
   
     <button
       id="boton-menu"
       type="button"
-      class="group enlace-nav relative z-10 md:hidden"
+      class="group enlace-nav relative z-10 ml-auto md:hidden"
       aria-expanded="false"
       aria-controls="menu"
       aria-label="Abrir o cerrar el menú"
@@ -125,7 +125,7 @@
       id="menu"
       aria-label="Principal"
       data-abierto="false"
-      class="invisible fixed inset-0 grid grid-cols-2 grid-rows-[auto_1fr] gap-y-6 bg-azulclaro px-6 pt-24 pb-10 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:visible md:static md:flex md:flex-1 md:items-center md:justify-between md:gap-6 md:bg-transparent md:p-0 md:opacity-100"
+            class="invisible fixed inset-0 translate-x-full grid grid-cols-2 grid-rows-[auto_1fr] gap-y-6 bg-azulclaro px-6 pt-24 pb-10 transition-[translate,visibility] duration-500 ease-out motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:translate-x-0 md:visible md:static md:flex md:flex-1 md:translate-x-0 md:items-center md:justify-between md:gap-6 md:bg-transparent md:p-0 md:transition-none"
     >
   
       <button type="button" class="btn-claro enlace-nav col-start-1 row-start-1 justify-self-start" aria-label="Modo claro" aria-pressed="true">
@@ -151,10 +151,6 @@
   
     </nav>
   </div>
-
-</header>
-
-
 
 </header>
 
