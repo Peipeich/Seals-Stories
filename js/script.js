@@ -62,3 +62,34 @@ if (botonTema.length) {
   });
 }
 
+/* =========================================
+   NAV MENU
+========================================= */
+
+const menu = $('#menu');
+const botonMenu = $('#boton-menu');
+
+function alternarMenu(abrir) {
+  menu.attr('data-abierto', String(abrir));
+  botonMenu.attr('aria-expanded', String(abrir));
+  if (typeof lenis !== 'undefined') {
+    if (abrir) lenis.stop();
+    else lenis.start();
+  }
+}
+
+botonMenu.on('click', function () {
+  alternarMenu(botonMenu.attr('aria-expanded') !== 'true');
+});
+
+$(document).on('keydown', function (e) {
+  if (e.key === 'Escape' && botonMenu.attr('aria-expanded') === 'true') {
+    alternarMenu(false);
+    botonMenu.trigger('focus');
+  }
+});
+
+window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
+  if (e.matches) alternarMenu(false);
+});
+

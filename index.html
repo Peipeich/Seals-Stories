@@ -97,6 +97,70 @@
 
   </section>
 
+  <!-- =====================================
+     NAV
+====================================== -->
+
+<header class="fixed inset-x-0 top-0 z-50 font-mona text-negro">
+
+  <div class="flex items-center justify-between bg-azulclaro px-6 py-4 md:px-8 xl:px-[5%]">
+
+    <!-- Logo (solo móvil; en iPad y escritorio va dentro de la lista) -->
+    <a href="index.html" class="enlace-nav enlace-logo relative z-10 md:hidden" aria-label="Inicio">
+      <!-- LOGO: cuando lo tengas, cambia este span por <img src="media/img/logo.png" alt="" class="h-12 w-auto"> -->
+      <span class="block h-12 w-10 border border-azuloscuro"></span>
+    </a>
+
+    <!-- Hamburguesa (solo móvil): se convierte en X al abrir -->
+    <button
+      id="boton-menu"
+      type="button"
+      class="group enlace-nav relative z-10 md:hidden"
+      aria-expanded="false"
+      aria-controls="menu"
+      aria-label="Abrir o cerrar el menú"
+    >
+      <i data-feather="menu" class="group-aria-expanded:hidden"></i>
+      <i data-feather="x" class="hidden group-aria-expanded:block"></i>
+    </button>
+
+    <!-- Menú: pantalla completa en móvil, barra horizontal en iPad y escritorio -->
+    <nav
+      id="menu"
+      aria-label="Principal"
+      data-abierto="false"
+      class="invisible fixed inset-0 grid grid-cols-2 grid-rows-[auto_1fr] gap-y-6 bg-azulclaro px-6 pt-24 pb-10 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:visible md:static md:flex md:flex-1 md:items-center md:justify-between md:gap-6 md:bg-transparent md:p-0 md:opacity-100"
+    >
+
+      <button type="button" class="btn-claro enlace-nav col-start-1 row-start-1 justify-self-start" aria-label="Modo claro" aria-pressed="true">
+        <i data-feather="sun"></i>
+      </button>
+
+      <ul class="col-span-2 row-start-2 flex flex-col justify-evenly text-3xl uppercase text-detalleoscuro md:flex-1 md:flex-row md:items-center md:justify-evenly md:text-lg md:lowercase md:text-negro xl:text-2xl">
+        <li class="pl-8 md:hidden"><a href="index.html" class="enlace-nav enlace-texto">Home</a></li>
+        <li class="self-end pr-2 md:translate-y-1 md:self-auto md:pr-0"><a href="aboutus.html" class="enlace-nav enlace-texto">About us</a></li>
+        <li class="md:translate-y-3 md:text-center"><a href="#" class="enlace-nav enlace-texto">Nuestros<br>animales</a></li>
+        <li class="hidden md:block">
+          <a href="index.html" class="enlace-nav enlace-logo" aria-label="Inicio">
+            <!-- LOGO: cuando lo tengas, cambia este span por <img src="media/img/logo.png" alt="" class="h-14 w-auto"> -->
+            <span class="block h-14 w-12 border border-azuloscuro"></span>
+          </a>
+        </li>
+        <li class="self-end pr-12 md:translate-y-2 md:self-auto md:pr-0"><a href="#" class="enlace-nav enlace-texto">Info</a></li>
+        <li class="pl-8 md:-translate-y-3 md:pl-0"><a href="#contacto" class="enlace-nav enlace-texto">Contacto</a></li>
+      </ul>
+
+      <button type="button" class="btn-oscuro enlace-nav col-start-2 row-start-1 justify-self-end" aria-label="Modo oscuro" aria-pressed="false">
+        <i data-feather="moon"></i>
+      </button>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
 
   <!-- =====================================
        HOME
