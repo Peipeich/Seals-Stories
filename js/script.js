@@ -13,54 +13,46 @@ const lenis = new Lenis({
 // Mientras está el loader, Lenis permanece parado.
 lenis.stop();
 
-
 /* =========================================
-   MODO OSCURO
+   MODO CLARO Y OSCURO
 ========================================= */
 
-const raiz = $('html');
-const botonTema = $('#boton-tema');
+const raiz = document.documentElement;
+const botonClaro = document.querySelector(".btn-claro");
+const botonOscuro = document.querySelector(".btn-oscuro");
 
-if (localStorage.getItem('tema') === 'oscuro') {
-  raiz.addClass('dark');
-}
-
+// Actualizar el estado visual de los botones
 function actualizarTema() {
+    const oscuro = raiz.classList.contains("dark");
 
-  const oscuro = raiz.hasClass('dark');
-
-  botonTema.html(
-    oscuro
-      ? '<i data-feather="moon"></i>'
-      : '<i data-feather="sun"></i>'
-  );
-
-  botonTema.attr('aria-pressed', oscuro);
-
-  if (typeof feather !== 'undefined') {
-    feather.replace();
-  }
+    botonClaro.setAttribute("aria-pressed", String(!oscuro));
+    botonOscuro.setAttribute("aria-pressed", String(oscuro));
 }
 
-if (botonTema.length) {
-
-  actualizarTema();
-
-  botonTema.on('click', function () {
-
-    raiz.toggleClass('dark');
-
-    const oscuro = raiz.hasClass('dark');
-
-    localStorage.setItem(
-      'tema',
-      oscuro ? 'oscuro' : 'claro'
-    );
-
+// Activar modo claro
+botonClaro.addEventListener("click", () => {
+    raiz.classList.remove("dark");
+    localStorage.setItem("tema", "claro");
     actualizarTema();
+});
 
-  });
+// Activar modo oscuro
+botonOscuro.addEventListener("click", () => {
+    raiz.classList.add("dark");
+    localStorage.setItem("tema", "oscuro");
+    actualizarTema();
+});
+
+// Recuperar el tema guardado
+const temaGuardado = localStorage.getItem("tema");
+
+if (temaGuardado === "oscuro") {
+    raiz.classList.add("dark");
+} else {
+    raiz.classList.remove("dark");
 }
+
+actualizarTema();
 
 /* =========================================
    NAV MENU

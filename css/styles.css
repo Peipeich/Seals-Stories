@@ -4,7 +4,7 @@
 /* ========================================= */
 
 @layer theme, base, components, utilities;
-
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ========================================= */
 /* 2. MODO OSCURO */
@@ -18,7 +18,7 @@
     --color-brown: #5C4747;
     --color-black: #1C1C1C; */
 
-.dark {
+html.dark {
     --color-azulclaro: #54749A;
     --color-azuloscuro: #C8D2DC;
     --color-blanco: #1C1C1C ;
