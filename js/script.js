@@ -118,19 +118,15 @@ $(window).on("resize", function () {
     anchoAnterior = anchoActual;
 });
 
+
 /* =========================================
-   GALERÍA Y TRANSICIÓN A APADRINAMIENTO
+   GALERÍA + APADRINAMIENTO
 ========================================= */
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Sincronizar Lenis con ScrollTrigger
 lenis.on("scroll", ScrollTrigger.update);
-
-
-/* =========================================
-   GALERÍA: IMÁGENES FLOTANTES
-========================================= */
 
 const galeria = $("#galeria");
 const galeriaScroll = $(".galeria-scroll");
@@ -139,16 +135,44 @@ const galeriaCollage = $(".galeria-collage");
 const galeriaProtagonista = $(".galeria-protagonista");
 const galeriaImagen = $(".galeria-imagen-principal");
 
+const apadrinamiento = $("#apadrinamiento");
+const apadrinamientoContenido = $(".apadrinamiento-contenido");
+const apadrinamientoTrack = $(".apadrinamiento-track");
+
 if (
     galeria.length &&
     galeriaScroll.length &&
     galeriaMarco.length &&
     galeriaCollage.length &&
     galeriaProtagonista.length &&
-    galeriaImagen.length
+    galeriaImagen.length &&
+    apadrinamiento.length &&
+    apadrinamientoContenido.length &&
+    apadrinamientoTrack.length
 ) {
 
-    // Estado inicial de la fotografía protagonista
+    // Calcular cuánto debe desplazarse el carrusel
+    function calcularDistanciaCarrusel() {
+        const track = apadrinamientoTrack[0];
+
+        return Math.max(
+            0,
+            track.scrollWidth - document.documentElement.clientWidth
+        );
+    }
+
+    // ESTADO INICIAL
+    gsap.set(galeriaMarco[0], {
+        width: "94vw",
+        height: "86svh",
+        borderRadius: "1rem"
+    });
+
+    gsap.set(galeriaCollage[0], {
+        autoAlpha: 1,
+        scale: 1
+    });
+
     gsap.set(galeriaProtagonista[0], {
         left: "50%",
         top: "50%",
@@ -159,12 +183,29 @@ if (
         autoAlpha: 1
     });
 
-    // Animación ligada al scroll
+    gsap.set(galeriaImagen[0], {
+        scale: 1
+    });
+
+    gsap.set(apadrinamientoContenido[0], {
+        autoAlpha: 0
+    });
+
+    gsap.set(apadrinamientoTrack[0], {
+        x: 0
+    });
+
+    // UNA SOLA TIMELINE PARA TODA LA EXPERIENCIA
     const timelineGaleria = gsap.timeline({
         scrollTrigger: {
             trigger: galeria[0],
             start: "top top",
-            end: "+=1500",
+
+            // Zoom + aparición + recorrido horizontal
+            end: () => "+=" + (
+                1500 + calcularDistanciaCarrusel()
+            ),
+
             scrub: 1,
             pin: galeriaScroll[0],
             anticipatePin: 1,
@@ -172,7 +213,7 @@ if (
         }
     });
 
-    // El marco se amplía hasta ocupar toda la pantalla
+    // 1. La imagen crece
     timelineGaleria.to(galeriaMarco[0], {
         width: "100vw",
         height: "100svh",
@@ -181,66 +222,42 @@ if (
         duration: 1
     }, 0);
 
-    // Las imágenes flotantes desaparecen
+    // 2. Desaparece el collage
     timelineGaleria.to(galeriaCollage[0], {
         autoAlpha: 0,
         scale: 1.05,
         ease: "power2.inOut",
-        duration: 0.6
-    }, 0.35);
+        duration: 0.8
+    }, 0.3);
 
-    // Niko crece hasta ocupar toda la pantalla
+    // 3. La imagen protagonista ocupa la pantalla
     timelineGaleria.to(galeriaProtagonista[0], {
         left: "0%",
         top: "0%",
-        width: "100vw",
-        height: "100svh",
+        width: "100%",
+        height: "100%",
         xPercent: 0,
         yPercent: 0,
         ease: "none",
         duration: 1
     }, 0.5);
 
-    // La imagen termina ocupando todo el marco
-    timelineGaleria.to(galeriaImagen[0], {
-        scale: 1,
+    // 4. Aparece el apadrinamiento
+    timelineGaleria.to(apadrinamientoContenido[0], {
+        autoAlpha: 1,
         ease: "none",
-        duration: 1
-    }, 0.5);
-}
+        duration: 0.3
+    }, 1.15);
 
-
-/* =========================================
-   APADRINAMIENTO: CARRUSEL HORIZONTAL
-========================================= */
-
-const apadrinamiento = $("#apadrinamiento");
-const apadrinamientoTrack = $(".apadrinamiento-track");
-
-if (apadrinamiento.length && apadrinamientoTrack.length) {
-
-    // Calcula cuánto debe desplazarse el carrusel
-    function calcularDistanciaCarrusel() {
-        return Math.max(
-            0,
-            apadrinamientoTrack[0].scrollWidth - window.innerWidth
-        );
-    }
-
-    gsap.to(apadrinamientoTrack[0], {
+    // 5. Se desplaza el carrusel
+    timelineGaleria.to(apadrinamientoTrack[0], {
         x: () => -calcularDistanciaCarrusel(),
         ease: "none",
-
-        scrollTrigger: {
-            trigger: apadrinamiento[0],
-            start: "top top",
-            end: () => "+=" + calcularDistanciaCarrusel(),
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true
-        }
-    });
+        duration: () => Math.max(
+            1,
+            calcularDistanciaCarrusel() / 350
+        )
+    }, 1.5);
 }
 
 
@@ -248,12 +265,10 @@ if (apadrinamiento.length && apadrinamientoTrack.length) {
    ACTUALIZAR MEDIDAS
 ========================================= */
 
-// Esperar a que las imágenes estén cargadas
 $(window).on("load", function () {
     ScrollTrigger.refresh();
 });
 
-// Actualizar al cambiar el tamaño de pantalla
 $(window).on("resize", function () {
     ScrollTrigger.refresh();
 });
