@@ -184,18 +184,33 @@
        HOME
     ====================================== -->
 
-    <main id="home" class="min-h-screen">
+   <main id="home" class="min-h-screen">
 
-        <!-- Replace with your actual content -->
-        <section class="flex min-h-screen items-center justify-center px-8">
+    <section class="relative flex min-h-screen items-center justify-center overflow-hidden">
 
-            <h1 class="font-labrada text-center text-6xl text-negro titulo-animado">
-                Seals & Stories
-            </h1>
+        <!-- VIDEO DE FONDO -->
+        <video
+            class="absolute inset-0 w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+        >
+            <source src="media/video/video home.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
 
-        </section>
+        <!-- CAPA OSCURA OPCIONAL -->
+        <div class="absolute inset-0 bg-negro/30"></div>
 
-    </main>
+        <!-- TEXTO -->
+        <h1 class="relative z-10 font-labrada text-center text-6xl text-blanco titulo-animado">
+            Seals & Stories
+        </h1>
+
+    </section>
+
+</main>
 
 
     <!-- =========================================
