@@ -22,26 +22,36 @@ const raiz = $("html");
 const botonClaro = $(".btn-claro");
 const botonOscuro = $(".btn-oscuro");
 
+// Actualizar el estado visual de los botones
 function actualizarTema() {
+
     const oscuro = raiz.hasClass("dark");
 
     botonClaro.attr("aria-pressed", String(!oscuro));
     botonOscuro.attr("aria-pressed", String(oscuro));
 }
 
+// Activar modo claro
 botonClaro.on("click", function () {
+
     raiz.removeClass("dark");
+
     localStorage.setItem("tema", "claro");
+
     actualizarTema();
 });
 
+// Activar modo oscuro
 botonOscuro.on("click", function () {
+
     raiz.addClass("dark");
+
     localStorage.setItem("tema", "oscuro");
+
     actualizarTema();
 });
 
-// Recuperar tema guardado
+// Recuperar el tema guardado
 const temaGuardado = localStorage.getItem("tema");
 
 if (temaGuardado === "oscuro") {
@@ -61,7 +71,9 @@ const menu = $("#menu");
 const botonMenu = $("#boton-menu");
 
 function alternarMenu(abrir) {
+
     menu.attr("data-abierto", String(abrir));
+
     botonMenu.attr("aria-expanded", String(abrir));
 
     if (abrir) {
@@ -71,24 +83,32 @@ function alternarMenu(abrir) {
     }
 }
 
+// Abrir y cerrar menú
 botonMenu.on("click", function () {
+
     const abierto = botonMenu.attr("aria-expanded") === "true";
+
     alternarMenu(!abierto);
 });
 
+// Cerrar con Escape
 $(document).on("keydown", function (e) {
+
     if (
         e.key === "Escape" &&
         botonMenu.attr("aria-expanded") === "true"
     ) {
         alternarMenu(false);
+
         botonMenu.trigger("focus");
     }
 });
 
+// Cerrar menú al pasar a escritorio
 let anchoAnterior = $(window).width();
 
 $(window).on("resize", function () {
+
     const anchoActual = $(window).width();
 
     if (anchoActual >= 768 && anchoAnterior < 768) {
@@ -98,9 +118,8 @@ $(window).on("resize", function () {
     anchoAnterior = anchoActual;
 });
 
-
 /* =========================================
-   GALERÍA Y TRANSICIÓN
+   GALERÍA Y TRANSICIÓN A APADRINAMIENTO
 ========================================= */
 
 gsap.registerPlugin(ScrollTrigger);
@@ -109,13 +128,16 @@ gsap.registerPlugin(ScrollTrigger);
 lenis.on("scroll", ScrollTrigger.update);
 
 
+/* =========================================
+   GALERÍA: IMÁGENES FLOTANTES
+========================================= */
+
 const galeria = $("#galeria");
 const galeriaScroll = $(".galeria-scroll");
 const galeriaMarco = $(".galeria-marco");
 const galeriaCollage = $(".galeria-collage");
 const galeriaProtagonista = $(".galeria-protagonista");
 const galeriaImagen = $(".galeria-imagen-principal");
-
 
 if (
     galeria.length &&
@@ -126,18 +148,7 @@ if (
     galeriaImagen.length
 ) {
 
-    // ESTADO INICIAL
-    gsap.set(galeriaMarco[0], {
-        width: "94vw",
-        height: "86svh",
-        borderRadius: "1rem"
-    });
-
-    gsap.set(galeriaCollage[0], {
-        autoAlpha: 1,
-        scale: 1
-    });
-
+    // Estado inicial de la fotografía protagonista
     gsap.set(galeriaProtagonista[0], {
         left: "50%",
         top: "50%",
@@ -148,29 +159,20 @@ if (
         autoAlpha: 1
     });
 
-    gsap.set(galeriaImagen[0], {
-        scale: 1
-    });
-
-
-    // TIMELINE DE TRANSICIÓN
+    // Animación ligada al scroll
     const timelineGaleria = gsap.timeline({
         scrollTrigger: {
             trigger: galeria[0],
             start: "top top",
             end: "+=1500",
             scrub: 1,
-
             pin: galeriaScroll[0],
-
             anticipatePin: 1,
             invalidateOnRefresh: true
         }
     });
 
-
-    // 1. EL MARCO CRECE HASTA OCUPAR TODA LA PANTALLA
-
+    // El marco se amplía hasta ocupar toda la pantalla
     timelineGaleria.to(galeriaMarco[0], {
         width: "100vw",
         height: "100svh",
@@ -179,39 +181,32 @@ if (
         duration: 1
     }, 0);
 
-
-    // 2. LAS FOTOGRAFÍAS FLOTANTES DESAPARECEN
-
+    // Las imágenes flotantes desaparecen
     timelineGaleria.to(galeriaCollage[0], {
         autoAlpha: 0,
         scale: 1.05,
         ease: "power2.inOut",
         duration: 0.6
-    }, 0.3);
+    }, 0.35);
 
-
-    // 3. LA IMAGEN PROTAGONISTA CRECE
-
+    // Niko crece hasta ocupar toda la pantalla
     timelineGaleria.to(galeriaProtagonista[0], {
         left: "0%",
         top: "0%",
-        width: "100%",
-        height: "100%",
+        width: "100vw",
+        height: "100svh",
         xPercent: 0,
         yPercent: 0,
         ease: "none",
         duration: 1
     }, 0.5);
 
-
-    // 4. LA IMAGEN OCUPA COMPLETAMENTE EL MARCO
-
+    // La imagen termina ocupando todo el marco
     timelineGaleria.to(galeriaImagen[0], {
         scale: 1,
         ease: "none",
         duration: 1
     }, 0.5);
-
 }
 
 
@@ -224,6 +219,7 @@ const apadrinamientoTrack = $(".apadrinamiento-track");
 
 if (apadrinamiento.length && apadrinamientoTrack.length) {
 
+    // Calcula cuánto debe desplazarse el carrusel
     function calcularDistanciaCarrusel() {
         return Math.max(
             0,
