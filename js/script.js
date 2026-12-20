@@ -293,3 +293,27 @@ $(window).on("load", function () {
 $(window).on("resize", function () {
     ScrollTrigger.refresh();
 });
+
+/* =========================================
+   TÍTULOS ANIMADOS AL HACER SCROLL
+========================================= */
+
+const observerTitulos = new IntersectionObserver((entradas) => {
+
+    entradas.forEach((entrada) => {
+
+        if (entrada.isIntersecting) {
+            entrada.target.classList.add("visible");
+        } else {
+            entrada.target.classList.remove("visible");
+        }
+
+    });
+
+}, {
+    threshold: 0.2
+});
+
+document.querySelectorAll(".titulo-animado").forEach((titulo) => {
+    observerTitulos.observe(titulo);
+});
