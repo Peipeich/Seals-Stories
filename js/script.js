@@ -119,6 +119,7 @@ $(window).on("resize", function () {
 });
 
 
+
 /* =========================================
    GALERÍA + APADRINAMIENTO
 ========================================= */
@@ -132,6 +133,7 @@ const galeria = $("#galeria");
 const galeriaScroll = $(".galeria-scroll");
 const galeriaMarco = $(".galeria-marco");
 const galeriaCollage = $(".galeria-collage");
+const galeriaTitulo = $(".galeria-titulo");
 const galeriaProtagonista = $(".galeria-protagonista");
 const galeriaImagen = $(".galeria-imagen-principal");
 
@@ -144,6 +146,7 @@ if (
     galeriaScroll.length &&
     galeriaMarco.length &&
     galeriaCollage.length &&
+    galeriaTitulo.length &&
     galeriaProtagonista.length &&
     galeriaImagen.length &&
     apadrinamiento.length &&
@@ -173,6 +176,11 @@ if (
         scale: 1
     });
 
+    gsap.set(galeriaTitulo[0], {
+        autoAlpha: 0,
+        y: 60
+    });
+
     gsap.set(galeriaProtagonista[0], {
         left: "50%",
         top: "50%",
@@ -200,12 +208,9 @@ if (
         scrollTrigger: {
             trigger: galeria[0],
             start: "top top",
-
-            // Zoom + aparición + recorrido horizontal
             end: () => "+=" + (
                 1500 + calcularDistanciaCarrusel()
             ),
-
             scrub: 1,
             pin: galeriaScroll[0],
             anticipatePin: 1,
@@ -222,15 +227,31 @@ if (
         duration: 1
     }, 0);
 
-    // 2. Desaparece el collage
+    // 2. Aparece el título desde abajo
+    timelineGaleria.to(galeriaTitulo[0], {
+        autoAlpha: 1,
+        y: 0,
+        ease: "power3.out",
+        duration: 0.6
+    }, 0.15);
+
+    // 3. Desaparece el collage
     timelineGaleria.to(galeriaCollage[0], {
         autoAlpha: 0,
         scale: 1.05,
         ease: "power2.inOut",
         duration: 0.8
-    }, 0.3);
+    }, 0.5);
 
-    // 3. La imagen protagonista ocupa la pantalla
+    // 4. Desaparece el título
+    timelineGaleria.to(galeriaTitulo[0], {
+        autoAlpha: 0,
+        y: -30,
+        ease: "power2.in",
+        duration: 0.5
+    }, 0.75);
+
+    // 5. La imagen protagonista ocupa la pantalla
     timelineGaleria.to(galeriaProtagonista[0], {
         left: "0%",
         top: "0%",
@@ -242,14 +263,14 @@ if (
         duration: 1
     }, 0.5);
 
-    // 4. Aparece el apadrinamiento
+    // 6. Aparece el apadrinamiento
     timelineGaleria.to(apadrinamientoContenido[0], {
         autoAlpha: 1,
         ease: "none",
         duration: 0.3
     }, 1.15);
 
-    // 5. Se desplaza el carrusel
+    // 7. Desplazamiento horizontal del carrusel
     timelineGaleria.to(apadrinamientoTrack[0], {
         x: () => -calcularDistanciaCarrusel(),
         ease: "none",
