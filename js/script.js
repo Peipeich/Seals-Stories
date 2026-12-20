@@ -4,10 +4,10 @@
 ========================================= */
 
 const lenis = new Lenis({
-  autoRaf: true,
-  smoothWheel: true,
-  lerp: 0.08,
-  wheelMultiplier: 1
+    autoRaf: true,
+    smoothWheel: true,
+    lerp: 0.08,
+    wheelMultiplier: 1
 });
 
 // Mientras está el loader, Lenis permanece parado.
@@ -15,81 +15,305 @@ lenis.stop();
 
 
 /* =========================================
-   MODO OSCURO
+   MODO CLARO Y OSCURO
 ========================================= */
 
-const raiz = $('html');
-const botonTema = $('#boton-tema');
+const raiz = $("html");
+const botonClaro = $(".btn-claro");
+const botonOscuro = $(".btn-oscuro");
 
-if (localStorage.getItem('tema') === 'oscuro') {
-  raiz.addClass('dark');
-}
-
+// Actualizar el estado visual de los botones
 function actualizarTema() {
 
-  const oscuro = raiz.hasClass('dark');
+    const oscuro = raiz.hasClass("dark");
 
-  botonTema.html(
-    oscuro
-      ? '<i data-feather="moon"></i>'
-      : '<i data-feather="sun"></i>'
-  );
-
-  botonTema.attr('aria-pressed', oscuro);
-
-  if (typeof feather !== 'undefined') {
-    feather.replace();
-  }
+    botonClaro.attr("aria-pressed", String(!oscuro));
+    botonOscuro.attr("aria-pressed", String(oscuro));
 }
 
-if (botonTema.length) {
+// Activar modo claro
+botonClaro.on("click", function () {
 
-  actualizarTema();
+    raiz.removeClass("dark");
 
-  botonTema.on('click', function () {
-
-    raiz.toggleClass('dark');
-
-    const oscuro = raiz.hasClass('dark');
-
-    localStorage.setItem(
-      'tema',
-      oscuro ? 'oscuro' : 'claro'
-    );
+    localStorage.setItem("tema", "claro");
 
     actualizarTema();
+});
 
-  });
+// Activar modo oscuro
+botonOscuro.on("click", function () {
+
+    raiz.addClass("dark");
+
+    localStorage.setItem("tema", "oscuro");
+
+    actualizarTema();
+});
+
+// Recuperar el tema guardado
+const temaGuardado = localStorage.getItem("tema");
+
+if (temaGuardado === "oscuro") {
+    raiz.addClass("dark");
+} else {
+    raiz.removeClass("dark");
 }
+
+actualizarTema();
+
 
 /* =========================================
    NAV MENU
 ========================================= */
 
-const menu = $('#menu');
-const botonMenu = $('#boton-menu');
+const menu = $("#menu");
+const botonMenu = $("#boton-menu");
 
 function alternarMenu(abrir) {
-  menu.attr('data-abierto', String(abrir));
-  botonMenu.attr('aria-expanded', String(abrir));
-  if (typeof lenis !== 'undefined') {
-    if (abrir) lenis.stop();
-    else lenis.start();
-  }
+
+    menu.attr("data-abierto", String(abrir));
+
+    botonMenu.attr("aria-expanded", String(abrir));
+
+    if (abrir) {
+        lenis.stop();
+    } else {
+        lenis.start();
+    }
 }
 
-botonMenu.on('click', function () {
-  alternarMenu(botonMenu.attr('aria-expanded') !== 'true');
+// Abrir y cerrar menú
+botonMenu.on("click", function () {
+
+    const abierto = botonMenu.attr("aria-expanded") === "true";
+
+    alternarMenu(!abierto);
 });
 
-$(document).on('keydown', function (e) {
-  if (e.key === 'Escape' && botonMenu.attr('aria-expanded') === 'true') {
-    alternarMenu(false);
-    botonMenu.trigger('focus');
-  }
+// Cerrar con Escape
+$(document).on("keydown", function (e) {
+
+    if (
+        e.key === "Escape" &&
+        botonMenu.attr("aria-expanded") === "true"
+    ) {
+        alternarMenu(false);
+
+        botonMenu.trigger("focus");
+    }
 });
 
-window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
-  if (e.matches) alternarMenu(false);
+// Cerrar menú al pasar a escritorio
+let anchoAnterior = $(window).width();
+
+$(window).on("resize", function () {
+
+    const anchoActual = $(window).width();
+
+    if (anchoActual >= 768 && anchoAnterior < 768) {
+        alternarMenu(false);
+    }
+
+    anchoAnterior = anchoActual;
 });
 
+
+
+/* =========================================
+   GALERÍA + APADRINAMIENTO
+========================================= */
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Sincronizar Lenis con ScrollTrigger
+lenis.on("scroll", ScrollTrigger.update);
+
+const galeria = $("#galeria");
+const galeriaScroll = $(".galeria-scroll");
+const galeriaMarco = $(".galeria-marco");
+const galeriaCollage = $(".galeria-collage");
+const galeriaTitulo = $(".galeria-titulo");
+const galeriaProtagonista = $(".galeria-protagonista");
+const galeriaImagen = $(".galeria-imagen-principal");
+
+const apadrinamiento = $("#apadrinamiento");
+const apadrinamientoContenido = $(".apadrinamiento-contenido");
+const apadrinamientoTrack = $(".apadrinamiento-track");
+
+if (
+    galeria.length &&
+    galeriaScroll.length &&
+    galeriaMarco.length &&
+    galeriaCollage.length &&
+    galeriaTitulo.length &&
+    galeriaProtagonista.length &&
+    galeriaImagen.length &&
+    apadrinamiento.length &&
+    apadrinamientoContenido.length &&
+    apadrinamientoTrack.length
+) {
+
+    // Calcular cuánto debe desplazarse el carrusel
+    function calcularDistanciaCarrusel() {
+        const track = apadrinamientoTrack[0];
+
+        return Math.max(
+            0,
+            track.scrollWidth - document.documentElement.clientWidth
+        );
+    }
+
+    // ESTADO INICIAL
+    gsap.set(galeriaMarco[0], {
+        width: "94vw",
+        height: "86svh",
+        borderRadius: "1rem"
+    });
+
+    gsap.set(galeriaCollage[0], {
+        autoAlpha: 1,
+        scale: 1
+    });
+
+    gsap.set(galeriaTitulo[0], {
+        autoAlpha: 0,
+        y: 60
+    });
+
+    gsap.set(galeriaProtagonista[0], {
+        left: "50%",
+        top: "50%",
+        width: "18vw",
+        height: "42vh",
+        xPercent: -50,
+        yPercent: -50,
+        autoAlpha: 1
+    });
+
+    gsap.set(galeriaImagen[0], {
+        scale: 1
+    });
+
+    gsap.set(apadrinamientoContenido[0], {
+        autoAlpha: 0
+    });
+
+    gsap.set(apadrinamientoTrack[0], {
+        x: 0
+    });
+
+    // UNA SOLA TIMELINE PARA TODA LA EXPERIENCIA
+    const timelineGaleria = gsap.timeline({
+        scrollTrigger: {
+            trigger: galeria[0],
+            start: "top top",
+            end: () => "+=" + (
+                1500 + calcularDistanciaCarrusel()
+            ),
+            scrub: 1,
+            pin: galeriaScroll[0],
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+        }
+    });
+
+    // 1. La imagen crece
+    timelineGaleria.to(galeriaMarco[0], {
+        width: "100vw",
+        height: "100svh",
+        borderRadius: 0,
+        ease: "none",
+        duration: 1
+    }, 0);
+
+    // 2. Aparece el título desde abajo
+    timelineGaleria.to(galeriaTitulo[0], {
+        autoAlpha: 1,
+        y: 0,
+        ease: "power3.out",
+        duration: 0.6
+    }, 0.15);
+
+    // 3. Desaparece el collage
+    timelineGaleria.to(galeriaCollage[0], {
+        autoAlpha: 0,
+        scale: 1.05,
+        ease: "power2.inOut",
+        duration: 0.8
+    }, 0.5);
+
+    // 4. Desaparece el título
+    timelineGaleria.to(galeriaTitulo[0], {
+        autoAlpha: 0,
+        y: -30,
+        ease: "power2.in",
+        duration: 0.5
+    }, 0.75);
+
+    // 5. La imagen protagonista ocupa la pantalla
+    timelineGaleria.to(galeriaProtagonista[0], {
+        left: "0%",
+        top: "0%",
+        width: "100%",
+        height: "100%",
+        xPercent: 0,
+        yPercent: 0,
+        ease: "none",
+        duration: 1
+    }, 0.5);
+
+    // 6. Aparece el apadrinamiento
+    timelineGaleria.to(apadrinamientoContenido[0], {
+        autoAlpha: 1,
+        ease: "none",
+        duration: 0.3
+    }, 1.15);
+
+    // 7. Desplazamiento horizontal del carrusel
+    timelineGaleria.to(apadrinamientoTrack[0], {
+        x: () => -calcularDistanciaCarrusel(),
+        ease: "none",
+        duration: () => Math.max(
+            1,
+            calcularDistanciaCarrusel() / 350
+        )
+    }, 1.5);
+}
+
+
+/* =========================================
+   ACTUALIZAR MEDIDAS
+========================================= */
+
+$(window).on("load", function () {
+    ScrollTrigger.refresh();
+});
+
+$(window).on("resize", function () {
+    ScrollTrigger.refresh();
+});
+
+/* =========================================
+   TÍTULOS ANIMADOS AL HACER SCROLL
+========================================= */
+
+const observerTitulos = new IntersectionObserver((entradas) => {
+
+    entradas.forEach((entrada) => {
+
+        if (entrada.isIntersecting) {
+            entrada.target.classList.add("visible");
+        } else {
+            entrada.target.classList.remove("visible");
+        }
+
+    });
+
+}, {
+    threshold: 0.2
+});
+
+document.querySelectorAll(".titulo-animado").forEach((titulo) => {
+    observerTitulos.observe(titulo);
+});

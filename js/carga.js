@@ -1,3 +1,5 @@
+getComputedStyle(document.documentElement).getPropertyValue('--color-blanco')
+
 // pantalla de carga 
 
 /* =========================================

@@ -4,7 +4,7 @@
 /* ========================================= */
 
 @layer theme, base, components, utilities;
-
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ========================================= */
 /* 2. MODO OSCURO */
@@ -18,7 +18,7 @@
     --color-brown: #5C4747;
     --color-black: #1C1C1C; */
 
-.dark {
+html.dark {
     --color-azulclaro: #54749A;
     --color-azuloscuro: #C8D2DC;
     --color-blanco: #1C1C1C ;
@@ -32,18 +32,15 @@
 }
 
 
-:root {
-  --color-azulclaro: #C8D2DC;
-  --color-azuloscuro: #54749A;
-  --color-blanco: #E2DCD7;
-  --color-negro: #1C1C1C;
-  --color-detalleoscuro: #5C4747;
-  --color-detalleclaro: #E8D4D3;
-  --color-hovernegro: #1C1C1C;
-  --color-hoverblanco: #E2DCD7;
+/* OCULTAR BARRA DE SCROLL SIN DESACTIVAR EL SCROLL */
+html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
 
-  --font-mona: "Mona Sans", sans-serif;
-  --font-labrada: "Labrada", serif;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
 }
 
 html,
@@ -69,6 +66,22 @@ body {
   transition: height 0.1s linear;
 }
 
+/* =========================================
+   TÍTULOS ANIMADOS
+========================================= */
+
+.titulo-animado {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 0.8s ease,
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.titulo-animado.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* ========================================= */
 /* Nav menu */
 /* ========================================= */
@@ -85,7 +98,7 @@ body {
   }
   .enlace-texto:hover,
   .enlace-texto:focus-visible {
-    color: var(--color-detalleoscuro);
+    color: var(--color-azuloscuro);
   }
   .enlace-logo {
     transition: opacity 0.2s ease;
@@ -133,6 +146,8 @@ body {
   }
 
 }
+
+/* Galeria  */
 
 /* ========================================= */
 /* Footer */
