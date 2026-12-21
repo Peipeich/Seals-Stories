@@ -158,11 +158,11 @@
                     </li>
 
                     <li class="self-end pr-12 md:translate-y-3 md:self-auto md:pr-0 lg:translate-y-4">
-                        <a href="#info" class="enlace-nav enlace-texto">Info</a>
+                        <a href="#apadrinamiento" class="enlace-nav enlace-texto">Sponsor</a>
                     </li>
 
                     <li class="pl-8 md:pl-0">
-                        <a href="#contacto" class="enlace-nav enlace-texto">Contact</a>
+                        <a href="#info" class="enlace-nav enlace-texto">Info</a>
                     </li>
 
                 </ul>
@@ -183,8 +183,7 @@
     <!-- =====================================
        HOME
     ====================================== -->
-
-   <main id="home" class="min-h-screen">
+<main id="home" class="min-h-screen">
 
     <section class="relative flex min-h-screen items-center justify-center overflow-hidden">
 
@@ -197,14 +196,13 @@
             playsinline
         >
             <source src="media/video/video home.mp4" type="video/mp4">
-            Your browser does not support the video tag.
         </video>
 
-        <!-- CAPA OSCURA OPCIONAL -->
-        <div class="absolute inset-0 bg-negro/30"></div>
+        <!-- CAPA PARA EL MODO OSCURO -->
+        <div class="absolute inset-0 bg-blanco/30 "></div>
 
         <!-- TEXTO -->
-        <h1 class="relative z-10 font-labrada text-center text-6xl text-blanco titulo-animado">
+        <h1 class="relative z-10 font-labrada text-center text-6xl text-negro titulo-animado">
             Seals & Stories
         </h1>
 
@@ -212,6 +210,18 @@
 
 </main>
 
+ <!-- =========================================
+         ABOUT ME
+    ========================================= -->
+
+<section id="aboutme" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+
+        <!-- TEXTO -->
+        <h1 class="relative z-10 font-labrada text-center text-6xl text-negro titulo-animado">
+            Seals & Stories
+        </h1>
+
+    </section>
 
     <!-- =========================================
          SEAL GALLERY
@@ -367,7 +377,7 @@
 
                 <!-- CENTRAL GALLERY TITLE -->
                 <div class="galeria-titulo absolute inset-0 z-50 flex items-center justify-center pointer-events-none">
-                    <h2 class="text-hovernegro text-4xl md:text-6xl font-labrada tracking-wide">
+                    <h2 class="text-hoverblanco text-4xl md:text-6xl font-labrada tracking-wide">
                         Meet our seals
                     </h2>
                 </div>
@@ -378,12 +388,11 @@
 
                     <!-- IMAGE FRAME -->
                     <div class="galeria-imagen-marco absolute inset-0 overflow-hidden">
-
                         <img
-                            src="https://picsum.photos/id/1018/1920/1080"
-                            alt="Seascape"
+                            src="media/img/fondo focas.jpg"
+                            alt="fondo focas"
                             class="galeria-imagen-principal w-full h-full object-cover">
-
+                        <div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
                     </div>
 
                     <!-- SPONSOR A SEAL SECTION -->
@@ -394,7 +403,7 @@
 
                             <!-- TITLE -->
                             <div class="px-8 md:px-16 mb-8 md:mb-10">
-                                <h2 class="font-labrada text-hoverblanco text-3xl md:text-5xl titulo-animado">
+                                <h2 class="font-labrada text-hovernegro text-3xl md:text-5xl titulo-animado">
                                     Sponsor one of our seals
                                 </h2>
                             </div>
@@ -473,13 +482,118 @@
          INFO
     ====================================== -->
 
-    <section id="info" class="flex min-h-screen items-center justify-center px-8">
+    
+<section id="info" class="w-full min-h-screen text-negro  transition-colors duration-500 px-8 md:px-16 lg:px-20 py-20 font-mona">
 
-        <h1 class="font-[var(--font-labrada)] text-center text-6xl text-negro">
-            Seals & Stories
-        </h1>
+    <!-- CABECERA -->
+    <div class="mb-14 md:mb-16">
+        <h2 class="font-labrada text-4xl md:text-5xl titulo-animado">
+            Info
+        </h2>
+        <p class="mt-3 text-sm opacity-70">
+            Everything you need to know about our seal sanctuary.
+        </p>
+    </div>
 
-    </section>
+    <!-- CONTENIDO -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+
+        <!-- INFORMACIÓN -->
+        <div class="flex flex-col gap-10">
+
+            <div>
+                <h3 class="font-labrada text-xl md:text-2xl mb-3 titulo-animado">
+                    Where to find us
+                </h3>
+                <p class="text-sm md:text-base leading-relaxed opacity-80 max-w-md">
+                    We are located in a quiet coastal area, where rescued seals
+                    can recover in a safe and peaceful environment.
+                </p>
+                <p class="text-sm mt-3 opacity-60">
+                    [Sanctuary address · Location to be confirmed]
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-labrada text-xl md:text-2xl mb-3 titulo-animado">
+                    How to get here
+                </h3>
+                <p class="text-sm md:text-base leading-relaxed opacity-80 max-w-md">
+                    You can reach us by public transport or by car.
+                    More detailed directions will be available soon.
+                </p>
+                <a href="#" class="inline-flex items-center gap-2 mt-4 text-sm underline underline-offset-4 hover:opacity-60 transition-opacity">
+                    View directions
+                    <i data-feather="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 md:mt-5 border-t border-negro/20 dark:border-blanco/20 pt-8">
+
+        <a href="mailto:hello@sealsandstories.com"
+            class="min-w-0 flex items-center gap-4 hover:opacity-60 transition-opacity">
+            <i data-feather="mail" class="w-5 h-5 shrink-0"></i>
+            <div class="min-w-0">
+                <p class="text-sm break-words">hello@sealsandstories.com</p>
+                <span class="text-xs opacity-60">Email</span>
+            </div>
+        </a>
+
+        <a href="tel:+34000000000"
+            class="min-w-0 flex items-center gap-4 hover:opacity-60 transition-opacity">
+            <i data-feather="phone" class="w-5 h-5 shrink-0"></i>
+            <div class="min-w-0">
+                <p class="text-sm">+34 000 000 000</p>
+                <span class="text-xs opacity-60">Phone</span>
+            </div>
+        </a>
+
+        <a href="#"
+            class="min-w-0 flex items-center gap-4 hover:opacity-60 transition-opacity">
+            <i data-feather="instagram" class="w-5 h-5 shrink-0"></i>
+            <div class="min-w-0">
+                <p class="text-sm">@sealsandstories</p>
+                <span class="text-xs opacity-60">Instagram</span>
+            </div>
+        </a>
+
+    </div>
+
+        </div>
+
+        <!-- FORMULARIO -->
+        <div>
+            <h3 class="font-labrada text-xl md:text-2xl mb-3 titulo-animado">
+                Leave us a message
+            </h3>
+            <p class="text-sm opacity-70 mb-5">
+                Have a question or want to know more about our work?
+                We would love to hear from you.
+            </p>
+
+            <form class="flex flex-col gap-4">
+
+                <input type="text" placeholder="Your name"
+                    class="w-full bg-detalleclaro dark:bg-detalleoscuro text-negro dark:text-blanco placeholder:text-detalleoscuro dark:placeholder:text-blanco/70 px-4 py-3 text-sm outline-none rounded-sm">
+
+                <input type="email" placeholder="Your email"
+                    class="w-full bg-detalleclaro dark:bg-detalleoscuro text-negro dark:text-blanco placeholder:text-detalleoscuro dark:placeholder:text-blanco/70 px-4 py-3 text-sm outline-none rounded-sm">
+
+                <textarea rows="5" placeholder="Write your message..."
+                    class="w-full resize-none bg-detalleclaro dark:bg-detalleoscuro text-negro dark:text-blanco placeholder:text-detalleoscuro dark:placeholder:text-blanco/70 px-4 py-4 text-sm outline-none rounded-sm"></textarea>
+
+                <button type="button"
+                    class="self-start border border-negro dark:border-blanco px-6 py-2 text-sm hover:bg-negro hover:text-blanco dark:hover:bg-blanco dark:hover:text-negro transition-colors duration-300">
+                    Send message
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+
+</section>
+
 
 
     <!-- ======================================
@@ -488,7 +602,7 @@
 
     <footer class="flex min-h-dvh flex-col justify-between gap-8 bg-blanco px-6 py-8 font-mona text-azuloscuro md:px-[5%] md:py-10">
 
-        <p class="text-2xl titulo-animado uppercase leading-snug text-detalleoscuro md:text-3xl">
+        <p class="text-2xl titulo-animado leading-snug text-detalleoscuro md:text-3xl">
             Welcome to<br class="md:hidden">
             our<br class="md:hidden">
             sanctuary<br>
@@ -497,7 +611,7 @@
         <div class="grid grid-cols-1 gap-10 md:grid-cols-[12rem_14rem_minmax(0,32rem)] md:gap-x-24 md:px-5">
 
             <nav aria-label="Contents">
-                <h2 class="mb-5 text-base md:text-lg">Contents</h2>
+                <h2 class="mb-5 text-base md:text-lg titulo-animado">Contents</h2>
 
                 <ul class="space-y-0.5 whitespace-nowrap text-base md:text-lg">
                     <li>
@@ -513,7 +627,7 @@
             </nav>
 
             <div>
-                <h2 class="mb-5 text-base md:text-lg">Contact</h2>
+                <h2 class="mb-5 text-base md:text-lg titulo-animado">Contact</h2>
 
                 <ul class="space-y-0.5 whitespace-nowrap text-base md:text-lg">
 
@@ -534,18 +648,19 @@
 
                     <li class="flex items-center gap-3">
                         <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="#" class="transition-colors hover:text-hovernegro">Whatever</a>
+                        <a href="#" class="transition-colors hover:text-hovernegro">Write us a message</a>
                     </li>
 
                 </ul>
             </div>
 
             <div>
-                <label for="footer-email" class="mb-4 block text-base uppercase md:text-lg titulo-animado">
+                <label for="footer-email" class="mb-4 block text-base  md:text-lg titulo-animado">
                     Subscribe
                 </label>
 
                 <input
+                    placeholder="Your email"
                     id="footer-email"
                     type="email"
                     autocomplete="email"
@@ -560,7 +675,7 @@
                 Seal & Stories
             </p>
 
-            <small class="mt-4 block text-sm uppercase md:text-base titulo-animado">
+            <small class="mt-4 block text-sm  md:text-base titulo-animado">
                 Copyright © 2018-2026 Seal & Stories. All rights reserved.
             </small>
         </div>

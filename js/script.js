@@ -276,7 +276,7 @@ if (
         ease: "none",
         duration: () => Math.max(
             1,
-            calcularDistanciaCarrusel() / 350
+            calcularDistanciaCarrusel() / 250
         )
     }, 1.5);
 }
