@@ -1,5 +1,7 @@
 
-/* LENIS */
+/* =========================================
+   LENIS
+========================================= */
 
 const lenis = new Lenis({
     autoRaf: true,
@@ -21,7 +23,9 @@ window.scrollTo({
 });
 
 
-/* MODO CLARO Y OSCURO */
+/* =========================================
+   MODO CLARO Y OSCURO
+========================================= */
 
 const raiz = $("html");
 const botonClaro = $(".btn-claro");
@@ -58,7 +62,9 @@ if (temaGuardado === "oscuro") {
 actualizarTema();
 
 
-/* MENÚ DE NAVEGACIÓN */
+/* =========================================
+   MENÚ DE NAVEGACIÓN
+========================================= */
 
 const menu = $("#menu");
 const botonMenu = $("#boton-menu");
@@ -104,7 +110,9 @@ $(window).on("resize", function () {
 });
 
 
-/* GALERÍA Y APADRINAMIENTO */
+/* =========================================
+   GALERÍA Y APADRINAMIENTO
+========================================= */
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -123,7 +131,6 @@ const apadrinamiento = $("#apadrinamiento");
 const apadrinamientoContenido = $(".apadrinamiento-contenido");
 const apadrinamientoTrack = $(".apadrinamiento-track");
 
-
 let timelineGaleria = null;
 
 if (
@@ -139,14 +146,16 @@ if (
     apadrinamientoTrack.length
 ) {
 
-    // Calcular la distancia del desplazamiento horizontal.
+    // Calcular el recorrido horizontal real del carrusel.
     function calcularDistanciaCarrusel() {
-
         const track = apadrinamientoTrack[0];
+        const contenedor = apadrinamiento[0];
+
+        if (!track || !contenedor) return 0;
 
         return Math.max(
             0,
-            track.scrollWidth - document.documentElement.clientWidth
+            track.scrollWidth - contenedor.clientWidth
         );
     }
 
@@ -190,13 +199,16 @@ if (
     });
 
     // Timeline de la galería y el apadrinamiento.
-    const timelineGaleria = gsap.timeline({
+    timelineGaleria = gsap.timeline({
         scrollTrigger: {
             trigger: galeria[0],
             start: "top top",
+
+            // El recorrido se adapta al ancho real del carrusel.
             end: () => "+=" + (
                 1500 + calcularDistanciaCarrusel()
             ),
+
             scrub: 1,
             pin: galeriaScroll[0],
             anticipatePin: 1,
@@ -249,6 +261,14 @@ if (
         duration: 1
     }, 0.5);
 
+
+    /* =========================================
+       APADRINAMIENTO
+    ========================================= */
+
+    // Punto exacto en el que aparece el contenido.
+    timelineGaleria.addLabel("apadrinamiento", 1.5);
+
     // Aparece el contenido del apadrinamiento.
     timelineGaleria.to(apadrinamientoContenido[0], {
         autoAlpha: 1,
@@ -256,8 +276,7 @@ if (
         duration: 0.3
     }, "apadrinamiento");
 
-
-    // Desplazamiento horizontal del carrusel.
+    // El carrusel empieza a moverse después de aparecer.
     timelineGaleria.to(apadrinamientoTrack[0], {
         x: () => -calcularDistanciaCarrusel(),
         ease: "none",
@@ -265,7 +284,7 @@ if (
             1,
             calcularDistanciaCarrusel() / 250
         )
-    }, 1.5);
+    }, "apadrinamiento+=0.3");
 
 
     /* =========================================
@@ -273,32 +292,30 @@ if (
     ========================================= */
 
     window.irAApadrinamiento = function () {
-
         const trigger = timelineGaleria.scrollTrigger;
 
         if (!trigger) return;
 
-        // Obtener el punto de aparición del contenido
         const progreso = timelineGaleria.labels.apadrinamiento;
 
-        const progresoTotal = progreso / timelineGaleria.duration();
+        const progresoTotal =
+            progreso / timelineGaleria.duration();
 
-        // Calcular la posición real de scroll
-        const posicionDestino = trigger.start +
+        const posicionDestino =
+            trigger.start +
             (trigger.end - trigger.start) * progresoTotal;
 
-        // Desplazarse hasta el apadrinamiento
         lenis.scrollTo(posicionDestino, {
-            duration:  2.5,
+            duration: 2.5,
             force: true
         });
-
     };
-
 }
 
 
-/* TÍTULOS ANIMADOS AL HACER SCROLL */
+/* =========================================
+   TÍTULOS ANIMADOS AL HACER SCROLL
+========================================= */
 
 const observerTitulos = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
@@ -317,7 +334,9 @@ document.querySelectorAll(".titulo-animado").forEach((titulo) => {
 });
 
 
-/* MISSION, VISION & VALUES */
+/* =========================================
+   MISSION, VISION & VALUES
+========================================= */
 
 const mvvDiagram = document.querySelector(".mvv-diagram");
 
@@ -379,7 +398,9 @@ if (mvvDiagram) {
 }
 
 
-/* INTERACCIÓN DE LAS TARJETAS MVV */
+/* =========================================
+   INTERACCIÓN DE LAS TARJETAS MVV
+========================================= */
 
 const mvvInteractiveCards = document.querySelectorAll(".mvv-card");
 
@@ -402,8 +423,11 @@ mvvInteractiveCards.forEach((card) => {
 });
 
 
-/* ACTUALIZAR MEDIDAS */
+/* =========================================
+   ACTUALIZAR MEDIDAS
+========================================= */
 
+// Actualizar después de cargar todos los recursos.
 $(window).on("load", function () {
     ScrollTrigger.refresh();
 });
