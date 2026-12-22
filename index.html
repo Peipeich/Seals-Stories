@@ -191,7 +191,25 @@
         </div>
 
     </header>
+    <!-- =====================================
+     3D SEAL
+====================================== -->
 
+<div id="seal-container">
+    <model-viewer
+        id="seal3d"
+        src="media/models/seal.glb"
+        autoplay
+        camera-orbit="0deg 90deg 5m"
+camera-target="0m 0m 0m"
+field-of-view="45deg"
+        interaction-prompt="none"
+        disable-zoom
+        disable-pan
+        shadow-intensity="0">
+    </model-viewer>
+
+</div>
 
     <!-- =====================================
        HOME
@@ -697,6 +715,11 @@
 
     <!-- LENIS: SMOOTH SCROLL -->
     <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+   
+        <!-- MODEL VIEWER -->
+    <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+    </script> 
 
     <!-- CUSTOM JAVASCRIPT -->
     <script src="js/carga.js"></script>
