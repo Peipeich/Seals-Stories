@@ -265,3 +265,62 @@ body {
 }
 
 
+/* =========================================
+   ABOUT US
+========================================= */
+
+#aboutus {
+    position: relative;
+    isolation: isolate;
+    background-color: #DCE2E2;
+    color: var(--color-negro);
+}
+
+/* SECTION LABELS */
+#aboutus .about-label {
+    color: var(--color-azuloscuro);
+    letter-spacing: 0.25em;
+}
+
+/* MAIN TITLE */
+#aboutus .about-title {
+    font-family: var(--font-labrada);
+    font-weight: 400;
+}
+
+/* DIVIDER */
+#aboutus .about-divider {
+    width: 48px;
+    height: 1px;
+    background-color: var(--color-azuloscuro);
+    opacity: 0.6;
+}
+
+/* INTRODUCTION */
+#aboutus .about-intro {
+    max-width: 650px;
+}
+
+/* PURPOSE */
+#aboutus .about-purpose {
+    max-width: 650px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    #aboutus {
+        padding-top: 7rem;
+        padding-bottom: 7rem;
+    }
+
+    #aboutus .about-intro {
+        max-width: 100%;
+    }
+
+    #aboutus .about-purpose {
+        max-width: 100%;
+    }
+}
+
+
+
