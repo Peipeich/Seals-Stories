@@ -23,23 +23,14 @@ const lenis = new Lenis({
     wheelMultiplier: 1
 });
 
-// Conectar Lenis con ScrollTrigger.
+// Una única conexión entre Lenis y ScrollTrigger.
 lenis.on("scroll", ScrollTrigger.update);
 
 // Limpiar memoria de scroll anterior.
 ScrollTrigger.clearScrollMemory("manual");
 
-// Comprobar si existe loader.
-const loader = document.querySelector("#loader");
-
-let scrollHabilitado = !loader;
-
 // Detener el scroll mientras se muestra el loader.
-if (loader) {
-    lenis.stop();
-} else {
-    lenis.start();
-}
+lenis.stop();
 
 
 /* =========================================
@@ -66,11 +57,8 @@ window.addEventListener("pageshow", () => {
     resetPageScroll();
 
     requestAnimationFrame(() => {
-
         resetPageScroll();
-
         ScrollTrigger.refresh();
-
     });
 
 });
@@ -80,18 +68,21 @@ window.addEventListener("pageshow", () => {
    4. FINALIZAR LOADER
 ========================================= */
 
-// Llamar a esta función cuando termine
-// la animación de salida del loader.
+// Llama a esta función cuando termine la animación
+// de salida del loader.
 
 window.activarScrollDespuesDelLoader = function () {
-
-    scrollHabilitado = true;
 
     lenis.start();
 
     ScrollTrigger.refresh();
 
 };
+
+// Si no existe loader, activar el scroll directamente.
+if (!document.querySelector("#loader")) {
+    lenis.start();
+}
 
 
 /* =========================================
@@ -111,7 +102,6 @@ function actualizarTema() {
 
 }
 
-// Modo claro.
 botonClaro.on("click", function () {
 
     raiz.removeClass("dark");
@@ -122,7 +112,6 @@ botonClaro.on("click", function () {
 
 });
 
-// Modo oscuro.
 botonOscuro.on("click", function () {
 
     raiz.addClass("dark");
@@ -133,7 +122,7 @@ botonOscuro.on("click", function () {
 
 });
 
-// Recuperar tema guardado.
+// Recuperar el tema guardado.
 const temaGuardado = localStorage.getItem("tema");
 
 if (temaGuardado === "oscuro") {
@@ -161,13 +150,9 @@ function alternarMenu(abrir) {
     botonMenu.attr("aria-expanded", String(abrir));
 
     if (abrir) {
-
         lenis.stop();
-
-    } else if (scrollHabilitado) {
-
+    } else {
         lenis.start();
-
     }
 
 }
@@ -218,19 +203,18 @@ window.addEventListener("resize", () => {
    7. GALERÍA — INTERACCIÓN TÁCTIL
 ========================================= */
 
-const galeria = document.querySelector("#galeria");
+const galeriaElement = document.querySelector("#galeria");
 
-if (galeria) {
+if (galeriaElement) {
 
     const galeriaEsMovil = window.matchMedia(
         "(max-width: 767px), (hover: none) and (pointer: coarse)"
     );
 
-    const galeriaItems = galeria.querySelectorAll(
+    const galeriaItems = galeriaElement.querySelectorAll(
         ".galeria-item"
     );
 
-    // Cerrar todas las tarjetas.
     function cerrarTarjetasGaleria() {
 
         galeriaItems.forEach((item) => {
@@ -239,43 +223,31 @@ if (galeria) {
 
     }
 
-    // Gestionar los toques dentro de la galería.
-    galeria.addEventListener("click", (e) => {
-
-        if (!galeriaEsMovil.matches) return;
-
-        if (!(e.target instanceof Element)) return;
+    // Delegación de eventos para las tarjetas.
+    galeriaElement.addEventListener("click", (e) => {
 
         const item = e.target.closest(".galeria-item");
 
-        if (!item || !galeria.contains(item)) return;
+        // No hacer nada si no se ha tocado una tarjeta.
+        if (!item || !galeriaEsMovil.matches) return;
 
         const yaActiva = item.classList.contains("is-active");
 
-        // SEGUNDO TOQUE EN LA MISMA TARJETA.
-        // Navegar al enlace.
-        if (yaActiva) {
+        // Primer toque: mostrar el texto.
+        if (!yaActiva) {
 
-            const destino = item.getAttribute("href");
+            e.preventDefault();
 
-            if (destino) {
+            cerrarTarjetasGaleria();
 
-                e.preventDefault();
-
-                window.location.assign(destino);
-
-            }
+            item.classList.add("is-active");
 
             return;
 
         }
 
-        // PRIMER TOQUE O TOQUE EN OTRA TARJETA.
-        e.preventDefault();
-
-        cerrarTarjetasGaleria();
-
-        item.classList.add("is-active");
+        // Segundo toque: permitir la navegación.
+        item.classList.remove("is-active");
 
     });
 
@@ -284,13 +256,7 @@ if (galeria) {
 
         if (!galeriaEsMovil.matches) return;
 
-        if (!(e.target instanceof Element)) return;
-
-        const item = e.target.closest(
-            "#galeria .galeria-item"
-        );
-
-        if (!item) {
+        if (!e.target.closest("#galeria .galeria-item")) {
             cerrarTarjetasGaleria();
         }
 
@@ -298,9 +264,7 @@ if (galeria) {
 
     // Limpiar estados al cambiar entre móvil y escritorio.
     galeriaEsMovil.addEventListener("change", () => {
-
         cerrarTarjetasGaleria();
-
     });
 
 }
@@ -310,6 +274,7 @@ if (galeria) {
    8. GALERÍA Y APADRINAMIENTO
 ========================================= */
 
+const galeria = document.querySelector("#galeria");
 const galeriaScroll = document.querySelector(".galeria-scroll");
 const galeriaMarco = document.querySelector(".galeria-marco");
 const galeriaCollage = document.querySelector(".galeria-collage");
@@ -546,7 +511,7 @@ if (
 
 
     /* =========================================
-       IR DIRECTAMENTE A APADRINAMIENTO
+       IR DIRECTAMENTE A SPONSOR
     ========================================= */
 
     window.irAApadrinamiento = function () {
@@ -597,23 +562,14 @@ document.querySelectorAll('#menu a[href^="#"]').forEach((link) => {
 
         e.preventDefault();
 
-        // Cerrar menú móvil.
+        // Cerrar el menú móvil.
         alternarMenu(false);
 
         // Apadrinamiento: ir al punto de la animación.
         if (targetId === "#apadrinamiento") {
 
             if (typeof window.irAApadrinamiento === "function") {
-
                 window.irAApadrinamiento();
-
-            } else {
-
-                lenis.scrollTo(target, {
-                    offset: 0,
-                    duration: 1.2
-                });
-
             }
 
             return;
@@ -668,16 +624,13 @@ if (titulosAnimados.length) {
     );
 
     titulosAnimados.forEach((titulo) => {
-
         observerTitulos.observe(titulo);
-
     });
 
 }
 
-
 /* =========================================
-   11. ACTUALIZAR SCROLLTRIGGER
+   13. ACTUALIZAR SCROLLTRIGGER
 ========================================= */
 
 // Refrescar al terminar de cargar los recursos.
@@ -701,3 +654,4 @@ window.addEventListener("resize", () => {
     });
 
 });
+
