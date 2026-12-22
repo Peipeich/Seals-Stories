@@ -208,97 +208,146 @@ window.addEventListener("resize", () => {
 
 
 /* =========================================
-   7. GALERÍA — INTERACCIÓN TÁCTIL
+   7. GALERÍA — INTERACCIONES MÓVILES
 ========================================= */
 
-const galeriaElement = document.querySelector("#galeria");
+const galeriaCollageMovil = document.querySelector(
+    ".galeria-collage"
+);
 
-if (galeriaElement) {
+const tarjetasGaleria = document.querySelectorAll(
+    "#galeria .galeria-item"
+);
 
-    const galeriaEsMovil = window.matchMedia(
-        "(max-width: 767px), (hover: none) and (pointer: coarse)"
-    );
+// Detectar dispositivos táctiles.
+const consultaMovil = window.matchMedia(
+    "(hover: none), (pointer: coarse)"
+);
 
-    const galeriaItems =
-        galeriaElement.querySelectorAll(".galeria-item");
+// Guardar la tarjeta que tiene el texto abierto.
+let tarjetaActiva = null;
 
-    let ultimoItemActivo = null;
 
-    // Cerrar todas las tarjetas.
-    function cerrarTarjetasGaleria() {
+// Cerrar una tarjeta.
+function cerrarTarjetaMovil() {
 
-        galeriaItems.forEach((item) => {
+    if (!tarjetaActiva) return;
 
-            item.classList.remove("active");
-            item.classList.remove("is-active");
+    tarjetaActiva.classList.remove("movil-activo");
 
-        });
+    tarjetaActiva = null;
 
-        ultimoItemActivo = null;
+}
 
-    }
 
-    galeriaElement.addEventListener("click", (e) => {
+// Abrir una tarjeta.
+function abrirTarjetaMovil(tarjeta) {
 
-        const item = e.target.closest(".galeria-item");
+    // Cerrar la anterior.
+    cerrarTarjetaMovil();
 
-        if (!item || !galeriaEsMovil.matches) return;
+    // Abrir la nueva.
+    tarjeta.classList.add("movil-activo");
 
-        const yaActiva =
-            item.classList.contains("is-active") &&
-            ultimoItemActivo === item;
+    tarjetaActiva = tarjeta;
 
-        // PRIMER TOQUE: mostrar información.
-        if (!yaActiva) {
+}
+
+
+// Limpiar todas las tarjetas.
+function limpiarGaleriaMovil() {
+
+    tarjetasGaleria.forEach((tarjeta) => {
+
+        tarjeta.classList.remove("movil-activo");
+
+    });
+
+    tarjetaActiva = null;
+
+}
+
+
+// Interacciones táctiles.
+if (galeriaCollageMovil) {
+
+    galeriaCollageMovil.addEventListener("click", (e) => {
+
+        // En escritorio no intervenir.
+        if (!consultaMovil.matches) return;
+
+        const tarjeta = e.target.closest(".galeria-item");
+
+        // Ignorar clics que no sean sobre tarjetas.
+        if (
+            !tarjeta ||
+            !galeriaCollageMovil.contains(tarjeta)
+        ) {
+            return;
+        }
+
+        // PRIMER TOQUE:
+        // Mostrar el texto y evitar abrir el enlace.
+        if (tarjetaActiva !== tarjeta) {
 
             e.preventDefault();
 
-            cerrarTarjetasGaleria();
-
-            item.classList.add("active", "is-active");
-
-            ultimoItemActivo = item;
+            abrirTarjetaMovil(tarjeta);
 
             return;
 
         }
 
-        // SEGUNDO TOQUE: navegar.
-        const href = item.getAttribute("href");
-
-        if (!href || !href.startsWith("#")) return;
-
-        const destino = document.querySelector(href);
-
-        if (destino) {
-
-            e.preventDefault();
-
-            cerrarTarjetasGaleria();
-
-            lenis.scrollTo(destino, {
-                offset: -20,
-                duration: 1
-            });
-
-        }
+        // SEGUNDO TOQUE:
+        // La tarjeta ya está abierta.
+        // Permitir que funcione su enlace.
+        cerrarTarjetaMovil();
 
     });
 
-    // Tocar fuera de las tarjetas cierra la selección.
+
+    // Cerrar al tocar fuera de las tarjetas.
     document.addEventListener("click", (e) => {
 
-        if (!galeriaEsMovil.matches) return;
+        if (!consultaMovil.matches) return;
 
-        if (!e.target.closest("#galeria .galeria-item")) {
-            cerrarTarjetasGaleria();
+        if (
+            !tarjetaActiva ||
+            galeriaCollageMovil.contains(e.target)
+        ) {
+            return;
+        }
+
+        cerrarTarjetaMovil();
+
+    });
+
+
+    // Cerrar con Escape.
+    document.addEventListener("keydown", (e) => {
+
+        if (e.key === "Escape") {
+            cerrarTarjetaMovil();
         }
 
     });
 
-    // Limpiar estados al cambiar de dispositivo.
-    galeriaEsMovil.addEventListener("change", () => {
-        cerrarTarjetasGaleria();
+
+    // Limpiar al cambiar de sección mediante un enlace.
+    window.addEventListener("hashchange", () => {
+
+        cerrarTarjetaMovil();
+
+    });
+
+
+    // Limpiar al cambiar de móvil a escritorio.
+    consultaMovil.addEventListener("change", (e) => {
+
+        if (!e.matches) {
+            limpiarGaleriaMovil();
+        }
+
     });
 
 }
@@ -388,6 +437,12 @@ if (
 
     gsap.set(apadrinamientoTrack[0], {
         x: 0
+    });
+
+    // El panel no debe bloquear el hover de la galería
+    // mientras todavía está oculto.
+    gsap.set(apadrinamiento[0], {
+        pointerEvents: "none"
     });
 
 
@@ -515,6 +570,15 @@ if (
     ========================================= */
 
     timelineGaleria.addLabel("apadrinamiento", 1.15);
+
+    // Activar los eventos del panel justo cuando
+    // comienza a aparecer el contenido.
+    // Al retroceder el scroll, GSAP revierte este cambio.
+    timelineGaleria.set(apadrinamiento[0], {
+
+        pointerEvents: "auto"
+
+    }, "apadrinamiento");
 
     timelineGaleria.to(apadrinamientoContenido[0], {
 

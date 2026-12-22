@@ -63,6 +63,7 @@ body {
     overflow-x: hidden;
 }
 
+
 /* Tipografía */
 
 h1,
@@ -191,90 +192,62 @@ h6,
    7. GALERÍA DE FOCAS
 ========================================= */
 
-/* Título */
 
-.galeria-heading {
-    width: 100vw;
-
-    font-size: clamp(3.2rem, 14vw, 5rem);
-    line-height: 0.85;
-    text-align: center;
-}
-
-.galeria-heading span {
-    display: block;
-}
-
-
-/* Tarjetas */
-
-#galeria .galeria-item {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-/* Overlay */
-
-#galeria .galeria-item .galeria-overlay {
-    opacity: 0;
-}
-
-
-/* Hover en ordenador */
+/* -----------------------------------------
+   ESCRITORIO — HOVER
+----------------------------------------- */
 
 @media (hover: hover) and (pointer: fine) {
 
+    #galeria .galeria-item {
+        transition:
+            box-shadow 0.4s ease;
+    }
+
+    #galeria .galeria-item .galeria-overlay {
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            opacity 0.35s ease,
+            visibility 0.35s ease;
+    }
+
     #galeria .galeria-item:hover .galeria-overlay {
         opacity: 1;
+        visibility: visible;
     }
 
 }
 
 
-/* Interacción táctil */
+/* -----------------------------------------
+   MÓVIL — ESTADO INICIAL
+----------------------------------------- */
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
 
-    #galeria .galeria-item.active .galeria-overlay,
-    #galeria .galeria-item.is-active .galeria-overlay {
+    #galeria .galeria-item {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #galeria .galeria-item .galeria-overlay {
+        opacity: 0;
+        visibility: hidden;
+
+        pointer-events: none;
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    /* Mostrar el texto cuando la tarjeta
+       recibe la clase movil-activo. */
+
+    #galeria .galeria-item.movil-activo .galeria-overlay {
         opacity: 1;
-    }
-
-}
-
-
-/* Comportamiento táctil mejorado */
-
-@media (max-width: 767px), (hover: none) and (pointer: coarse) {
-
-    #galeria .galeria-item:hover {
-        transform: none;
-        box-shadow: none;
-    }
-
-    #galeria .galeria-item.active,
-    #galeria .galeria-item.is-active {
-        z-index: 999 !important;
-        transform: scale(1.08);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    #galeria .galeria-item.active .galeria-overlay,
-    #galeria .galeria-item.is-active .galeria-overlay {
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
-
-}
-
-
-/* Tamaño de tarjetas en móvil */
-
-@media (max-width: 767px) {
-
-    .galeria-item {
-        width: 22% !important;
+        visibility: visible;
     }
 
 }
@@ -295,7 +268,12 @@ h6,
 
     overflow: hidden;
     box-sizing: border-box;
+
+    /* GSAP activa los eventos al llegar
+       al momento de aparición del panel. */
+    pointer-events: none;
 }
+
 
 .apadrinamiento-contenido {
     position: relative;
@@ -307,6 +285,7 @@ h6,
     box-sizing: border-box;
 }
 
+
 .apadrinamiento-titulo {
     width: 100%;
 
@@ -315,6 +294,7 @@ h6,
 
     box-sizing: border-box;
 }
+
 
 .apadrinamiento-titulo h2 {
     width: 100%;
@@ -531,6 +511,7 @@ h6,
     color: var(--color-negro);
 }
 
+
 .impact-inner {
     display: flex;
     flex-direction: column;
@@ -555,6 +536,7 @@ h6,
     margin-bottom: clamp(3rem, 8vh, 6rem);
 }
 
+
 .impact-eyebrow {
     display: block;
 
@@ -565,6 +547,7 @@ h6,
     text-transform: uppercase;
 }
 
+
 .impact-heading {
     margin: 0;
 
@@ -573,6 +556,7 @@ h6,
     line-height: 1.05;
     text-transform: uppercase;
 }
+
 
 .impact-description {
     max-width: 390px;
@@ -614,6 +598,7 @@ h6,
     overflow: hidden;
 }
 
+
 .impact-number {
     display: inline-block;
 
@@ -624,6 +609,7 @@ h6,
 
     font-variant-numeric: tabular-nums;
 }
+
 
 .impact-percent {
     margin-left: 0.2rem;
@@ -727,6 +713,10 @@ h6,
         display: inline;
     }
 
+   
+
+
+
 }
 
 
@@ -735,6 +725,34 @@ h6,
 ========================================= */
 
 @media (max-width: 767px) {
+
+    /* Galería */
+
+    .galeria-heading {
+        width: 100%;
+        max-width: 100%;
+
+        font-size: clamp(2.5rem, 11vw, 4rem);
+        line-height: 0.95;
+
+        white-space: normal;
+        text-align: center;
+    }
+
+    .galeria-heading span {
+        display: block;
+    }
+
+     #galeria .galeria-item{
+        transform: scale(1.60);
+        transform-origin: center;
+    }
+    
+    .galeria-overlay {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
 
     /* Mission, Vision & Values */
 
@@ -829,4 +847,77 @@ h6,
         transform: none;
     }
 
+}
+
+@media (hover: none), (pointer: coarse) {
+
+    #galeria .galeria-item.movil-activo {
+        position: fixed;
+        width: min(85vw, 420px);
+        height: min(75dvh, 560px);
+
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+
+        z-index: 9999;
+        overflow: hidden;
+        border-radius: 12px;
+
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    #galeria .galeria-item.movil-activo .galeria-overlay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        font-size: 16px;
+        line-height: 1.5;
+        padding: 20px;
+    }
+
+    #galeria .galeria-item.movil-activo .galeria-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    font-size: clamp(26px, 8vw, 36px);
+    line-height: 1.25;
+    padding: 28px;
+}
+@media (hover: none), (pointer: coarse) {
+
+    #galeria .galeria-item.movil-activo .galeria-overlay {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 16px;
+        padding: 28px;
+    }
+
+    /* TÍTULO */
+    #galeria .galeria-item.movil-activo .galeria-overlay h3 {
+        font-size: 34px !important;
+        line-height: 1.1 !important;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* PÁRRAFO */
+    #galeria .galeria-item.movil-activo .galeria-overlay p {
+        font-size: 19px !important;
+        line-height: 1.5 !important;
+        font-weight: 400;
+        margin: 0;
+    }
+
+}
 }
