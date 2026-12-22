@@ -324,7 +324,6 @@ h6,
     pointer-events: none;
 }
 
-
 .apadrinamiento-contenido {
     position: relative;
 
@@ -335,7 +334,6 @@ h6,
     box-sizing: border-box;
 }
 
-
 .apadrinamiento-titulo {
     width: 100%;
 
@@ -344,7 +342,6 @@ h6,
 
     box-sizing: border-box;
 }
-
 
 .apadrinamiento-titulo h2 {
     width: 100%;
@@ -561,7 +558,6 @@ h6,
     color: var(--color-negro);
 }
 
-
 .impact-inner {
     display: flex;
     flex-direction: column;
@@ -586,7 +582,6 @@ h6,
     margin-bottom: clamp(3rem, 8vh, 6rem);
 }
 
-
 .impact-eyebrow {
     display: block;
 
@@ -597,7 +592,6 @@ h6,
     text-transform: uppercase;
 }
 
-
 .impact-heading {
     margin: 0;
 
@@ -606,7 +600,6 @@ h6,
     line-height: 1.05;
     text-transform: uppercase;
 }
-
 
 .impact-description {
     max-width: 390px;
@@ -648,7 +641,6 @@ h6,
     overflow: hidden;
 }
 
-
 .impact-number {
     display: inline-block;
 
@@ -659,7 +651,6 @@ h6,
 
     font-variant-numeric: tabular-nums;
 }
-
 
 .impact-percent {
     margin-left: 0.2rem;
@@ -717,7 +708,165 @@ h6,
 
 
 /* =========================================
-   12. TABLET Y ESCRITORIO
+   12. ABOUT US
+========================================= */
+
+#aboutus {
+    position: relative;
+    isolation: isolate;
+
+    background-color: var(--color-azulclaro);
+    color: var(--color-negro);
+}
+
+#aboutus .about-label {
+    color: var(--color-azuloscuro);
+    letter-spacing: 0.25em;
+}
+
+#aboutus .about-title {
+    font-family: var(--font-labrada);
+    font-weight: 400;
+}
+
+#aboutus .about-divider {
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-azuloscuro);
+    opacity: 0.6;
+}
+
+#aboutus .about-intro,
+#aboutus .about-purpose {
+    max-width: 650px;
+}
+
+
+/* Móvil */
+
+@media (max-width: 768px) {
+
+    #aboutus {
+        padding-top: 7rem;
+        padding-bottom: 7rem;
+    }
+
+    #aboutus .about-intro,
+    #aboutus .about-purpose {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================
+   13. LOGO
+========================================= */
+
+.logo-img {
+    display: block;
+
+    width: 65px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* Móvil */
+
+@media (max-width: 767px) {
+
+    .logo-img {
+        width: 55px;
+    }
+}
+
+
+/* Modo claro */
+
+.logo-img {
+    filter: brightness(0) saturate(100%);
+}
+
+
+/* Modo oscuro */
+
+.dark .logo-img {
+    filter:
+        brightness(0)
+        saturate(100%)
+        invert(89%)
+        sepia(8%)
+        saturate(300%)
+        hue-rotate(320deg)
+        brightness(94%);
+}
+
+
+/* =========================================
+   14. MODELO 3D — SEAL
+========================================= */
+
+#seal-container {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+#seal-motion,
+#seal-float {
+    width: 100%;
+    height: 100%;
+}
+
+#seal-motion {
+    position: absolute;
+    will-change: transform;
+}
+
+#seal3d {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+}
+
+
+/* Ajustes de visualización en móvil */
+
+@media (max-width: 767px) {
+
+    #seal-container {
+        height: 100dvh;
+        pointer-events: none;
+    }
+
+    #seal-motion,
+    #seal-float {
+        width: 100%;
+        height: 100%;
+    }
+
+    #seal3d {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+    }
+}
+
+
+/* =========================================
+   15. TABLET Y ESCRITORIO
 ========================================= */
 
 @media (min-width: 768px) {
@@ -760,7 +909,7 @@ h6,
 
 
 /* =========================================
-   13. MÓVIL
+   16. MÓVIL
 ========================================= */
 
 @media (max-width: 767px) {
@@ -768,18 +917,24 @@ h6,
     /* Loader */
 
     #loaderPercentage {
-       display: block !important;
+        display: block !important;
+
         position: absolute;
+
         bottom: 3%;
         left: 50%;
         right: auto;
+
         transform: translateX(-50%);
+
         z-index: 1000;
+
         font-size: 20px;
+
         opacity: 1;
         visibility: visible;
     }
-    
+
 
     /* Galería */
 
@@ -882,7 +1037,7 @@ h6,
 
 
 /* =========================================
-   14. ACCESIBILIDAD
+   17. ACCESIBILIDAD
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -902,80 +1057,4 @@ h6,
     .btn-oscuro:hover {
         transform: none;
     }
-}
-
-
-/* =========================================
-   ABOUT US
-========================================= */
-
-#aboutus {
-    position: relative;
-    isolation: isolate;
-    background-color: #DCE2E2;
-    color: var(--color-negro);
-}
-
-#aboutus .about-label {
-    color: var(--color-azuloscuro);
-    letter-spacing: 0.25em;
-}
-
-#aboutus .about-title {
-    font-family: var(--font-labrada);
-    font-weight: 400;
-}
-
-#aboutus .about-divider {
-    width: 48px;
-    height: 1px;
-    background-color: var(--color-azuloscuro);
-    opacity: 0.6;
-}
-
-#aboutus .about-intro,
-#aboutus .about-purpose {
-    max-width: 650px;
-}
-
-@media (max-width: 768px) {
-
-    #aboutus {
-        padding-top: 7rem;
-        padding-bottom: 7rem;
-    }
-
-    #aboutus .about-intro,
-    #aboutus .about-purpose {
-        max-width: 100%;
-    }
-
-}
-
-/* =========================================
-   LOGO
-========================================= */
-
-.logo-img {
-    display: block;
-    width: 65px;
-    height: auto;
-    object-fit: contain;
-}
-
-/* MOBILE */
-@media (max-width: 767px) {
-    .logo-img {
-        width: 55px;
-    }
-}
-
-/* LIGHT MODE */
-.logo-img {
-    filter: brightness(0) saturate(100%);
-}
-
-/* DARK MODE */
-.dark .logo-img {
-    filter: brightness(0) saturate(100%) invert(89%) sepia(8%) saturate(300%) hue-rotate(320deg) brightness(94%);
 }

@@ -776,3 +776,225 @@ window.addEventListener("resize", () => {
 
 });
 
+/* =========================================
+   SEAL 3D - HERO STORYBOARD
+   AISLADA DEL RESTO DE SECCIONES
+========================================= */
+
+const seal = document.querySelector("#seal3d");
+const sealMotion = document.querySelector("#seal-motion");
+const sealFloat = document.querySelector("#seal-float");
+const sealContainer = document.querySelector("#seal-container");
+
+if (seal && sealMotion && sealFloat && sealContainer) {
+
+    function iniciarAnimacionFoca() {
+
+        if (seal.dataset.animacionIniciada === "true") return;
+        seal.dataset.animacionIniciada = "true";
+
+        seal.animationName = "animation_0";
+        seal.pause();
+        seal.currentTime = 0;
+
+        const ancho = () => window.innerWidth;
+        const alto = () => window.innerHeight;
+
+        const trayectoria = { progreso: 0 };
+
+        // CURVA DE MOVIMIENTO
+        function calcularCurva(t) {
+
+            const p0 = {
+                x: -ancho() * 1.05,
+                y: alto() * 0.18
+            };
+
+            const p1 = {
+                x: -ancho() * 0.45,
+                y: -alto() * 0.18
+            };
+
+            const p2 = {
+                x: ancho() * 0.48,
+                y: -alto() * 0.18
+            };
+
+            const p3 = {
+                x: ancho() * 1.20,
+                y: alto() * 0.50
+            };
+
+            const u = 1 - t;
+
+            const x =
+                Math.pow(u, 3) * p0.x +
+                3 * Math.pow(u, 2) * t * p1.x +
+                3 * u * Math.pow(t, 2) * p2.x +
+                Math.pow(t, 3) * p3.x;
+
+            const y =
+                Math.pow(u, 3) * p0.y +
+                3 * Math.pow(u, 2) * t * p1.y +
+                3 * u * Math.pow(t, 2) * p2.y +
+                Math.pow(t, 3) * p3.y;
+
+            const dx =
+                3 * Math.pow(u, 2) * (p1.x - p0.x) +
+                6 * u * t * (p2.x - p1.x) +
+                3 * Math.pow(t, 2) * (p3.x - p2.x);
+
+            const dy =
+                3 * Math.pow(u, 2) * (p1.y - p0.y) +
+                6 * u * t * (p2.y - p1.y) +
+                3 * Math.pow(t, 2) * (p3.y - p2.y);
+
+            const angulo = Math.atan2(dy, dx) * (180 / Math.PI);
+
+            return { x, y, angulo };
+        }
+
+        // POSICIÓN INICIAL
+        gsap.set(sealContainer, {
+            autoAlpha: 1
+        });
+
+        gsap.set(sealMotion, {
+            x: () => -ancho() * 1.05,
+            y: () => alto() * 0.18,
+            rotation: 0,
+            scale: 0.9,
+            transformOrigin: "center center"
+        });
+
+        gsap.set(sealFloat, {
+            y: 0,
+            rotation: 0
+        });
+
+        // ACTUALIZAR POSICIÓN
+        function actualizarPosicion() {
+
+            const punto = calcularCurva(trayectoria.progreso);
+
+            gsap.set(sealMotion, {
+                x: punto.x,
+                y: punto.y,
+                rotation: gsap.utils.clamp(-10, 10, punto.angulo)
+            });
+        }
+
+        // MOVIMIENTO LIMITADO AL HOME
+        const recorridoFoca = gsap.timeline({
+
+            scrollTrigger: {
+
+                trigger: "#home",
+
+                start: "top top",
+
+                end: "bottom top",
+
+                scrub: 1.2,
+
+                pin: false,
+
+                invalidateOnRefresh: true,
+
+                onEnter: () => {
+                    gsap.set(sealContainer, { autoAlpha: 1 });
+                },
+
+                onLeave: () => {
+                    gsap.set(sealContainer, { autoAlpha: 0 });
+                },
+
+                onEnterBack: () => {
+                    gsap.set(sealContainer, { autoAlpha: 1 });
+                },
+
+                onLeaveBack: () => {
+                    gsap.set(sealContainer, { autoAlpha: 0 });
+                }
+
+            }
+
+        });
+
+        recorridoFoca.to(trayectoria, {
+
+            progreso: 1,
+
+            duration: 3,
+
+            ease: "none",
+
+            onUpdate: actualizarPosicion
+
+        }, 0);
+
+        recorridoFoca.to(seal, {
+
+            currentTime: 3,
+
+            duration: 3,
+
+            ease: "none"
+
+        }, 0);
+
+        ScrollTrigger.refresh();
+    }
+
+    // ESPERAR A QUE EL MODELO ESTÉ CARGADO
+    if (seal.loaded) {
+
+        iniciarAnimacionFoca();
+
+    } else {
+
+        seal.addEventListener("load", iniciarAnimacionFoca, {
+            once: true
+        });
+
+    }
+}
+
+/* =========================================
+   SEAL 3D — ENCUADRE RESPONSIVE
+========================================= */
+
+customElements.whenDefined("model-viewer").then(() => {
+
+    const seal = document.querySelector("#seal3d");
+
+    if (!seal) return;
+
+    function ajustarCamaraFoca() {
+
+        const esMovil = window.matchMedia("(max-width: 767px)").matches;
+
+        if (esMovil) {
+
+            // Alejar la cámara para mostrar la foca completa.
+            seal.setAttribute(
+                "camera-orbit",
+                "270deg 90deg 8m"
+            );
+
+        } else {
+
+            // Mantener el encuadre original en escritorio.
+            seal.setAttribute(
+                "camera-orbit",
+                "270deg 90deg 5m"
+            );
+
+        }
+    }
+
+    ajustarCamaraFoca();
+
+    window.addEventListener("resize", ajustarCamaraFoca);
+
+});
