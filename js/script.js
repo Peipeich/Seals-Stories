@@ -1,7 +1,5 @@
 
-/* =========================================
-   LENIS
-========================================= */
+/* LENIS */
 
 const lenis = new Lenis({
     autoRaf: true,
@@ -10,7 +8,7 @@ const lenis = new Lenis({
     wheelMultiplier: 1
 });
 
-// Mientras está el loader, Lenis permanece parado.
+// Lenis permanece parado mientras se muestra el loader.
 lenis.stop();
 
 // Evitar recuperar una posición de scroll anterior.
@@ -23,44 +21,32 @@ window.scrollTo({
 });
 
 
-/* =========================================
-   MODO CLARO Y OSCURO
-========================================= */
+/* MODO CLARO Y OSCURO */
 
 const raiz = $("html");
 const botonClaro = $(".btn-claro");
 const botonOscuro = $(".btn-oscuro");
 
-// Actualizar el estado visual de los botones
 function actualizarTema() {
-
     const oscuro = raiz.hasClass("dark");
 
     botonClaro.attr("aria-pressed", String(!oscuro));
     botonOscuro.attr("aria-pressed", String(oscuro));
 }
 
-// Activar modo claro
 botonClaro.on("click", function () {
-
     raiz.removeClass("dark");
-
     localStorage.setItem("tema", "claro");
-
     actualizarTema();
 });
 
-// Activar modo oscuro
 botonOscuro.on("click", function () {
-
     raiz.addClass("dark");
-
     localStorage.setItem("tema", "oscuro");
-
     actualizarTema();
 });
 
-// Recuperar el tema guardado
+// Recuperar el tema guardado.
 const temaGuardado = localStorage.getItem("tema");
 
 if (temaGuardado === "oscuro") {
@@ -72,17 +58,13 @@ if (temaGuardado === "oscuro") {
 actualizarTema();
 
 
-/* =========================================
-   NAV MENU
-========================================= */
+/* MENÚ DE NAVEGACIÓN */
 
 const menu = $("#menu");
 const botonMenu = $("#boton-menu");
 
 function alternarMenu(abrir) {
-
     menu.attr("data-abierto", String(abrir));
-
     botonMenu.attr("aria-expanded", String(abrir));
 
     if (abrir) {
@@ -92,32 +74,26 @@ function alternarMenu(abrir) {
     }
 }
 
-// Abrir y cerrar menú
 botonMenu.on("click", function () {
-
     const abierto = botonMenu.attr("aria-expanded") === "true";
-
     alternarMenu(!abierto);
 });
 
-// Cerrar con Escape
+// Cerrar el menú con Escape.
 $(document).on("keydown", function (e) {
-
     if (
         e.key === "Escape" &&
         botonMenu.attr("aria-expanded") === "true"
     ) {
         alternarMenu(false);
-
         botonMenu.trigger("focus");
     }
 });
 
-// Cerrar menú al pasar a escritorio
+// Cerrar el menú al cambiar a escritorio.
 let anchoAnterior = $(window).width();
 
 $(window).on("resize", function () {
-
     const anchoActual = $(window).width();
 
     if (anchoActual >= 768 && anchoAnterior < 768) {
@@ -128,13 +104,11 @@ $(window).on("resize", function () {
 });
 
 
-/* =========================================
-   GALERÍA + APADRINAMIENTO
-========================================= */
+/* GALERÍA Y APADRINAMIENTO */
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Sincronizar Lenis con ScrollTrigger
+// Sincronizar Lenis con ScrollTrigger.
 lenis.on("scroll", ScrollTrigger.update);
 
 const galeria = $("#galeria");
@@ -165,7 +139,7 @@ if (
     apadrinamientoTrack.length
 ) {
 
-    // Calcular cuánto debe desplazarse el carrusel
+    // Calcular la distancia del desplazamiento horizontal.
     function calcularDistanciaCarrusel() {
 
         const track = apadrinamientoTrack[0];
@@ -176,7 +150,7 @@ if (
         );
     }
 
-    // ESTADO INICIAL
+    // Estado inicial de la galería.
     gsap.set(galeriaMarco[0], {
         width: "94vw",
         height: "86svh",
@@ -215,9 +189,8 @@ if (
         x: 0
     });
 
-
-    // UNA SOLA TIMELINE PARA TODA LA EXPERIENCIA
-    timelineGaleria = gsap.timeline({
+    // Timeline de la galería y el apadrinamiento.
+    const timelineGaleria = gsap.timeline({
         scrollTrigger: {
             trigger: galeria[0],
             start: "top top",
@@ -231,8 +204,7 @@ if (
         }
     });
 
-
-    // 1. La imagen crece
+    // La imagen crece hasta ocupar la pantalla.
     timelineGaleria.to(galeriaMarco[0], {
         width: "100vw",
         height: "100svh",
@@ -241,8 +213,7 @@ if (
         duration: 1
     }, 0);
 
-
-    // 2. Aparece el título desde abajo
+    // Aparece el título.
     timelineGaleria.to(galeriaTitulo[0], {
         autoAlpha: 1,
         y: 0,
@@ -250,8 +221,7 @@ if (
         duration: 0.6
     }, 0.15);
 
-
-    // 3. Desaparece el collage
+    // Desaparece el collage.
     timelineGaleria.to(galeriaCollage[0], {
         autoAlpha: 0,
         scale: 1.05,
@@ -259,8 +229,7 @@ if (
         duration: 0.8
     }, 0.5);
 
-
-    // 4. Desaparece el título
+    // Desaparece el título.
     timelineGaleria.to(galeriaTitulo[0], {
         autoAlpha: 0,
         y: -30,
@@ -268,8 +237,7 @@ if (
         duration: 0.5
     }, 0.75);
 
-
-    // 5. La imagen protagonista ocupa la pantalla
+    // La imagen protagonista ocupa toda la pantalla.
     timelineGaleria.to(galeriaProtagonista[0], {
         left: "0%",
         top: "0%",
@@ -281,10 +249,7 @@ if (
         duration: 1
     }, 0.5);
 
-
-    // 6. Aparece el apadrinamiento
-    timelineGaleria.addLabel("apadrinamiento", 3);
-
+    // Aparece el contenido del apadrinamiento.
     timelineGaleria.to(apadrinamientoContenido[0], {
         autoAlpha: 1,
         ease: "none",
@@ -292,7 +257,7 @@ if (
     }, "apadrinamiento");
 
 
-    // 7. Desplazamiento horizontal del carrusel
+    // Desplazamiento horizontal del carrusel.
     timelineGaleria.to(apadrinamientoTrack[0], {
         x: () => -calcularDistanciaCarrusel(),
         ease: "none",
@@ -333,35 +298,16 @@ if (
 }
 
 
-/* =========================================
-   ACTUALIZAR MEDIDAS
-========================================= */
-
-$(window).on("load", function () {
-    ScrollTrigger.refresh();
-});
-
-$(window).on("resize", function () {
-    ScrollTrigger.refresh();
-});
-
-
-/* =========================================
-   TÍTULOS ANIMADOS AL HACER SCROLL
-========================================= */
+/* TÍTULOS ANIMADOS AL HACER SCROLL */
 
 const observerTitulos = new IntersectionObserver((entradas) => {
-
     entradas.forEach((entrada) => {
-
         if (entrada.isIntersecting) {
             entrada.target.classList.add("visible");
         } else {
             entrada.target.classList.remove("visible");
         }
-
     });
-
 }, {
     threshold: 0.2
 });
@@ -371,73 +317,97 @@ document.querySelectorAll(".titulo-animado").forEach((titulo) => {
 });
 
 
-/* =========================================
-   GALLERY - DOUBLE TAP NAVIGATION
-========================================= */
+/* MISSION, VISION & VALUES */
 
-$(document).ready(function () {
+const mvvDiagram = document.querySelector(".mvv-diagram");
 
-    $(".galeria-item").on("click", function (e) {
+if (mvvDiagram) {
+    const mvvCards = gsap.utils.toArray(
+        mvvDiagram.querySelectorAll(".mvv-card")
+    );
 
-        // Only apply this behaviour on touch devices
-        if (window.matchMedia("(hover: none)").matches) {
+    if (mvvCards.length === 3) {
 
-            const $item = $(this);
+        // Estado inicial de las tarjetas.
+        gsap.set(mvvCards, {
+            autoAlpha: 0,
+            xPercent: -50,
+            y: 45,
+            scale: 0.92
+        });
 
-            // First tap: show overlay
-            if (!$item.hasClass("active")) {
-
-                e.preventDefault();
-
-                $(".galeria-item").removeClass("active");
-
-                $item.addClass("active");
-
+        // Animación progresiva al hacer scroll.
+        const mvvTimeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: mvvDiagram,
+                start: "top top",
+                end: "+=1200",
+                pin: true,
+                scrub: 1,
+                anticipatePin: 1,
+                invalidateOnRefresh: true
             }
+        });
 
-            // Second tap: allow normal navigation
+        // Aparece Mission.
+        mvvTimeline.to(mvvCards[0], {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            duration: 1
+        });
 
+        // Aparece Vision.
+        mvvTimeline.to(mvvCards[1], {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            duration: 1
+        }, "+=0.15");
+
+        // Aparece Values.
+        mvvTimeline.to(mvvCards[2], {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            ease: "power2.out",
+            duration: 1
+        }, "+=0.15");
+    }
+}
+
+
+/* INTERACCIÓN DE LAS TARJETAS MVV */
+
+const mvvInteractiveCards = document.querySelectorAll(".mvv-card");
+
+mvvInteractiveCards.forEach((card) => {
+    card.addEventListener("click", () => {
+        const yaActiva = card.classList.contains("is-active");
+
+        // Cerrar todas las tarjetas.
+        mvvInteractiveCards.forEach((otraTarjeta) => {
+            otraTarjeta.classList.remove("is-active");
+            otraTarjeta.setAttribute("aria-expanded", "false");
+        });
+
+        // Activar la tarjeta seleccionada.
+        if (!yaActiva) {
+            card.classList.add("is-active");
+            card.setAttribute("aria-expanded", "true");
         }
-
     });
-
 });
 
 
-/* =========================================
-   NAVIGATION — ANCHOR LINKS
-========================================= */
+/* ACTUALIZAR MEDIDAS */
 
-document.querySelectorAll('#menu a[href^="#"]').forEach(link => {
+$(window).on("load", function () {
+    ScrollTrigger.refresh();
+});
 
-    link.addEventListener("click", function (e) {
-
-        const targetId = this.getAttribute("href");
-        const target = document.querySelector(targetId);
-
-        if (!target) return;
-
-        e.preventDefault();
-
-        // Cerrar menú móvil
-        alternarMenu(false);
-
-        // Sponsor: reproducir la animación de la galería
-        if (targetId === "#apadrinamiento") {
-
-            if (typeof window.irAApadrinamiento === "function") {
-                window.irAApadrinamiento();
-            }
-
-            return;
-        }
-
-        // Resto de secciones
-        lenis.scrollTo(target, {
-            offset: 0,
-            duration: 1.2
-        });
-
-    });
-
+$(window).on("resize", function () {
+    ScrollTrigger.refresh();
 });
