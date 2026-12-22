@@ -123,6 +123,47 @@ body {
 
 /* GALERÍA */
 
+#apadrinamiento {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100svh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.apadrinamiento-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100svh;
+    box-sizing: border-box;
+}
+
+.apadrinamiento-titulo {
+    width: 100%;
+    padding-left: clamp(1.5rem, 5vw, 4rem);
+    padding-right: clamp(1.5rem, 5vw, 4rem);
+    box-sizing: border-box;
+}
+
+.apadrinamiento-titulo h2 {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+}
+
+.apadrinamiento-track {
+    width: max-content;
+    box-sizing: border-box;
+}
+
  /* FOOTER */
 
 .enlace-footer {
