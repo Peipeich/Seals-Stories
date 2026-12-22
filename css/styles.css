@@ -979,3 +979,24 @@ h6,
 .dark .logo-img {
     filter: brightness(0) saturate(100%) invert(89%) sepia(8%) saturate(300%) hue-rotate(320deg) brightness(94%);
 }
+
+#seal-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#seal-motion,
+#seal-float,
+#seal3d {
+    width: 100%;
+    height: 100%;
+}
+
+#seal-motion {
+    position: absolute;
+    will-change: transform;
+}
