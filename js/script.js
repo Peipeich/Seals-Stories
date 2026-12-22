@@ -13,6 +13,15 @@ const lenis = new Lenis({
 // Mientras está el loader, Lenis permanece parado.
 lenis.stop();
 
+// Evitar recuperar una posición de scroll anterior.
+history.scrollRestoration = "manual";
+
+window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant"
+});
+
 
 /* =========================================
    MODO CLARO Y OSCURO
@@ -119,7 +128,6 @@ $(window).on("resize", function () {
 });
 
 
-
 /* =========================================
    GALERÍA + APADRINAMIENTO
 ========================================= */
@@ -141,6 +149,9 @@ const apadrinamiento = $("#apadrinamiento");
 const apadrinamientoContenido = $(".apadrinamiento-contenido");
 const apadrinamientoTrack = $(".apadrinamiento-track");
 
+
+let timelineGaleria = null;
+
 if (
     galeria.length &&
     galeriaScroll.length &&
@@ -156,6 +167,7 @@ if (
 
     // Calcular cuánto debe desplazarse el carrusel
     function calcularDistanciaCarrusel() {
+
         const track = apadrinamientoTrack[0];
 
         return Math.max(
@@ -203,8 +215,9 @@ if (
         x: 0
     });
 
+
     // UNA SOLA TIMELINE PARA TODA LA EXPERIENCIA
-    const timelineGaleria = gsap.timeline({
+    timelineGaleria = gsap.timeline({
         scrollTrigger: {
             trigger: galeria[0],
             start: "top top",
@@ -218,6 +231,7 @@ if (
         }
     });
 
+
     // 1. La imagen crece
     timelineGaleria.to(galeriaMarco[0], {
         width: "100vw",
@@ -227,6 +241,7 @@ if (
         duration: 1
     }, 0);
 
+
     // 2. Aparece el título desde abajo
     timelineGaleria.to(galeriaTitulo[0], {
         autoAlpha: 1,
@@ -234,6 +249,7 @@ if (
         ease: "power3.out",
         duration: 0.6
     }, 0.15);
+
 
     // 3. Desaparece el collage
     timelineGaleria.to(galeriaCollage[0], {
@@ -243,6 +259,7 @@ if (
         duration: 0.8
     }, 0.5);
 
+
     // 4. Desaparece el título
     timelineGaleria.to(galeriaTitulo[0], {
         autoAlpha: 0,
@@ -250,6 +267,7 @@ if (
         ease: "power2.in",
         duration: 0.5
     }, 0.75);
+
 
     // 5. La imagen protagonista ocupa la pantalla
     timelineGaleria.to(galeriaProtagonista[0], {
@@ -263,12 +281,16 @@ if (
         duration: 1
     }, 0.5);
 
+
     // 6. Aparece el apadrinamiento
+    timelineGaleria.addLabel("apadrinamiento", 3);
+
     timelineGaleria.to(apadrinamientoContenido[0], {
         autoAlpha: 1,
         ease: "none",
         duration: 0.3
-    }, 1.15);
+    }, "apadrinamiento");
+
 
     // 7. Desplazamiento horizontal del carrusel
     timelineGaleria.to(apadrinamientoTrack[0], {
@@ -279,6 +301,35 @@ if (
             calcularDistanciaCarrusel() / 250
         )
     }, 1.5);
+
+
+    /* =========================================
+       IR DIRECTAMENTE A SPONSOR
+    ========================================= */
+
+    window.irAApadrinamiento = function () {
+
+        const trigger = timelineGaleria.scrollTrigger;
+
+        if (!trigger) return;
+
+        // Obtener el punto de aparición del contenido
+        const progreso = timelineGaleria.labels.apadrinamiento;
+
+        const progresoTotal = progreso / timelineGaleria.duration();
+
+        // Calcular la posición real de scroll
+        const posicionDestino = trigger.start +
+            (trigger.end - trigger.start) * progresoTotal;
+
+        // Desplazarse hasta el apadrinamiento
+        lenis.scrollTo(posicionDestino, {
+            duration:  2.5,
+            force: true
+        });
+
+    };
+
 }
 
 
@@ -293,6 +344,7 @@ $(window).on("load", function () {
 $(window).on("resize", function () {
     ScrollTrigger.refresh();
 });
+
 
 /* =========================================
    TÍTULOS ANIMADOS AL HACER SCROLL
@@ -316,4 +368,76 @@ const observerTitulos = new IntersectionObserver((entradas) => {
 
 document.querySelectorAll(".titulo-animado").forEach((titulo) => {
     observerTitulos.observe(titulo);
+});
+
+
+/* =========================================
+   GALLERY - DOUBLE TAP NAVIGATION
+========================================= */
+
+$(document).ready(function () {
+
+    $(".galeria-item").on("click", function (e) {
+
+        // Only apply this behaviour on touch devices
+        if (window.matchMedia("(hover: none)").matches) {
+
+            const $item = $(this);
+
+            // First tap: show overlay
+            if (!$item.hasClass("active")) {
+
+                e.preventDefault();
+
+                $(".galeria-item").removeClass("active");
+
+                $item.addClass("active");
+
+            }
+
+            // Second tap: allow normal navigation
+
+        }
+
+    });
+
+});
+
+
+/* =========================================
+   NAVIGATION — ANCHOR LINKS
+========================================= */
+
+document.querySelectorAll('#menu a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", function (e) {
+
+        const targetId = this.getAttribute("href");
+        const target = document.querySelector(targetId);
+
+        if (!target) return;
+
+        e.preventDefault();
+
+        // Cerrar menú móvil
+        alternarMenu(false);
+
+        // Sponsor: reproducir la animación de la galería
+        if (targetId === "#apadrinamiento") {
+
+            if (typeof window.irAApadrinamiento === "function") {
+                window.irAApadrinamiento();
+            }
+
+            return;
+        }
+
+        // Resto de secciones
+        lenis.scrollTo(target, {
+            offset: 0,
+            duration: 1.2
+        });
+
+    });
+
 });

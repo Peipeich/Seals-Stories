@@ -1,27 +1,31 @@
 
-/* ========================================= */
-/* 1. ORDEN DE CAPAS */
-/* ========================================= */
+/* =========================================
+   1. CONFIGURACIÓN Y ORDEN DE CAPAS
+========================================= */
 
 @layer theme, base, components, utilities;
+
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ========================================= */
-/* 2. MODO OSCURO */
-/* ========================================= */
 
-  /* COLORES */
-    /* --color-beige: #E2DCD7;
-    --color-blue: #C8D2DC;
-    --color-darkblue: #54749A;
-    --color-pink: #E8D4D3;
-    --color-brown: #5C4747;
-    --color-black: #1C1C1C; */
+/* =========================================
+   2. MODO OSCURO
+========================================= */
+
+/* COLORES */
+/*
+--color-beige: #E2DCD7;
+--color-blue: #C8D2DC;
+--color-darkblue: #54749A;
+--color-pink: #E8D4D3;
+--color-brown: #5C4747;
+--color-black: #1C1C1C;
+*/
 
 html.dark {
     --color-azulclaro: #54749A;
     --color-azuloscuro: #C8D2DC;
-    --color-blanco: #1C1C1C ;
+    --color-blanco: #1C1C1C;
     --color-negro: #E2DCD7;
     --color-detalleoscuro: #E8D4D3;
     --color-detalleclaro: #5C4747;
@@ -32,7 +36,12 @@ html.dark {
 }
 
 
-/* OCULTAR BARRA DE SCROLL SIN DESACTIVAR EL SCROLL */
+/* =========================================
+   3. ESTILOS GENERALES
+========================================= */
+
+/* Ocultar scrollbar sin desactivar el scroll */
+
 html {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -45,36 +54,46 @@ body::-webkit-scrollbar {
 
 html,
 body {
-  margin: 0;
-  min-height: 100%;
+    margin: 0;
+    min-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+    position: relative;
 }
 
+
+/* =========================================
+   4. LOADER
+========================================= */
+
 #loader {
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
 }
 
 #waterCanvas {
-  display: block;
+    display: block;
 }
 
 #waterFallback {
-  transition: height 0.1s linear;
+    transition: height 0.1s linear;
 }
 
+
 /* =========================================
-   TÍTULOS ANIMADOS
+   5. TÍTULOS ANIMADOS
 ========================================= */
 
 .titulo-animado {
     opacity: 0;
     transform: translateY(45px);
-    transition: opacity 0.8s ease,
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .titulo-animado.visible {
@@ -82,96 +101,219 @@ body {
     transform: translateY(0);
 }
 
-/* ========================================= */
-/* Nav menu */
-/* ========================================= */
+
+/* =========================================
+   6. NAVEGACIÓN
+========================================= */
 
 @layer components {
 
-  .enlace-nav:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-  }
-  
+    /* Enlaces */
+
+    .enlace-nav:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
     .enlace-texto {
-    transition: color 0.2s ease;
-  }
-  .enlace-texto:hover,
-  .enlace-texto:focus-visible {
-    color: var(--color-azuloscuro);
-  }
-  .enlace-logo {
-    transition: opacity 0.2s ease;
-  }
-  .enlace-logo:hover {
-    opacity: 0.6;
-  }
+        transition: color 0.2s ease;
+    }
 
-  .btn-claro,
-  .btn-oscuro {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem;
-    margin: -0.5rem;             
-    border-radius: 9999px;
-    transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-  }
+    .enlace-texto:hover,
+    .enlace-texto:focus-visible {
+        color: var(--color-azuloscuro);
+    }
 
-  .btn-claro[aria-pressed="false"],
-  .btn-oscuro[aria-pressed="false"] {
-    opacity: 0.55;
-  }
+    .enlace-logo {
+        transition: opacity 0.2s ease;
+    }
 
-  .btn-claro:hover,
-  .btn-oscuro:hover,
-  .btn-claro:focus-visible,
-  .btn-oscuro:focus-visible {
-    opacity: 1;
-    transform: scale(1.1);
-    background-color: color-mix(in srgb, var(--color-azuloscuro) 30%, transparent);
-  }
+    .enlace-logo:hover {
+        opacity: 0.6;
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    .enlace-texto,
-    .enlace-logo,
+
+    /* Botones de tema */
+
     .btn-claro,
     .btn-oscuro {
-      transition: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        margin: -0.5rem;
+        border-radius: 9999px;
+        transition:
+            background-color 0.2s ease,
+            opacity 0.2s ease,
+            transform 0.2s ease;
     }
+
+    .btn-claro[aria-pressed="false"],
+    .btn-oscuro[aria-pressed="false"] {
+        opacity: 0.55;
+    }
+
     .btn-claro:hover,
-    .btn-oscuro:hover {
-      transform: none;
+    .btn-oscuro:hover,
+    .btn-claro:focus-visible,
+    .btn-oscuro:focus-visible {
+        opacity: 1;
+        transform: scale(1.1);
+        background-color: color-mix(
+            in srgb,
+            var(--color-azuloscuro) 30%,
+            transparent
+        );
     }
-  }
+     
+}
+
+
+/* =========================================
+   7. GALERÍA DE FOCAS
+========================================= */
+
+/* Título - Mobile first */
+
+.galeria-heading {
+    width: 100vw;
+    font-size: clamp(3.2rem, 14vw, 5rem);
+    line-height: 0.85;
+    text-align: center;
+}
+
+.galeria-heading span {
+    display: block;
+}
+
+
+/* Imágenes - Solo móvil */
+
+@media (max-width: 767px) {
+
+    .galeria-item {
+        width: 22% !important;
+    }
 
 }
 
-/* Galeria  */
 
-/* ========================================= */
-/* Footer */
-/* ========================================= */
+/* Overlay */
+
+.galeria-overlay {
+    opacity: 0;
+}
 
 
-.enlace-footer{
-  transition: color 0.2s ease;
+/* Hover en ordenador */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .galeria-item:hover .galeria-overlay {
+        opacity: 1;
+    }
+
+}
+
+
+/* Interacción táctil */
+
+@media (hover: none) {
+
+    .galeria-item.active .galeria-overlay {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   8. FOOTER
+========================================= */
+
+.enlace-footer {
+    transition: color 0.2s ease;
 }
 
 .enlace-footer:hover,
-.enlace-footer:focus-visible{
-  color: var(--color-hovernegro);
+.enlace-footer:focus-visible {
+    color: var(--color-hovernegro);
 }
 
-.enlace-footer:focus-visible{
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+.enlace-footer:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion:reduce) {
-  .enlace-footer{
-    transition: none;
-  }
+
+/* =========================================
+   9. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enlace-texto,
+    .enlace-logo,
+    .btn-claro,
+    .btn-oscuro,
+    .enlace-footer {
+        transition: none;
+    }
+
+    .btn-claro:hover,
+    .btn-oscuro:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   10. TABLET Y ESCRITORIO
+========================================= */
+
+@media (min-width: 768px) {
+
+    /* Loader */
+
+    #loaderInfo {
+        bottom: 3%;
+        width: auto;
+        gap: 0.5rem;
+    }
+
+    #loaderInfo .titulo-animado {
+        font-size: 1.5rem;
+        letter-spacing: 0.2em;
+    }
+
+    #loaderInfo span:last-child {
+        font-size: 1.5rem;
+    }
+
+    #loaderPercentage {
+        bottom: 2rem;
+        left: auto;
+        right: 2rem;
+        transform: none;
+        font-size: 1.125rem;
+    }
+
+
+    /* Galería - Título */
+
+    .galeria-heading {
+        width: auto;
+        font-size: 3.75rem;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .galeria-heading span {
+        display: inline;
+    }
+
 }
 
 
