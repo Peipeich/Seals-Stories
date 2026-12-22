@@ -1,6 +1,22 @@
 
-/* LENIS */
+/* =========================================
+   1. CONFIGURACIÓN INICIAL
+========================================= */
 
+// Evitar recuperar una posición de scroll anterior.
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+// Registrar GSAP.
+gsap.registerPlugin(ScrollTrigger);
+
+
+/* =========================================
+   2. LENIS — SMOOTH SCROLL
+========================================= */
+
+// Crear una única instancia de Lenis.
 const lenis = new Lenis({
     autoRaf: true,
     smoothWheel: true,
@@ -8,45 +24,112 @@ const lenis = new Lenis({
     wheelMultiplier: 1
 });
 
-// Lenis permanece parado mientras se muestra el loader.
+// Hacer Lenis accesible desde otros scripts.
+window.lenis = lenis;
+
+// Sincronizar Lenis con ScrollTrigger.
+lenis.on("scroll", ScrollTrigger.update);
+
+// Evitar recuperar posiciones anteriores.
+ScrollTrigger.clearScrollMemory("manual");
+
+// Mantener Lenis parado durante el loader.
 lenis.stop();
 
-// Evitar recuperar una posición de scroll anterior.
-history.scrollRestoration = "manual";
 
-window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: "instant"
+/* =========================================
+   3. RESET SCROLL
+========================================= */
+
+function resetPageScroll() {
+
+    window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant"
+    });
+
+    lenis.scrollTo(0, {
+        immediate: true,
+        force: true
+    });
+
+}
+
+window.addEventListener("pageshow", () => {
+
+    resetPageScroll();
+
+    requestAnimationFrame(() => {
+        resetPageScroll();
+        ScrollTrigger.refresh();
+    });
+
 });
 
 
-/* MODO CLARO Y OSCURO */
+/* =========================================
+   4. FINALIZAR LOADER
+========================================= */
+
+// Esta función puede llamarse desde el script del loader
+// cuando termine su animación de apertura.
+
+window.activarScrollDespuesDelLoader = function () {
+
+    lenis.start();
+
+    ScrollTrigger.refresh();
+
+};
+
+// Si no existe loader, activar el scroll directamente.
+if (!document.querySelector("#loader")) {
+    lenis.start();
+}
+
+
+/* =========================================
+   5. MODO CLARO Y OSCURO
+========================================= */
 
 const raiz = $("html");
 const botonClaro = $(".btn-claro");
 const botonOscuro = $(".btn-oscuro");
 
+// Actualizar estado visual de los botones.
 function actualizarTema() {
+
     const oscuro = raiz.hasClass("dark");
 
     botonClaro.attr("aria-pressed", String(!oscuro));
     botonOscuro.attr("aria-pressed", String(oscuro));
+
 }
 
+// Activar modo claro.
 botonClaro.on("click", function () {
+
     raiz.removeClass("dark");
+
     localStorage.setItem("tema", "claro");
+
     actualizarTema();
+
 });
 
+// Activar modo oscuro.
 botonOscuro.on("click", function () {
+
     raiz.addClass("dark");
+
     localStorage.setItem("tema", "oscuro");
+
     actualizarTema();
+
 });
 
-// Recuperar el tema guardado.
+// Recuperar tema guardado.
 const temaGuardado = localStorage.getItem("tema");
 
 if (temaGuardado === "oscuro") {
@@ -58,13 +141,20 @@ if (temaGuardado === "oscuro") {
 actualizarTema();
 
 
-/* MENÚ DE NAVEGACIÓN */
+/* =========================================
+   6. MENÚ DE NAVEGACIÓN
+========================================= */
 
 const menu = $("#menu");
 const botonMenu = $("#boton-menu");
 
+// Controlar el estado del menú.
 function alternarMenu(abrir) {
+
+    if (!menu.length || !botonMenu.length) return;
+
     menu.attr("data-abierto", String(abrir));
+
     botonMenu.attr("aria-expanded", String(abrir));
 
     if (abrir) {
@@ -72,44 +162,200 @@ function alternarMenu(abrir) {
     } else {
         lenis.start();
     }
+
 }
 
+// Abrir y cerrar menú.
 botonMenu.on("click", function () {
-    const abierto = botonMenu.attr("aria-expanded") === "true";
+
+    const abierto =
+        botonMenu.attr("aria-expanded") === "true";
+
     alternarMenu(!abierto);
+
 });
 
-// Cerrar el menú con Escape.
+// Cerrar con Escape.
 $(document).on("keydown", function (e) {
+
     if (
         e.key === "Escape" &&
         botonMenu.attr("aria-expanded") === "true"
     ) {
+
         alternarMenu(false);
+
         botonMenu.trigger("focus");
+
     }
+
 });
 
-// Cerrar el menú al cambiar a escritorio.
-let anchoAnterior = $(window).width();
+// Cerrar menú al pasar a escritorio.
+let anchoAnterior = window.innerWidth;
 
-$(window).on("resize", function () {
-    const anchoActual = $(window).width();
+window.addEventListener("resize", () => {
+
+    const anchoActual = window.innerWidth;
 
     if (anchoActual >= 768 && anchoAnterior < 768) {
         alternarMenu(false);
     }
 
     anchoAnterior = anchoActual;
+
 });
 
 
-/* GALERÍA Y APADRINAMIENTO */
+/* =========================================
+   7. GALERÍA — INTERACCIONES MÓVILES
+========================================= */
 
-gsap.registerPlugin(ScrollTrigger);
+const galeriaCollageMovil = document.querySelector(
+    ".galeria-collage"
+);
 
-// Sincronizar Lenis con ScrollTrigger.
-lenis.on("scroll", ScrollTrigger.update);
+const tarjetasGaleria = document.querySelectorAll(
+    "#galeria .galeria-item"
+);
+
+// Detectar dispositivos táctiles.
+const consultaMovil = window.matchMedia(
+    "(hover: none), (pointer: coarse)"
+);
+
+// Guardar la tarjeta que tiene el texto abierto.
+let tarjetaActiva = null;
+
+
+// Cerrar una tarjeta.
+function cerrarTarjetaMovil() {
+
+    if (!tarjetaActiva) return;
+
+    tarjetaActiva.classList.remove("movil-activo");
+
+    tarjetaActiva = null;
+
+}
+
+
+// Abrir una tarjeta.
+function abrirTarjetaMovil(tarjeta) {
+
+    // Cerrar la anterior.
+    cerrarTarjetaMovil();
+
+    // Abrir la nueva.
+    tarjeta.classList.add("movil-activo");
+
+    tarjetaActiva = tarjeta;
+
+}
+
+
+// Limpiar todas las tarjetas.
+function limpiarGaleriaMovil() {
+
+    tarjetasGaleria.forEach((tarjeta) => {
+
+        tarjeta.classList.remove("movil-activo");
+
+    });
+
+    tarjetaActiva = null;
+
+}
+
+
+// Interacciones táctiles.
+if (galeriaCollageMovil) {
+
+    galeriaCollageMovil.addEventListener("click", (e) => {
+
+        // En escritorio no intervenir.
+        if (!consultaMovil.matches) return;
+
+        const tarjeta = e.target.closest(".galeria-item");
+
+        // Ignorar clics que no sean sobre tarjetas.
+        if (
+            !tarjeta ||
+            !galeriaCollageMovil.contains(tarjeta)
+        ) {
+            return;
+        }
+
+        // PRIMER TOQUE:
+        // Mostrar el texto y evitar abrir el enlace.
+        if (tarjetaActiva !== tarjeta) {
+
+            e.preventDefault();
+
+            abrirTarjetaMovil(tarjeta);
+
+            return;
+
+        }
+
+        // SEGUNDO TOQUE:
+        // La tarjeta ya está abierta.
+        // Permitir que funcione su enlace.
+        cerrarTarjetaMovil();
+
+    });
+
+
+    // Cerrar al tocar fuera de las tarjetas.
+    document.addEventListener("click", (e) => {
+
+        if (!consultaMovil.matches) return;
+
+        if (
+            !tarjetaActiva ||
+            galeriaCollageMovil.contains(e.target)
+        ) {
+            return;
+        }
+
+        cerrarTarjetaMovil();
+
+    });
+
+
+    // Cerrar con Escape.
+    document.addEventListener("keydown", (e) => {
+
+        if (e.key === "Escape") {
+            cerrarTarjetaMovil();
+        }
+
+    });
+
+
+    // Limpiar al cambiar de sección mediante un enlace.
+    window.addEventListener("hashchange", () => {
+
+        cerrarTarjetaMovil();
+
+    });
+
+
+    // Limpiar al cambiar de móvil a escritorio.
+    consultaMovil.addEventListener("change", (e) => {
+
+        if (!e.matches) {
+            limpiarGaleriaMovil();
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   8. GALERÍA Y APADRINAMIENTO — GSAP
+========================================= */
 
 const galeria = $("#galeria");
 const galeriaScroll = $(".galeria-scroll");
@@ -123,9 +369,9 @@ const apadrinamiento = $("#apadrinamiento");
 const apadrinamientoContenido = $(".apadrinamiento-contenido");
 const apadrinamientoTrack = $(".apadrinamiento-track");
 
-
 let timelineGaleria = null;
 
+// Comprobar que existen todos los elementos necesarios.
 if (
     galeria.length &&
     galeriaScroll.length &&
@@ -139,18 +385,22 @@ if (
     apadrinamientoTrack.length
 ) {
 
-    // Calcular la distancia del desplazamiento horizontal.
+    // Calcular recorrido horizontal del carrusel.
     function calcularDistanciaCarrusel() {
-
-        const track = apadrinamientoTrack[0];
 
         return Math.max(
             0,
-            track.scrollWidth - document.documentElement.clientWidth
+            apadrinamientoTrack[0].scrollWidth -
+            document.documentElement.clientWidth
         );
+
     }
 
-    // Estado inicial de la galería.
+
+    /* -----------------------------------------
+       ESTADO INICIAL
+    ----------------------------------------- */
+
     gsap.set(galeriaMarco[0], {
         width: "94vw",
         height: "86svh",
@@ -189,82 +439,174 @@ if (
         x: 0
     });
 
-    // Timeline de la galería y el apadrinamiento.
-    const timelineGaleria = gsap.timeline({
+    // El panel no debe bloquear el hover de la galería
+    // mientras todavía está oculto.
+    gsap.set(apadrinamiento[0], {
+        pointerEvents: "none"
+    });
+
+
+    /* -----------------------------------------
+       TIMELINE PRINCIPAL
+    ----------------------------------------- */
+
+    timelineGaleria = gsap.timeline({
+
         scrollTrigger: {
+
             trigger: galeria[0],
+
             start: "top top",
+
             end: () => "+=" + (
                 1500 + calcularDistanciaCarrusel()
             ),
+
             scrub: 1,
+
             pin: galeriaScroll[0],
+
+            pinSpacing: true,
+
             anticipatePin: 1,
+
             invalidateOnRefresh: true
+
         }
+
     });
 
-    // La imagen crece hasta ocupar la pantalla.
+
+    /* -----------------------------------------
+       1. LA IMAGEN CRECE
+    ----------------------------------------- */
+
     timelineGaleria.to(galeriaMarco[0], {
+
         width: "100vw",
         height: "100svh",
         borderRadius: 0,
+
         ease: "none",
+
         duration: 1
+
     }, 0);
 
-    // Aparece el título.
+
+    /* -----------------------------------------
+       2. APARECE EL TÍTULO
+    ----------------------------------------- */
+
     timelineGaleria.to(galeriaTitulo[0], {
+
         autoAlpha: 1,
         y: 0,
+
         ease: "power3.out",
+
         duration: 0.6
+
     }, 0.15);
 
-    // Desaparece el collage.
+
+    /* -----------------------------------------
+       3. DESAPARECE EL COLLAGE
+    ----------------------------------------- */
+
     timelineGaleria.to(galeriaCollage[0], {
+
         autoAlpha: 0,
         scale: 1.05,
+
         ease: "power2.inOut",
+
         duration: 0.8
+
     }, 0.5);
 
-    // Desaparece el título.
+
+    /* -----------------------------------------
+       4. DESAPARECE EL TÍTULO
+    ----------------------------------------- */
+
     timelineGaleria.to(galeriaTitulo[0], {
+
         autoAlpha: 0,
         y: -30,
+
         ease: "power2.in",
+
         duration: 0.5
+
     }, 0.75);
 
-    // La imagen protagonista ocupa toda la pantalla.
+
+    /* -----------------------------------------
+       5. LA IMAGEN PROTAGONISTA
+       OCUPA TODA LA PANTALLA
+    ----------------------------------------- */
+
     timelineGaleria.to(galeriaProtagonista[0], {
+
         left: "0%",
         top: "0%",
+
         width: "100%",
         height: "100%",
+
         xPercent: 0,
         yPercent: 0,
+
         ease: "none",
+
         duration: 1
+
     }, 0.5);
 
-    // Aparece el contenido del apadrinamiento.
+
+    /* =========================================
+       6. APADRINAMIENTO
+    ========================================= */
+
+    timelineGaleria.addLabel("apadrinamiento", 1.15);
+
+    // Activar los eventos del panel justo cuando
+    // comienza a aparecer el contenido.
+    // Al retroceder el scroll, GSAP revierte este cambio.
+    timelineGaleria.set(apadrinamiento[0], {
+
+        pointerEvents: "auto"
+
+    }, "apadrinamiento");
+
     timelineGaleria.to(apadrinamientoContenido[0], {
+
         autoAlpha: 1,
+
         ease: "none",
+
         duration: 0.3
+
     }, "apadrinamiento");
 
 
-    // Desplazamiento horizontal del carrusel.
+    /* -----------------------------------------
+       7. DESPLAZAMIENTO HORIZONTAL
+       DEL CARRUSEL
+    ----------------------------------------- */
+
     timelineGaleria.to(apadrinamientoTrack[0], {
+
         x: () => -calcularDistanciaCarrusel(),
+
         ease: "none",
+
         duration: () => Math.max(
             1,
             calcularDistanciaCarrusel() / 250
         )
+
     }, 1.5);
 
 
@@ -274,141 +616,163 @@ if (
 
     window.irAApadrinamiento = function () {
 
+        if (!timelineGaleria) return;
+
         const trigger = timelineGaleria.scrollTrigger;
 
         if (!trigger) return;
 
-        // Obtener el punto de aparición del contenido
-        const progreso = timelineGaleria.labels.apadrinamiento;
+        // Punto de aparición del contenido.
+        const progreso =
+            timelineGaleria.labels.apadrinamiento;
 
-        const progresoTotal = progreso / timelineGaleria.duration();
+        const progresoTotal =
+            progreso / timelineGaleria.duration();
 
-        // Calcular la posición real de scroll
-        const posicionDestino = trigger.start +
+        // Posición real del scroll.
+        const posicionDestino =
+            trigger.start +
             (trigger.end - trigger.start) * progresoTotal;
 
-        // Desplazarse hasta el apadrinamiento
+        // Desplazamiento hasta apadrinamiento.
         lenis.scrollTo(posicionDestino, {
-            duration:  2.5,
+
+            duration: 2,
+
             force: true
+
         });
+
+    };
+
+} else {
+
+    // Evitar errores si falta alguna sección.
+    window.irAApadrinamiento = function () {
+
+        const destino = document.querySelector("#apadrinamiento");
+
+        if (destino) {
+            lenis.scrollTo(destino, {
+                offset: -20,
+                duration: 1.2
+            });
+        }
 
     };
 
 }
 
 
-/* TÍTULOS ANIMADOS AL HACER SCROLL */
+/* =========================================
+   9. NAVEGACIÓN — ENLACES INTERNOS
+========================================= */
 
-const observerTitulos = new IntersectionObserver((entradas) => {
-    entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-            entrada.target.classList.add("visible");
-        } else {
-            entrada.target.classList.remove("visible");
+document.querySelectorAll('#menu a[href^="#"]').forEach((link) => {
+
+    link.addEventListener("click", function (e) {
+
+        const targetId = this.getAttribute("href");
+
+        if (!targetId || targetId === "#") return;
+
+        const target = document.querySelector(targetId);
+
+        if (!target) return;
+
+        e.preventDefault();
+
+        // Cerrar menú.
+        alternarMenu(false);
+
+        // Apadrinamiento: reproducir la animación.
+        if (targetId === "#apadrinamiento") {
+
+            if (typeof window.irAApadrinamiento === "function") {
+                window.irAApadrinamiento();
+            }
+
+            return;
+
         }
+
+        // Resto de secciones.
+        lenis.scrollTo(target, {
+
+            offset: -20,
+
+            duration: 1.2
+
+        });
+
     });
-}, {
-    threshold: 0.2
-});
 
-document.querySelectorAll(".titulo-animado").forEach((titulo) => {
-    observerTitulos.observe(titulo);
 });
 
 
-/* MISSION, VISION & VALUES */
+/* =========================================
+   10. TÍTULOS ANIMADOS AL HACER SCROLL
+========================================= */
 
-const mvvDiagram = document.querySelector(".mvv-diagram");
+const titulosAnimados = document.querySelectorAll(
+    ".titulo-animado"
+);
 
-if (mvvDiagram) {
-    const mvvCards = gsap.utils.toArray(
-        mvvDiagram.querySelectorAll(".mvv-card")
+if (titulosAnimados.length) {
+
+    const observerTitulos = new IntersectionObserver(
+        (entradas) => {
+
+            entradas.forEach((entrada) => {
+
+                if (entrada.isIntersecting) {
+
+                    entrada.target.classList.add("visible");
+
+                } else {
+
+                    entrada.target.classList.remove("visible");
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.2
+        }
     );
 
-    if (mvvCards.length === 3) {
+    titulosAnimados.forEach((titulo) => {
+        observerTitulos.observe(titulo);
+    });
 
-        // Estado inicial de las tarjetas.
-        gsap.set(mvvCards, {
-            autoAlpha: 0,
-            xPercent: -50,
-            y: 45,
-            scale: 0.92
-        });
-
-        // Animación progresiva al hacer scroll.
-        const mvvTimeline = gsap.timeline({
-            scrollTrigger: {
-                trigger: mvvDiagram,
-                start: "top top",
-                end: "+=1200",
-                pin: true,
-                scrub: 1,
-                anticipatePin: 1,
-                invalidateOnRefresh: true
-            }
-        });
-
-        // Aparece Mission.
-        mvvTimeline.to(mvvCards[0], {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            ease: "power2.out",
-            duration: 1
-        });
-
-        // Aparece Vision.
-        mvvTimeline.to(mvvCards[1], {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            ease: "power2.out",
-            duration: 1
-        }, "+=0.15");
-
-        // Aparece Values.
-        mvvTimeline.to(mvvCards[2], {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            ease: "power2.out",
-            duration: 1
-        }, "+=0.15");
-    }
 }
 
 
-/* INTERACCIÓN DE LAS TARJETAS MVV */
+/* =========================================
+   11. ACTUALIZAR MEDIDAS Y SCROLLTRIGGER
+========================================= */
 
-const mvvInteractiveCards = document.querySelectorAll(".mvv-card");
+// Refrescar al terminar de cargar los recursos.
+window.addEventListener("load", () => {
 
-mvvInteractiveCards.forEach((card) => {
-    card.addEventListener("click", () => {
-        const yaActiva = card.classList.contains("is-active");
+    ScrollTrigger.refresh();
 
-        // Cerrar todas las tarjetas.
-        mvvInteractiveCards.forEach((otraTarjeta) => {
-            otraTarjeta.classList.remove("is-active");
-            otraTarjeta.setAttribute("aria-expanded", "false");
-        });
+});
 
-        // Activar la tarjeta seleccionada.
-        if (!yaActiva) {
-            card.classList.add("is-active");
-            card.setAttribute("aria-expanded", "true");
-        }
+// Refrescar al cambiar el tamaño de pantalla.
+let resizeRefresh;
+
+window.addEventListener("resize", () => {
+
+    cancelAnimationFrame(resizeRefresh);
+
+    resizeRefresh = requestAnimationFrame(() => {
+
+        ScrollTrigger.refresh();
+
     });
-});
 
-
-/* ACTUALIZAR MEDIDAS */
-
-$(window).on("load", function () {
-    ScrollTrigger.refresh();
-});
-
-$(window).on("resize", function () {
-    ScrollTrigger.refresh();
 });
 
