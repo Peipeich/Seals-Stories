@@ -174,4 +174,26 @@ body {
   }
 }
 
+.logo-img {
+    display: block;
+    width: 65px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 767px) {
+    .logo-img {
+        width: 55px;
+    }
+}
+
+/* LIGHT MODE */
+.logo-img {
+    filter: brightness(0) saturate(100%);
+}
+
+/* DARK MODE */
+.dark .logo-img {
+    filter: brightness(0) saturate(100%) invert(89%) sepia(8%) saturate(300%) hue-rotate(320deg) brightness(94%);
+}
 
