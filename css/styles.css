@@ -201,31 +201,67 @@ body {
    3D SEAL
 ===================================== */
 
+
 #seal-container {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100vh;
-    z-index: 30;
+    z-index: 5;
     pointer-events: none;
-    opacity: 1;
+    overflow: visible;
+}
+
+#seal-motion {
+    position: absolute;
+    width: 60vw;
+    height: 60vh;
+    left: 20vw;
+    top: 20vh;
+    will-change: transform;
+}
+
+#seal-float {
+    width: 100%;
+    height: 100%;
 }
 
 #seal3d {
-    position: absolute;
-    width: 45vw;
-    height: 55vh;
-    left: 0;
-    top: 20vh;
+    width: 100%;
+    height: 100%;
     background: transparent;
     pointer-events: none;
 }
 
 @media (max-width: 768px) {
-    #seal3d {
-        width: 75vw;
-        height: 40vh;
-        top: 25vh;
+    #seal-motion {
+        width: 100vw;
+        height: 65vh;
+        left: 0;
+        top: 17vh;
     }
 }
+
+
+#seal3d {
+    position: absolute;
+    width: 90vw;
+    height: 90vh;
+    left: 5vw;
+    top: 5vh;
+    background: transparent;
+    pointer-events: none;
+    overflow: visible;
+    transform-origin: center center;
+}
+
+@media (max-width: 768px) {
+    #seal3d {
+        width: 100vw;
+        height: 65vh;
+        left: 0;
+        top: 17vh;
+    }
+}
+
 

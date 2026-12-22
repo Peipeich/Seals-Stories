@@ -317,3 +317,166 @@ const observerTitulos = new IntersectionObserver((entradas) => {
 document.querySelectorAll(".titulo-animado").forEach((titulo) => {
     observerTitulos.observe(titulo);
 });
+
+
+
+/* =========================================
+   SEAL 3D - HERO STORYBOARD
+   CURVA FLUIDA Y ENTRADA DESDE FUERA
+========================================= */
+
+const seal = document.querySelector("#seal3d");
+const sealMotion = document.querySelector("#seal-motion");
+const sealFloat = document.querySelector("#seal-float");
+
+if (seal && sealMotion && sealFloat) {
+
+    function iniciarAnimacionFoca() {
+
+        if (seal.dataset.animacionIniciada === "true") return;
+        seal.dataset.animacionIniciada = "true";
+
+        // Control de la animación 3D
+        seal.animationName = "animation_0";
+        seal.pause();
+        seal.currentTime = 0;
+
+        const ancho = () => window.innerWidth;
+        const alto = () => window.innerHeight;
+
+        // =====================================
+        // CURVA DE MOVIMIENTO
+        // =====================================
+
+        const trayectoria = { progreso: 0 };
+
+        function calcularCurva(t) {
+
+            const p0 = {
+                x: -ancho() * 1.05,
+                y: alto() * 0.18
+            };
+
+            const p1 = {
+                x: -ancho() * 0.45,
+                y: -alto() * 0.18
+            };
+
+            const p2 = {
+                x: ancho() * 0.48,
+                y: -alto() * 0.18
+            };
+
+            const p3 = {
+                x: ancho() * 1.20,
+                y: alto() * 0.50
+            };
+
+            const u = 1 - t;
+
+            const x =
+                Math.pow(u, 3) * p0.x +
+                3 * Math.pow(u, 2) * t * p1.x +
+                3 * u * Math.pow(t, 2) * p2.x +
+                Math.pow(t, 3) * p3.x;
+
+            const y =
+                Math.pow(u, 3) * p0.y +
+                3 * Math.pow(u, 2) * t * p1.y +
+                3 * u * Math.pow(t, 2) * p2.y +
+                Math.pow(t, 3) * p3.y;
+
+            const dx =
+                3 * Math.pow(u, 2) * (p1.x - p0.x) +
+                6 * u * t * (p2.x - p1.x) +
+                3 * Math.pow(t, 2) * (p3.x - p2.x);
+
+            const dy =
+                3 * Math.pow(u, 2) * (p1.y - p0.y) +
+                6 * u * t * (p2.y - p1.y) +
+                3 * Math.pow(t, 2) * (p3.y - p2.y);
+
+            const angulo = Math.atan2(dy, dx) * (180 / Math.PI);
+
+            return { x, y, angulo };
+        }
+
+        // =====================================
+        // POSICIÓN INICIAL
+        // =====================================
+
+        gsap.set(sealMotion, {
+            x: () => -ancho() * 1.05,
+            y: () => alto() * 0.18,
+            rotation: 0,
+            scale: 0.9,
+            transformOrigin: "center center"
+        });
+
+        gsap.set(sealFloat, {
+            y: 0,
+            rotation: 0
+        });
+
+        // =====================================
+        // ACTUALIZAR POSICIÓN
+        // =====================================
+
+        function actualizarPosicion() {
+
+            const punto = calcularCurva(trayectoria.progreso);
+
+            gsap.set(sealMotion, {
+                x: punto.x,
+                y: punto.y,
+                rotation: gsap.utils.clamp(
+                    -10,
+                    10,
+                    punto.angulo
+                )
+            });
+        }
+
+        // =====================================
+        // MOVIMIENTO LIGADO AL SCROLL
+        // =====================================
+
+        const recorridoFoca = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#home",
+                start: "top top",
+                end: "+=2400",
+                pin: true,
+                scrub: 1.2,
+                anticipatePin: 1,
+                invalidateOnRefresh: true
+            }
+        });
+
+        // Recorrido continuo por una sola curva
+        recorridoFoca.to(trayectoria, {
+            progreso: 1,
+            duration: 3,
+            ease: "none",
+            onUpdate: actualizarPosicion
+        }, 0);
+
+        // Sincronizar la natación del modelo
+        recorridoFoca.to(seal, {
+            currentTime: 3,
+            duration: 3,
+            ease: "none"
+        }, 0);
+
+        ScrollTrigger.refresh();
+    }
+
+    // Esperar a que el modelo esté cargado
+    if (seal.loaded) {
+        iniciarAnimacionFoca();
+    } else {
+        seal.addEventListener("load", iniciarAnimacionFoca, {
+            once: true
+        });
+    }
+}

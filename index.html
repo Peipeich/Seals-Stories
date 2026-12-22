@@ -191,70 +191,74 @@
         </div>
 
     </header>
-    <!-- =====================================
-     3D SEAL
-====================================== -->
+
+    <!-- FOCA 3D -->
 
 <div id="seal-container">
-    <model-viewer
-        id="seal3d"
-        src="media/models/seal.glb"
-        autoplay
-        camera-orbit="0deg 90deg 5m"
-camera-target="0m 0m 0m"
-field-of-view="45deg"
-        interaction-prompt="none"
-        disable-zoom
-        disable-pan
-        shadow-intensity="0">
-    </model-viewer>
+    <div id="seal-motion">
+        <div id="seal-float">
 
+            <model-viewer
+                id="seal3d"
+                src="media/models/seal.glb"
+                animation-name="animation_0"
+                camera-orbit="270deg 90deg 5m"
+                camera-target="0m 0m 0m"
+                field-of-view="45deg"
+                environment-image="legacy"
+                exposure="1.2"
+                interaction-prompt="none"
+                disable-zoom
+                disable-pan
+                shadow-intensity="1"
+                shadow-softness="0.5">
+
+            </model-viewer>
+
+        </div>
+    </div>
 </div>
 
-    <!-- =====================================
-       HOME
-    ====================================== -->
 
-    <main id="home" class="min-h-screen">
+<!-- =====================================
+     HOME
+====================================== -->
 
-        <section class="relative flex min-h-screen items-center justify-center overflow-hidden">
+<main id="home" class="min-h-screen">
 
-            <!-- VIDEO DE FONDO -->
-            <video
-                class="absolute inset-0 w-full h-full object-cover"
-                autoplay
-                muted
-                loop
-                playsinline
-            >
-                <source src="media/video/video home.mp4" type="video/mp4">
-            </video>
+    <section class="relative flex min-h-screen items-center justify-center overflow-hidden">
 
-            <!-- CAPA PARA EL MODO OSCURO -->
-            <div class="absolute inset-0 bg-blanco/30"></div>
+        <video
+            class="absolute inset-0 w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline>
+            <source src="media/video/video home.mp4" type="video/mp4">
+        </video>
 
-            <!-- TEXTO -->
-            <h1 class="relative z-10 font-labrada text-center text-6xl text-negro titulo-animado">
-                Seals & Stories
-            </h1>
+        <div class="absolute inset-0 bg-blanco/30"></div>
 
-        </section>
-
-    </main>
-
-
-    <!-- =========================================
-         ABOUT
-    ========================================= -->
-
-    <section id="aboutme" class="relative flex min-h-screen items-center justify-center overflow-hidden">
-
-        <!-- TEXTO -->
         <h1 class="relative z-10 font-labrada text-center text-6xl text-negro titulo-animado">
             Seals & Stories
         </h1>
 
     </section>
+
+</main>
+
+<!-- =====================================
+     ABOUT
+====================================== -->
+
+<section id="aboutme" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+
+    <h1 class="relative z-10 font-labrada text-center text-6xl text-negro titulo-animado">
+        Seals & Stories
+    </h1>
+
+</section>
+
 
 
     <!-- =========================================
