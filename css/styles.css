@@ -56,6 +56,9 @@ body {
     max-width: 100%;
     margin: 0;
     min-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
@@ -184,13 +187,13 @@ h6,
             transparent
         );
     }
+}
 
 }
 
 
 /* =========================================
    7. GALERÍA DE FOCAS
-========================================= */
 
 
 /* -----------------------------------------
@@ -202,6 +205,11 @@ h6,
     #galeria .galeria-item {
         transition:
             box-shadow 0.4s ease;
+/* Interacción táctil */
+
+@media (hover: none) {
+    .galeria-item.active .galeria-overlay {
+        opacity: 1;
     }
 
     #galeria .galeria-item .galeria-overlay {
@@ -668,16 +676,7 @@ h6,
 
 /* =========================================
    12. TABLET Y ESCRITORIO
-========================================= */
-
-@media (min-width: 768px) {
-
-    /* Loader */
-
-    #loaderInfo {
-        bottom: 3%;
-        width: auto;
-        gap: 0.5rem;
+       =========================================*/
     }
 
     #loaderInfo .titulo-animado {
@@ -829,10 +828,7 @@ h6,
 
 /* =========================================
    14. ACCESIBILIDAD
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
+=========================================*/
     .enlace-texto,
     .enlace-logo,
     .btn-claro,
