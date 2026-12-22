@@ -9,7 +9,7 @@
 
 
 /* =========================================
-   2. MODO OSCURO
+   2. VARIABLES — MODO OSCURO
 ========================================= */
 
 html.dark {
@@ -42,10 +42,10 @@ body::-webkit-scrollbar {
 
 html,
 body {
-    margin: 0;
-    min-height: 100%;
     width: 100%;
     max-width: 100%;
+    min-height: 100%;
+    margin: 0;
     overflow-x: clip;
 }
 
@@ -53,7 +53,7 @@ body {
     position: relative;
 }
 
-/* Labrada para títulos */
+/* Tipografía de títulos */
 
 h1,
 h2,
@@ -93,6 +93,7 @@ h6,
 .titulo-animado {
     opacity: 0;
     transform: translateY(45px);
+
     transition:
         opacity 0.8s ease,
         transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -137,9 +138,12 @@ h6,
         display: inline-flex;
         align-items: center;
         justify-content: center;
+
         padding: 0.5rem;
         margin: -0.5rem;
+
         border-radius: 9999px;
+
         transition:
             background-color 0.2s ease,
             opacity 0.2s ease,
@@ -157,6 +161,7 @@ h6,
     .btn-oscuro:focus-visible {
         opacity: 1;
         transform: scale(1.1);
+
         background-color: color-mix(
             in srgb,
             var(--color-azuloscuro) 30%,
@@ -170,10 +175,11 @@ h6,
    7. GALERÍA DE FOCAS
 ========================================= */
 
-/* Título - Mobile first */
+/* Título */
 
 .galeria-heading {
     width: 100vw;
+
     font-size: clamp(3.2rem, 14vw, 5rem);
     line-height: 0.85;
     text-align: center;
@@ -183,34 +189,75 @@ h6,
     display: block;
 }
 
-/* Imágenes - Solo móvil */
-
-@media (max-width: 767px) {
-    .galeria-item {
-        width: 22% !important;
-    }
-}
-
-/* Overlay */
+/* Overlay de las tarjetas */
 
 .galeria-overlay {
     opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
 }
 
-/* Hover en ordenador */
+/* Escritorio: mostrar texto al pasar el ratón */
 
 @media (hover: hover) and (pointer: fine) {
+
     .galeria-item:hover .galeria-overlay {
         opacity: 1;
+        visibility: visible;
     }
+
 }
 
-/* Interacción táctil */
+/* Móvil: interacción táctil */
 
-@media (hover: none) {
-    .galeria-item.active .galeria-overlay {
-        opacity: 1;
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+
+    .galeria-item {
+        -webkit-tap-highlight-color: transparent;
     }
+
+    /* Neutralizar los efectos hover */
+
+    .galeria-item:hover {
+        transform: none;
+        z-index: auto;
+        box-shadow: none;
+    }
+
+    .galeria-item .galeria-overlay {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    /* Tarjeta seleccionada */
+
+    .galeria-item.is-active {
+        transform: scale(1.12) !important;
+        z-index: 999 !important;
+
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Mostrar texto de la tarjeta seleccionada */
+
+    .galeria-item.is-active .galeria-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+}
+
+/* Tamaño de tarjetas en móvil */
+
+@media (max-width: 767px) {
+
+    .galeria-item {
+        width: 22% !important;
+    }
+
 }
 
 
@@ -222,35 +269,44 @@ h6,
     position: absolute;
     top: 0;
     left: 0;
+
     width: 100%;
     max-width: 100%;
     min-height: 100svh;
+
     overflow: hidden;
     box-sizing: border-box;
 }
 
 .apadrinamiento-contenido {
     position: relative;
+
     width: 100%;
     max-width: 100%;
     min-height: 100svh;
+
     box-sizing: border-box;
 }
 
 .apadrinamiento-titulo {
     width: 100%;
+
     padding-left: clamp(1.5rem, 5vw, 4rem);
     padding-right: clamp(1.5rem, 5vw, 4rem);
+
     box-sizing: border-box;
 }
 
 .apadrinamiento-titulo h2 {
     width: 100%;
     max-width: 100%;
+
     margin: 0;
+
     font-family: var(--font-labrada);
     font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 1.15;
+
     overflow-wrap: break-word;
     box-sizing: border-box;
 }
@@ -260,13 +316,13 @@ h6,
 .apadrinamiento-track {
     display: flex;
     flex-wrap: nowrap;
+
     width: max-content;
     max-width: none;
+
     box-sizing: border-box;
     will-change: transform;
 }
-
-/* Evitar que las tarjetas se compriman */
 
 .apadrinamiento-track > * {
     flex-shrink: 0;
@@ -296,243 +352,298 @@ h6,
    10. MISSION, VISION & VALUES
 ========================================= */
 
+/* Sección */
+
 .mvv-section {
     position: relative;
+
     width: 100%;
-    overflow: hidden;
-    background: var(--color-azulclaro);
-    color: var(--color-negro);
-    padding-bottom: 6rem;
+    height: auto;
+
+    overflow: clip;
 }
 
-.mvv-diagram {
+/* Escenario fijado */
+
+.mvv-stage {
     position: relative;
+
     width: 100%;
     height: 100svh;
-    min-height: 650px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--color-negro);
+}
+
+/* Imagen de fondo */
+
+.mvv-background-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("../media/img/foca-mission.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Oscurecimiento */
+
+.mvv-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: rgba(0, 0, 0, 0.48);
+}
+
+/* Paneles */
+
+.mvv-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    isolation: isolate;
-}
 
-.mvv-band {
-    position: absolute;
-    top: 28%;
-    left: 5%;
-    width: 90%;
-    height: 43%;
-    background: var(--color-blanco);
-    z-index: 0;
-    overflow: hidden;
-}
-
-.mvv-image-container {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-}
-
-.mvv-background-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center 50%;
-    opacity: 0.72;
-    filter: saturate(0.55) contrast(0.9);
-    transform: scale(1.02);
+
+    padding: 2rem;
+
+    will-change: transform;
 }
 
-.mvv-image-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--color-blanco) 75%, transparent),
-        color-mix(in srgb, var(--color-blanco) 25%, transparent)
-    );
-    z-index: 1;
-}
+/* Introducción */
 
-.mvv-phrase {
-    position: absolute;
-    left: 7%;
-    bottom: 10%;
-    z-index: 2;
-    color: var(--color-negro);
-    pointer-events: none;
-}
-
-.mvv-phrase span {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-family: var(--font-mona);
-    font-size: 0.65rem;
-    letter-spacing: 0.18em;
-}
-
-.mvv-phrase p {
-    max-width: 350px;
-    margin: 0;
-    font-family: var(--font-labrada);
-    font-size: clamp(1.4rem, 3vw, 2.4rem);
-    line-height: 1.1;
-}
-
-.mvv-decoration {
-    position: absolute;
-    right: 3%;
-    bottom: 10%;
-    z-index: 2;
-    font-family: var(--font-mona);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--color-negro);
-}
-
-.mvv-card {
-    position: absolute;
-    left: 50%;
-    width: 27%;
-    height: 28%;
-    padding: 1.5rem;
-    border: 0;
-    border-radius: 0;
-    background: var(--color-detalleclaro);
-    color: var(--color-negro);
+.mvv-panel-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
+    width: 100%;
+    max-width: 900px;
+
+    color: var(--color-hoverblanco);
     text-align: center;
-    cursor: pointer;
-    z-index: 3;
-    overflow: hidden;
-    transition: background-color 0.4s ease;
 }
 
-.mvv-mission {
-    top: 4%;
+/* Tarjetas */
+
+.mvv-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: min(80vw, 390px);
+    min-height: 65svh;
+
+    padding: clamp(2rem, 5vw, 4rem);
+
+    background: var(--color-detalleclaro);
+    color: var(--color-negro);
+
+    border-radius: 1rem;
 }
 
-.mvv-vision {
-    top: 36%;
-}
+/* Etiqueta */
 
-.mvv-values {
-    top: 68%;
-}
+.mvv-label {
+    margin-bottom: 2rem;
 
-.mvv-card-title {
-    font-family: var(--font-labrada);
-    font-size: clamp(1.5rem, 5vw, 3rem);
-    font-weight: 400;
-    line-height: 1.1;
-    transition: transform 0.45s ease;
-}
-
-.mvv-card-description {
-    display: block;
-    max-width: 290px;
-    margin-top: 1rem;
     font-family: var(--font-mona);
-    font-size: clamp(0.65rem, 1.1vw, 0.85rem);
-    line-height: 1.5;
-    opacity: 0;
-    transform: translateY(15px);
-    transition:
-        opacity 0.4s ease,
-        transform 0.45s ease;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
 }
 
-.mvv-card:hover .mvv-card-title,
-.mvv-card:focus-visible .mvv-card-title,
-.mvv-card.is-active .mvv-card-title {
-    transform: translateY(-8px);
+/* Título */
+
+.mvv-card h2 {
+    margin-bottom: 1.5rem;
+
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 1;
 }
 
-.mvv-card:hover .mvv-card-description,
-.mvv-card:focus-visible .mvv-card-description,
-.mvv-card.is-active .mvv-card-description {
-    opacity: 1;
-    transform: translateY(0);
-}
+/* Texto */
 
-.mvv-card:hover,
-.mvv-card:focus-visible,
-.mvv-card.is-active {
-    background: color-mix(in srgb, var(--color-detalleclaro) 85%, white);
-}
+.mvv-card p {
+    max-width: 32rem;
 
-.mvv-card:focus-visible {
-    outline: 2px solid var(--color-detalleoscuro);
-    outline-offset: 5px;
+    font-family: var(--font-mona);
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    line-height: 1.7;
 }
 
 
 /* =========================================
-   11. ABOUT CONTENT
+   11. OUR IMPACT
 ========================================= */
 
-.mvv-content {
+.impact-section {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+
     width: 100%;
-    padding: 5rem 7.5% 2rem;
+    min-height: 100svh;
+
+    padding: clamp(4rem, 8vh, 7rem) 7.5%;
+
     box-sizing: border-box;
+
+    background: var(--color-azulclaro);
+    color: var(--color-negro);
 }
 
-.mvv-heading {
-    max-width: 1000px;
-    margin: 0 0 2rem;
-    font-family: var(--font-labrada);
-    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
-    font-weight: 400;
-    line-height: 1.08;
+.impact-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 1600px;
+
+    margin-inline: auto;
+}
+
+/* Cabecera */
+
+.impact-header {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    align-items: end;
+
+    gap: 3rem;
+
+    margin-bottom: clamp(3rem, 8vh, 6rem);
+}
+
+.impact-eyebrow {
+    display: block;
+
+    margin-bottom: 1.5rem;
+
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
 }
 
-.mvv-description {
-    max-width: 850px;
-    margin-bottom: 4rem;
-    font-family: var(--font-mona);
-    font-size: 0.85rem;
-    line-height: 1.6;
+.impact-heading {
+    margin: 0;
+
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
 }
 
-.mvv-pillars {
+.impact-description {
+    max-width: 390px;
+
+    margin: 0 0 0.5rem auto;
+
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* Cuadrícula de estadísticas */
+
+.impact-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: clamp(2rem, 5vw, 6rem);
 }
 
-.mvv-pillar {
+/* Cada estadística */
+
+.impact-item {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 
-.mvv-number {
-    margin-bottom: 1rem;
-    color: var(--color-detalleoscuro);
-    font-family: var(--font-mona);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 400;
+/* Números */
+
+.impact-number-wrap {
+    display: flex;
+    align-items: baseline;
+
+    min-height: clamp(6rem, 13vw, 12rem);
+
+    overflow: hidden;
 }
 
-.mvv-pillar h3 {
-    margin-bottom: 0.6rem;
-    font-family: var(--font-labrada);
-    font-size: 0.9rem;
-    font-weight: 500;
+.impact-number {
+    display: inline-block;
+
+    font-size: clamp(6rem, 13vw, 12rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.07em;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.impact-percent {
+    margin-left: 0.2rem;
+
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+}
+
+/* Separador */
+
+.impact-line {
+    width: 100%;
+    height: 1px;
+
+    margin: 1.5rem 0;
+
+    background: currentColor;
+    opacity: 0.35;
+}
+
+/* Títulos de estadísticas */
+
+.impact-title {
+    margin: 0 0 0.8rem;
+
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-weight: 400;
     letter-spacing: 0.08em;
 }
 
-.mvv-pillar p {
-    max-width: 230px;
-    font-family: var(--font-mona);
-    font-size: 0.75rem;
-    line-height: 1.5;
+/* Descripciones */
+
+.impact-text {
+    max-width: 260px;
+
+    margin: 0;
+
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+/* Nota inferior */
+
+.impact-footnote {
+    margin-top: clamp(3rem, 6vh, 5rem);
+
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    opacity: 0.65;
 }
 
 
@@ -563,6 +674,7 @@ h6,
         bottom: 2rem;
         left: auto;
         right: 2rem;
+
         transform: none;
         font-size: 1.125rem;
     }
@@ -571,6 +683,7 @@ h6,
 
     .galeria-heading {
         width: auto;
+
         font-size: 3.75rem;
         line-height: normal;
         white-space: nowrap;
@@ -579,140 +692,83 @@ h6,
     .galeria-heading span {
         display: inline;
     }
+
 }
 
 
 /* =========================================
-   13. MOBILE
+   13. MÓVIL
 ========================================= */
 
 @media (max-width: 767px) {
 
-    .mvv-diagram {
-        height: 100svh;
-        min-height: 700px;
-    }
+    /* Mission, Vision & Values */
 
-    .mvv-band {
-        left: 5%;
-        width: 90%;
-        top: 27%;
-        height: 42%;
+    .mvv-panel {
+        padding: 1.25rem;
     }
 
     .mvv-card {
-        width: 40%;
-        height: 26%;
-        padding: 0.8rem;
+        width: min(86vw, 390px);
+        min-height: 62svh;
+
+        padding: 2rem;
     }
 
-    .mvv-mission {
-        top: 3.5%;
+    .mvv-card h2 {
+        font-size: clamp(2.8rem, 13vw, 4rem);
     }
 
-    .mvv-vision {
-        top: 36%;
+    .mvv-card p {
+        font-size: 0.95rem;
     }
 
-    .mvv-values {
-        top: 68.5%;
+    /* Our Impact */
+
+    .impact-section {
+        min-height: 100svh;
+        padding: 6rem 7%;
     }
 
-    .mvv-card-title {
-        font-size: clamp(1.4rem, 7vw, 2.2rem);
-    }
+    .impact-header {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
 
-    .mvv-card-description {
-        font-size: 0.65rem;
-        line-height: 1.4;
-        margin-top: 0.6rem;
-    }
-
-    .mvv-phrase {
-        left: 6%;
-        bottom: 8%;
-    }
-
-    .mvv-phrase p {
-        max-width: 220px;
-        font-size: 1.5rem;
-    }
-
-    .mvv-decoration {
-        right: 5%;
-        bottom: 8%;
-        font-size: 0.55rem;
-    }
-
-    .mvv-content {
-        padding: 5rem 7.5% 2rem;
-    }
-
-    .mvv-heading {
-        font-size: clamp(2rem, 8vw, 3rem);
-        margin-bottom: 2rem;
-    }
-
-    .mvv-description {
-        font-size: 0.75rem;
         margin-bottom: 3rem;
     }
 
-    .mvv-pillars {
-        gap: 2rem;
+    .impact-heading {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+
+    .impact-description {
+        max-width: 500px;
+        margin: 0;
+    }
+
+    .impact-grid {
         grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
 
-    .mvv-pillar {
-        display: grid;
-        grid-template-columns: 5rem 1fr;
-        column-gap: 1rem;
-        align-items: center;
+    .impact-number-wrap {
+        min-height: 5rem;
     }
 
-    .mvv-number {
-        grid-row: span 2;
-        margin: 0;
+    .impact-number {
+        font-size: clamp(5rem, 20vw, 7rem);
     }
 
-    .mvv-pillar h3 {
-        margin: 0 0 0.3rem;
+    .impact-percent {
+        font-size: 2.5rem;
     }
 
-    .mvv-pillar p {
-        max-width: 100%;
-        margin: 0;
-    }
-}
-
-
-/* =========================================
-   14. ACCESIBILIDAD Y REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .enlace-texto,
-    .enlace-logo,
-    .btn-claro,
-    .btn-oscuro,
-    .enlace-footer {
-        transition: none;
+    .impact-line {
+        margin: 1rem 0;
     }
 
-    .btn-claro:hover,
-    .btn-oscuro:hover {
-        transform: none;
+    .impact-footnote {
+        margin-top: 3rem;
     }
 
-    .mvv-section *,
-    .mvv-section *::before,
-    .mvv-section *::after {
-        transition: none !important;
-        animation: none !important;
-    }
-
-    .titulo-animado {
-        transition: none;
-    }
 }
