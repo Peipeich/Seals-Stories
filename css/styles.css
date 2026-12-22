@@ -1,7 +1,16 @@
 
+/* =========================================
+   1. CONFIGURACIÓN Y ORDEN DE CAPAS
+========================================= */
+
 @layer theme, base, components, utilities;
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+
+/* =========================================
+   2. MODO OSCURO
+========================================= */
 
 html.dark {
     --color-azulclaro: #54749A;
@@ -12,8 +21,14 @@ html.dark {
     --color-detalleclaro: #5C4747;
     --color-hovernegro: #5C4747;
     --color-hoverblanco: #E8D4D3;
+
     color-scheme: dark;
 }
+
+
+/* =========================================
+   3. ESTILOS GENERALES
+========================================= */
 
 html {
     scrollbar-width: none;
@@ -29,10 +44,27 @@ html,
 body {
     margin: 0;
     min-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
-    overflow-x: hidden;
+    position: relative;
+}
+
+/* Labrada para títulos */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.galeria-heading,
+.mvv-phrase p,
+.mvv-card-title {
+    font-family: var(--font-labrada);
 }
 
 
@@ -53,10 +85,17 @@ body {
     transition: height 0.1s linear;
 }
 
+
+/* =========================================
+   5. TÍTULOS ANIMADOS
+========================================= */
+
 .titulo-animado {
     opacity: 0;
     transform: translateY(45px);
-    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .titulo-animado.visible {
@@ -64,7 +103,13 @@ body {
     transform: translateY(0);
 }
 
+
+/* =========================================
+   6. NAVEGACIÓN
+========================================= */
+
 @layer components {
+
     .enlace-nav:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 4px;
@@ -95,7 +140,10 @@ body {
         padding: 0.5rem;
         margin: -0.5rem;
         border-radius: 9999px;
-        transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+        transition:
+            background-color 0.2s ease,
+            opacity 0.2s ease,
+            transform 0.2s ease;
     }
 
     .btn-claro[aria-pressed="false"],
@@ -109,25 +157,66 @@ body {
     .btn-oscuro:focus-visible {
         opacity: 1;
         transform: scale(1.1);
-        background-color: color-mix(in srgb, var(--color-azuloscuro) 30%, transparent);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .enlace-texto,
-        .enlace-logo,
-        .btn-claro,
-        .btn-oscuro {
-            transition: none;
-        }
-
-        .btn-claro:hover,
-        .btn-oscuro:hover {
-            transform: none;
-        }
+        background-color: color-mix(
+            in srgb,
+            var(--color-azuloscuro) 30%,
+            transparent
+        );
     }
 }
 
-/* GALERÍA */
+
+/* =========================================
+   7. GALERÍA DE FOCAS
+========================================= */
+
+/* Título - Mobile first */
+
+.galeria-heading {
+    width: 100vw;
+    font-size: clamp(3.2rem, 14vw, 5rem);
+    line-height: 0.85;
+    text-align: center;
+}
+
+.galeria-heading span {
+    display: block;
+}
+
+/* Imágenes - Solo móvil */
+
+@media (max-width: 767px) {
+    .galeria-item {
+        width: 22% !important;
+    }
+}
+
+/* Overlay */
+
+.galeria-overlay {
+    opacity: 0;
+}
+
+/* Hover en ordenador */
+
+@media (hover: hover) and (pointer: fine) {
+    .galeria-item:hover .galeria-overlay {
+        opacity: 1;
+    }
+}
+
+/* Interacción táctil */
+
+@media (hover: none) {
+    .galeria-item.active .galeria-overlay {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   8. APADRINAMIENTO
+========================================= */
 
 #apadrinamiento {
     position: absolute;
@@ -159,6 +248,7 @@ body {
     width: 100%;
     max-width: 100%;
     margin: 0;
+    font-family: var(--font-labrada);
     font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 1.15;
     overflow-wrap: break-word;
@@ -170,7 +260,10 @@ body {
     box-sizing: border-box;
 }
 
- /* FOOTER */
+
+/* =========================================
+   9. FOOTER
+========================================= */
 
 .enlace-footer {
     transition: color 0.2s ease;
@@ -186,7 +279,10 @@ body {
     outline-offset: 4px;
 }
 
-/* MISSION, VISION & VALUES */
+
+/* =========================================
+   10. MISSION, VISION & VALUES
+========================================= */
 
 .mvv-section {
     position: relative;
@@ -333,7 +429,9 @@ body {
     line-height: 1.5;
     opacity: 0;
     transform: translateY(15px);
-    transition: opacity 0.4s ease, transform 0.45s ease;
+    transition:
+        opacity 0.4s ease,
+        transform 0.45s ease;
 }
 
 .mvv-card:hover .mvv-card-title,
@@ -360,17 +458,21 @@ body {
     outline-offset: 5px;
 }
 
-/* ABOUT CONTENT */
+
+/* =========================================
+   11. ABOUT CONTENT
+========================================= */
 
 .mvv-content {
     width: 100%;
     padding: 5rem 7.5% 2rem;
+    box-sizing: border-box;
 }
 
 .mvv-heading {
     max-width: 1000px;
     margin: 0 0 2rem;
-    font-family: var(--font-mona);
+    font-family: var(--font-labrada);
     font-size: clamp(2.2rem, 5.5vw, 4.5rem);
     font-weight: 400;
     line-height: 1.08;
@@ -408,6 +510,7 @@ body {
 
 .mvv-pillar h3 {
     margin-bottom: 0.6rem;
+    font-family: var(--font-labrada);
     font-size: 0.9rem;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -415,13 +518,64 @@ body {
 
 .mvv-pillar p {
     max-width: 230px;
+    font-family: var(--font-mona);
     font-size: 0.75rem;
     line-height: 1.5;
 }
 
-/* MOBILE */
+
+/* =========================================
+   12. TABLET Y ESCRITORIO
+========================================= */
+
+@media (min-width: 768px) {
+
+    /* Loader */
+
+    #loaderInfo {
+        bottom: 3%;
+        width: auto;
+        gap: 0.5rem;
+    }
+
+    #loaderInfo .titulo-animado {
+        font-size: 1.5rem;
+        letter-spacing: 0.2em;
+    }
+
+    #loaderInfo span:last-child {
+        font-size: 1.5rem;
+    }
+
+    #loaderPercentage {
+        bottom: 2rem;
+        left: auto;
+        right: 2rem;
+        transform: none;
+        font-size: 1.125rem;
+    }
+
+    /* Galería */
+
+    .galeria-heading {
+        width: auto;
+        font-size: 3.75rem;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .galeria-heading span {
+        display: inline;
+    }
+}
+
+
+/* =========================================
+   13. MOBILE
+========================================= */
 
 @media (max-width: 767px) {
+
     .mvv-diagram {
         height: 100svh;
         min-height: 700px;
@@ -519,9 +673,26 @@ body {
     }
 }
 
-/* REDUCED MOTION */
+
+/* =========================================
+   14. ACCESIBILIDAD Y REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+    .enlace-texto,
+    .enlace-logo,
+    .btn-claro,
+    .btn-oscuro,
+    .enlace-footer {
+        transition: none;
+    }
+
+    .btn-claro:hover,
+    .btn-oscuro:hover {
+        transform: none;
+    }
+
     .mvv-section *,
     .mvv-section *::before,
     .mvv-section *::after {

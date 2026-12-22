@@ -20,6 +20,16 @@
     <!-- TAILWIND CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+
+     <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Labrada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Labrada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
     <!-- VARIABLES AND THEME -->
     <style type="text/tailwindcss">
 
@@ -132,8 +142,144 @@
 
     </header>
 
+    <!-- =========================================
+     ABOUT US — MISSION, VISION & VALUES
+========================================= -->
 
+<section id="aboutus" class="mvv-section">
 
+    <!-- MISSION / VISION / VALUES DIAGRAM -->
+    <div class="mvv-diagram">
+
+        <!-- BACKGROUND BAND -->
+        <div class="mvv-band">
+
+            <!-- BACKGROUND IMAGE -->
+            <div class="mvv-image-container">
+                <img
+                    src="media/img/foca-mission.jpg"
+                    alt="Seal swimming underwater"
+                    class="mvv-background-image"
+                >
+            </div>
+
+            <!-- IMAGE OVERLAY -->
+            <div class="mvv-image-overlay"></div>
+
+            <!-- CENTRAL PHRASE -->
+            <div class="mvv-phrase">
+                <span>SEALS & STORIES</span>
+                <p>Every life has a story worth saving.</p>
+            </div>
+
+            <!-- DECORATIVE DETAIL -->
+            <span class="mvv-decoration">01 — 03</span>
+
+        </div>
+
+        <!-- MISSION -->
+        <button
+            class="mvv-card mvv-mission"
+            type="button"
+            aria-expanded="false"
+        >
+            <span class="mvv-card-title">MISSION</span>
+
+            <span class="mvv-card-description">
+                Rescue, care and rehabilitate seals,
+                giving every animal a safe place
+                to recover and thrive.
+            </span>
+        </button>
+
+        <!-- VISION -->
+        <button
+            class="mvv-card mvv-vision"
+            type="button"
+            aria-expanded="false"
+        >
+            <span class="mvv-card-title">VISION</span>
+
+            <span class="mvv-card-description">
+                A future where every seal can live
+                safely, freely and in harmony
+                with its natural environment.
+            </span>
+        </button>
+
+        <!-- VALUES -->
+        <button
+            class="mvv-card mvv-values"
+            type="button"
+            aria-expanded="false"
+        >
+            <span class="mvv-card-title">VALUES</span>
+
+            <span class="mvv-card-description">
+                Compassion, respect and commitment
+                guide everything we do for seals
+                and our oceans.
+            </span>
+        </button>
+
+    </div>
+
+    <!-- TEXT CONTENT -->
+    <div class="mvv-content">
+
+        <h2 class="mvv-heading titulo-animado">
+            EVERY SEAL DESERVES<br class="hidden md:block">
+            A SECOND CHANCE
+        </h2>
+
+        <p class="mvv-description">
+            At Seals & Stories, we believe every seal has a story
+            worth protecting. Our sanctuary is committed to
+            providing care, rehabilitation and a safe environment
+            where every animal has the opportunity to thrive.
+            Through compassion and awareness, we work towards
+            a future where seals and their natural habitats are
+            respected and protected.
+        </p>
+
+        <!-- THREE PILLARS -->
+        <div class="mvv-pillars">
+
+            <!-- RESCUE -->
+            <article class="mvv-pillar titulo-animado">
+                <span class="mvv-number">01</span>
+                <h3>RESCUE</h3>
+                <p>
+                    Providing safety and immediate care
+                    to seals in need.
+                </p>
+            </article>
+
+            <!-- REHABILITATE -->
+            <article class="mvv-pillar titulo-animado">
+                <span class="mvv-number">02</span>
+                <h3>REHABILITATE</h3>
+                <p>
+                    Supporting their recovery in a
+                    peaceful and protected environment.
+                </p>
+            </article>
+
+            <!-- PROTECT -->
+            <article class="mvv-pillar titulo-animado">
+                <span class="mvv-number">03</span>
+                <h3>PROTECT</h3>
+                <p>
+                    Raising awareness and defending
+                    marine wildlife and its habitats.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
 
     <!-- ======================================
          FOOTER
@@ -169,32 +315,21 @@
                 <h2 class="mb-5 text-base md:text-lg titulo-animado">Contact</h2>
 
                 <ul class="space-y-0.5 whitespace-nowrap text-base md:text-lg">
-
-                    <li class="flex items-center gap-3">
-                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="mailto:" class="transition-colors hover:text-hovernegro">Email</a>
+                    <li>
+                        <a href="mailto:" class="transition-colors                 hover:text-hovernegro">Email</a>
                     </li>
-
-                    <li class="flex items-center gap-3">
-                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="tel:" class="transition-colors hover:text-hovernegro">Number</a>
+                    <li>
+                        <a href="tel:" class="transition-colors                 hover:text-hovernegro">Number</a>
                     </li>
-
-                    <li class="flex items-center gap-3">
-                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="#" class="transition-colors hover:text-hovernegro">Socials</a>
-                    </li>
-
-                    <li class="flex items-center gap-3">
-                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="#" class="transition-colors hover:text-hovernegro">Write us a message</a>
+                    <li>
+                        <a href="#" class="transition-colors                 hover:text-hovernegro">Socials</a>
                     </li>
 
                 </ul>
             </div>
 
             <div>
-                <label for="footer-email" class="mb-4 block text-base  md:text-lg titulo-animado">
+                <label for="footer-email" class="mb-4 block text-base md:text-lg titulo-animado">
                     Subscribe
                 </label>
 
