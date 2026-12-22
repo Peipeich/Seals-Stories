@@ -56,8 +56,6 @@ body {
     max-width: 100%;
     margin: 0;
     min-height: 100%;
-    width: 100%;
-    max-width: 100%;
     overflow-x: clip;
 }
 
@@ -189,11 +187,10 @@ h6,
     }
 }
 
-}
-
 
 /* =========================================
    7. GALERÍA DE FOCAS
+========================================= */
 
 
 /* -----------------------------------------
@@ -203,13 +200,7 @@ h6,
 @media (hover: hover) and (pointer: fine) {
 
     #galeria .galeria-item {
-        transition:
-            box-shadow 0.4s ease;
-/* Interacción táctil */
-
-@media (hover: none) {
-    .galeria-item.active .galeria-overlay {
-        opacity: 1;
+        transition: box-shadow 0.4s ease;
     }
 
     #galeria .galeria-item .galeria-overlay {
@@ -217,15 +208,14 @@ h6,
         visibility: hidden;
 
         transition:
-            opacity 0.35s ease,
-            visibility 0.35s ease;
+            opacity 0.4s ease,
+            visibility 0.4s ease;
     }
 
     #galeria .galeria-item:hover .galeria-overlay {
         opacity: 1;
         visibility: visible;
     }
-
 }
 
 
@@ -242,7 +232,6 @@ h6,
     #galeria .galeria-item .galeria-overlay {
         opacity: 0;
         visibility: hidden;
-
         pointer-events: none;
 
         transition:
@@ -250,14 +239,69 @@ h6,
             visibility 0.3s ease;
     }
 
-    /* Mostrar el texto cuando la tarjeta
-       recibe la clase movil-activo. */
 
-    #galeria .galeria-item.movil-activo .galeria-overlay {
-        opacity: 1;
-        visibility: visible;
+    /* Tarjeta ampliada */
+
+    #galeria .galeria-item.movil-activo {
+        position: fixed;
+
+        width: min(85vw, 420px);
+        height: min(75dvh, 560px);
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%) scale(1);
+
+        z-index: 9999;
+        overflow: hidden;
+        border-radius: 12px;
+
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
     }
 
+
+    /* Overlay visible */
+
+    #galeria .galeria-item.movil-activo .galeria-overlay {
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 16px;
+        padding: 28px;
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+
+    /* TÍTULO */
+
+    #galeria .galeria-item.movil-activo .galeria-overlay h3 {
+        font-size: 34px !important;
+        line-height: 1.1 !important;
+        font-weight: 600;
+
+        margin: 0;
+    }
+
+
+    /* PÁRRAFO */
+
+    #galeria .galeria-item.movil-activo .galeria-overlay p {
+        font-size: 19px !important;
+        line-height: 1.5 !important;
+        font-weight: 400;
+
+        margin: 0;
+    }
 }
 
 
@@ -277,8 +321,6 @@ h6,
     overflow: hidden;
     box-sizing: border-box;
 
-    /* GSAP activa los eventos al llegar
-       al momento de aparición del panel. */
     pointer-events: none;
 }
 
@@ -676,8 +718,11 @@ h6,
 
 /* =========================================
    12. TABLET Y ESCRITORIO
-       =========================================*/
-    }
+========================================= */
+
+@media (min-width: 768px) {
+
+    /* Loader */
 
     #loaderInfo .titulo-animado {
         font-size: 1.5rem;
@@ -711,11 +756,6 @@ h6,
     .galeria-heading span {
         display: inline;
     }
-
-   
-
-
-
 }
 
 
@@ -724,6 +764,22 @@ h6,
 ========================================= */
 
 @media (max-width: 767px) {
+
+    /* Loader */
+
+    #loaderPercentage {
+       display: block !important;
+        position: absolute;
+        bottom: 3%;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        z-index: 1000;
+        font-size: 20px;
+        opacity: 1;
+        visibility: visible;
+    }
+    
 
     /* Galería */
 
@@ -742,11 +798,11 @@ h6,
         display: block;
     }
 
-     #galeria .galeria-item{
+    #galeria .galeria-item {
         transform: scale(1.60);
         transform-origin: center;
     }
-    
+
     .galeria-overlay {
         font-size: 10px;
         line-height: 1.3;
@@ -822,18 +878,22 @@ h6,
     .impact-footnote {
         margin-top: 3rem;
     }
-
 }
 
 
 /* =========================================
    14. ACCESIBILIDAD
-=========================================*/
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .titulo-animado,
     .enlace-texto,
     .enlace-logo,
     .btn-claro,
     .btn-oscuro,
     .enlace-footer,
+    #galeria .galeria-item,
     #galeria .galeria-item .galeria-overlay {
         transition: none;
     }
@@ -842,78 +902,4 @@ h6,
     .btn-oscuro:hover {
         transform: none;
     }
-
-}
-
-@media (hover: none), (pointer: coarse) {
-
-    #galeria .galeria-item.movil-activo {
-        position: fixed;
-        width: min(85vw, 420px);
-        height: min(75dvh, 560px);
-
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(1);
-
-        z-index: 9999;
-        overflow: hidden;
-        border-radius: 12px;
-
-        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
-    }
-
-    #galeria .galeria-item.movil-activo .galeria-overlay {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-
-        font-size: 16px;
-        line-height: 1.5;
-        padding: 20px;
-    }
-
-    #galeria .galeria-item.movil-activo .galeria-overlay {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-    font-size: clamp(26px, 8vw, 36px);
-    line-height: 1.25;
-    padding: 28px;
-}
-@media (hover: none), (pointer: coarse) {
-
-    #galeria .galeria-item.movil-activo .galeria-overlay {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 16px;
-        padding: 28px;
-    }
-
-    /* TÍTULO */
-    #galeria .galeria-item.movil-activo .galeria-overlay h3 {
-        font-size: 34px !important;
-        line-height: 1.1 !important;
-        font-weight: 600;
-        margin: 0;
-    }
-
-    /* PÁRRAFO */
-    #galeria .galeria-item.movil-activo .galeria-overlay p {
-        font-size: 19px !important;
-        line-height: 1.5 !important;
-        font-weight: 400;
-        margin: 0;
-    }
-
-}
 }
