@@ -959,3 +959,42 @@ if (seal && sealMotion && sealFloat && sealContainer) {
 
     }
 }
+
+/* =========================================
+   SEAL 3D — ENCUADRE RESPONSIVE
+========================================= */
+
+customElements.whenDefined("model-viewer").then(() => {
+
+    const seal = document.querySelector("#seal3d");
+
+    if (!seal) return;
+
+    function ajustarCamaraFoca() {
+
+        const esMovil = window.matchMedia("(max-width: 767px)").matches;
+
+        if (esMovil) {
+
+            // Alejar la cámara para mostrar la foca completa.
+            seal.setAttribute(
+                "camera-orbit",
+                "270deg 90deg 8m"
+            );
+
+        } else {
+
+            // Mantener el encuadre original en escritorio.
+            seal.setAttribute(
+                "camera-orbit",
+                "270deg 90deg 5m"
+            );
+
+        }
+    }
+
+    ajustarCamaraFoca();
+
+    window.addEventListener("resize", ajustarCamaraFoca);
+
+});
