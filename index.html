@@ -57,52 +57,52 @@
 
 <body class="m-0 w-full overflow-x-hidden bg-azulclaro font-mona">
 
+<!-- =====================================
+     LOADER
+====================================== -->
 
-    <!-- =====================================
-       LOADER
-    ====================================== -->
+<section
+    id="loader"
+    class="fixed inset-0 z-[9999] h-dvh w-full overflow-hidden bg-blanco will-change-transform"
+>
 
-    <section
-        id="loader"
-        class="fixed inset-0 z-[9999] h-dvh w-full overflow-hidden bg-blanco will-change-transform"
+    <!-- Water -->
+    <canvas
+        id="waterCanvas"
+        class="absolute inset-0 h-full w-full"
+    ></canvas>
+
+    <!-- Fallback -->
+    <div
+        id="waterFallback"
+        class="absolute bottom-0 left-0 hidden h-0 w-full bg-azulclaro"
+    ></div>
+
+    <!-- Scroll indication -->
+    <div
+        id="loaderInfo"
+        class="absolute bottom-[8%] left-1/2 z-10 flex w-full -translate-x-1/2 flex-col items-center gap-1 text-center text-hovernegro opacity-0 transition-opacity duration-700"
     >
 
-        <!-- Water -->
-        <canvas
-            id="waterCanvas"
-            class="absolute inset-0 h-full w-full"
-        ></canvas>
+        <span class="font-labrada text-lg tracking-[0.12em] titulo-animado">
+            SCROLL TO CONTINUE
+        </span>
 
-        <!-- Fallback -->
-        <div
-            id="waterFallback"
-            class="absolute bottom-0 left-0 hidden h-0 w-full bg-azulclaro"
-        ></div>
+        <span class="animate-bounce font-labrada text-2xl">
+            ↓
+        </span>
 
-        <!-- Scroll indication -->
-        <div
-            id="loaderInfo"
-            class="absolute bottom-[3%] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-hovernegro opacity-0 transition-opacity duration-700"
-        >
+    </div>
 
-            <span class="font-labrada text-2xl tracking-[0.2em] titulo-animado">
-                SCROLL TO CONTINUE
-            </span>
+    <!-- Percentage -->
+    <div
+        id="loaderPercentage"
+        class="absolute bottom-[3%] left-1/2 z-10 -translate-x-1/2 font-labrada text-sm tracking-wider text-hovernegro titulo-animado"
+    >
+        <span id="percentage">0</span>%
+    </div>
 
-            <span class="animate-bounce text-2xl font-labrada">
-                ↓
-            </span>
-
-        </div>
-
-        <!-- Percentage -->
-        <div
-            class="absolute bottom-8 right-8 z-10 font-labrada text-lg tracking-wider text-hovernegro titulo-animado"
-        >
-            <span id="percentage">0</span>%
-        </div>
-
-    </section>
+</section>
 
 
     <!-- =====================================
@@ -166,11 +166,11 @@
                     </li>
 
                     <li class="self-end pr-12 md:translate-y-3 md:self-auto md:pr-0 lg:translate-y-4">
-                        <a href="#info" class="enlace-nav enlace-texto">Info</a>
+                        <a href="#apadrinamiento" class="enlace-nav enlace-texto">Sponsor</a>
                     </li>
 
                     <li class="pl-8 md:pl-0">
-                        <a href="#contacto" class="enlace-nav enlace-texto">Contact</a>
+                        <a href="#info" class="enlace-nav enlace-texto">Info</a>
                     </li>
 
                 </ul>
@@ -191,8 +191,7 @@
     <!-- =====================================
        HOME
     ====================================== -->
-
-   <main id="home" class="min-h-screen">
+<main id="home" class="min-h-screen">
 
     <section class="relative flex min-h-screen items-center justify-center overflow-hidden">
 
@@ -205,14 +204,13 @@
             playsinline
         >
             <source src="media/video/video home.mp4" type="video/mp4">
-            Your browser does not support the video tag.
         </video>
 
-        <!-- CAPA OSCURA OPCIONAL -->
-        <div class="absolute inset-0 bg-negro/30"></div>
+        <!-- CAPA PARA EL MODO OSCURO -->
+        <div class="absolute inset-0 bg-blanco/30 "></div>
 
         <!-- TEXTO -->
-        <h1 class="relative z-10 font-labrada text-center text-6xl text-blanco titulo-animado">
+        <h1 class="relative z-10 font-labrada text-center text-6xl text-negro titulo-animado">
             Seals & Stories
         </h1>
 
@@ -220,178 +218,206 @@
 
 </main>
 
-
-    <!-- =========================================
-         SEAL GALLERY
+ <!-- =========================================
+         ABOUT us
     ========================================= -->
 
-    <section id="galeria"
-        class="relative w-full min-h-[100svh] overflow-visible bg-blanco">
+<section id="aboutus" class="relative flex min-h-screen items-center justify-center overflow-hidden">
 
-        <div class="galeria-scroll relative flex items-center justify-center w-full h-[100svh]">
+        <!-- TEXTO -->
+        <h1 class="relative z-10 font-labrada text-center text-6xl text-negro titulo-animado">
+            Seals & Stories
+        </h1>
 
-            <!-- GALLERY FRAME -->
-            <div class="galeria-marco relative w-[94vw] h-[86svh] overflow-visible rounded-2xl">
+    </section>
 
-                <!-- FLOATING PHOTOGRAPHS -->
-                <div class="galeria-collage absolute inset-0 z-40">
+<!-- =========================================
+     SEAL GALLERY
+========================================= -->
 
-                    <!-- AGU -->
-                    <div class="galeria-item group absolute left-[5%] top-[8%] w-[11%] aspect-[4/5] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Agu.webp" alt="Agu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Agu</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+<section id="galeria"
+    class="relative w-full min-h-[100svh] overflow-visible bg-blanco">
+
+    <div class="galeria-scroll relative flex items-center justify-center w-full h-[100svh]">
+
+        <!-- GALLERY FRAME -->
+        <div class="galeria-marco relative w-[94vw] h-[86svh] overflow-visible rounded-2xl">
+
+            <!-- FLOATING PHOTOGRAPHS -->
+            <div class="galeria-collage absolute inset-0 z-40">
+
+                <!-- AGU -->
+                <a href="#agu" aria-label="Discover Agu"
+                    class="galeria-item group absolute left-[5%] top-[8%] w-[19%] sm:w-[15%] md:w-[11%] aspect-[4/5] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Agu.webp" alt="Agu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Agu</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- CLOUDBERRY -->
-                    <div class="galeria-item group absolute left-[23%] top-[5%] w-[9%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Cloudberry.webp" alt="Cloudberry" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Cloudberry</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- CLOUDBERRY -->
+                <a href="#cloudberry" aria-label="Discover Cloudberry"
+                    class="galeria-item group absolute left-[23%] top-[5%] w-[16%] sm:w-[12%] md:w-[9%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Cloudberry.webp" alt="Cloudberry" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Cloudberry</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- CORAL -->
-                    <div class="galeria-item group absolute left-[42%] top-[7%] w-[10%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Coral.webp" alt="Coral" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Coral</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- CORAL -->
+                <a href="#coral" aria-label="Discover Coral"
+                    class="galeria-item group absolute left-[42%] top-[7%] w-[17%] sm:w-[13%] md:w-[10%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Coral.webp" alt="Coral" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Coral</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- FRANKFURT -->
-                    <div class="galeria-item group absolute right-[17%] top-[5%] w-[12%] aspect-[4/5] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Frankfurt.jpg" alt="Frankfurt" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Frankfurt</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- FRANKFURT -->
+                <a href="#frankfurt" aria-label="Discover Frankfurt"
+                    class="galeria-item group absolute right-[17%] top-[5%] w-[19%] sm:w-[15%] md:w-[12%] aspect-[4/5] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Frankfurt.jpg" alt="Frankfurt" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Frankfurt</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- GOOSE -->
-                    <div class="galeria-item group absolute right-[3%] top-[23%] w-[9%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Goose.png" alt="Goose" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Goose</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- GOOSE -->
+                <a href="#goose" aria-label="Discover Goose"
+                    class="galeria-item group absolute right-[3%] top-[23%] w-[16%] sm:w-[12%] md:w-[9%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Goose.png" alt="Goose" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Goose</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- MOCHIMOCHI -->
-                    <div class="galeria-item group absolute left-[2%] top-[42%] w-[10%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Mochimochi.jpeg" alt="Mochimochi" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Mochimochi</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- MOCHIMOCHI -->
+                <a href="#mochimochi" aria-label="Discover Mochimochi"
+                    class="galeria-item group absolute left-[2%] top-[42%] w-[17%] sm:w-[13%] md:w-[10%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Mochimochi.jpeg" alt="Mochimochi" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Mochimochi</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- MOYA -->
-                    <div class="galeria-item group absolute left-[17%] top-[29%] w-[10%] aspect-[4/5] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Moya.jpg" alt="Moya" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Moya</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- MOYA -->
+                <a href="#moya" aria-label="Discover Moya"
+                    class="galeria-item group absolute left-[17%] top-[29%] w-[17%] sm:w-[13%] md:w-[10%] aspect-[4/5] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Moya.jpg" alt="Moya" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Moya</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- NAO -->
-                    <div class="galeria-item group absolute right-[5%] top-[48%] w-[10%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Nao.png" alt="Nao" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Nao</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- NAO -->
+                <a href="#nao" aria-label="Discover Nao"
+                    class="galeria-item group absolute right-[5%] top-[48%] w-[17%] sm:w-[13%] md:w-[10%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Nao.png" alt="Nao" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Nao</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- NIKO -->
-                    <div class="galeria-item group absolute right-[39%] top-[51%] w-[11%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Niko.jpg" alt="Niko" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Niko</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- NIKO -->
+                <a href="#niko" aria-label="Discover Niko"
+                    class="galeria-item group absolute right-[39%] top-[51%] w-[18%] sm:w-[14%] md:w-[11%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Niko.jpg" alt="Niko" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Niko</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- NUNA -->
-                    <div class="galeria-item group absolute left-[28%] bottom-[5%] w-[9%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Nuna.png" alt="Nuna" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Nuna</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- NUNA -->
+                <a href="#nuna" aria-label="Discover Nuna"
+                    class="galeria-item group absolute left-[28%] bottom-[5%] w-[16%] sm:w-[12%] md:w-[9%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Nuna.png" alt="Nuna" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Nuna</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- PEARL -->
-                    <div class="galeria-item group absolute left-[7%] bottom-[5%] w-[12%] aspect-[4/3] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Pearl.png" alt="Pearl" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Pearl</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- PEARL -->
+                <a href="#pearl" aria-label="Discover Pearl"
+                    class="galeria-item group absolute left-[7%] bottom-[5%] w-[19%] sm:w-[15%] md:w-[12%] aspect-[4/3] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Pearl.png" alt="Pearl" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Pearl</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- POTATOCHIPKUN -->
-                    <div class="galeria-item group absolute right-[28%] bottom-[5%] w-[10%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Potatochipkun.jpg" alt="Potatochipkun" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Potatochipkun</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- POTATOCHIPKUN -->
+                <a href="#potatochipkun" aria-label="Discover Potatochipkun"
+                    class="galeria-item group absolute right-[28%] bottom-[5%] w-[17%] sm:w-[13%] md:w-[10%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Potatochipkun.jpg" alt="Potatochipkun" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Potatochipkun</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- PUKUMARU -->
-                    <div class="galeria-item group absolute right-[5%] bottom-[5%] w-[9%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Pukumaru.png" alt="Pukumaru" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Pukumaru</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- PUKUMARU -->
+                <a href="#pukumaru" aria-label="Discover Pukumaru"
+                    class="galeria-item group absolute right-[5%] bottom-[5%] w-[16%] sm:w-[12%] md:w-[9%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Pukumaru.png" alt="Pukumaru" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Pukumaru</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- SATURNINO -->
-                    <div class="galeria-item group absolute left-[33%] top-[53%] w-[8%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Saturnino.png" alt="Saturnino" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Saturnino</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- SATURNINO -->
+                <a href="#saturnino" aria-label="Discover Saturnino"
+                    class="galeria-item group absolute left-[33%] top-[53%] w-[15%] sm:w-[11%] md:w-[8%] aspect-square overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Saturnino.png" alt="Saturnino" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Saturnino</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                    <!-- TAKUMI -->
-                    <div class="galeria-item group absolute right-[18%] top-[42%] w-[8%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
-                        <img src="media/img/Takumi.jpg" alt="Takumi" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Takumi</h3>
-                            <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
-                        </div>
+                <!-- TAKUMI -->
+                <a href="#takumi" aria-label="Discover Takumi"
+                    class="galeria-item group absolute right-[18%] top-[42%] w-[15%] sm:w-[11%] md:w-[8%] aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 hover:z-[999] hover:scale-125 hover:shadow-2xl">
+                    <img src="media/img/Takumi.jpg" alt="Takumi" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="galeria-overlay absolute inset-0 flex flex-col justify-end p-2 sm:p-3 bg-gradient-to-t from-black/70 to-transparent">
+                        <h3 class="text-sm md:text-base text-hoverblanco font-labrada">Takumi</h3>
+                        <p class="text-[10px] md:text-xs text-hoverblanco font-mona">A little story waiting to be discovered.</p>
                     </div>
+                </a>
 
-                </div>
+            </div>
 
-                <!-- CENTRAL GALLERY TITLE -->
-                <div class="galeria-titulo absolute inset-0 z-50 flex items-center justify-center pointer-events-none">
-                    <h2 class="text-hovernegro text-4xl md:text-6xl font-labrada tracking-wide">
-                        Meet our seals
-                    </h2>
-                </div>
+            <!-- CENTRAL GALLERY TITLE -->
+            <div class="galeria-titulo absolute inset-0 z-50 flex items-center justify-center pointer-events-none">
+                <h2 class="galeria-heading text-hoverblanco font-labrada tracking-wide text-center">
+                    <span>Meet</span>
+                    <span>our</span>
+                    <span>seals</span>
+                </h2>
+            </div>
 
-                <!-- MAIN IMAGE -->
+            <!-- MAIN IMAGE -->
                 <div class="galeria-protagonista absolute z-30 overflow-visible pointer-events-none"
                     style="left:50%; top:50%; width:18vw; height:42vh; transform:translate(-50%, -50%);">
 
                     <!-- IMAGE FRAME -->
                     <div class="galeria-imagen-marco absolute inset-0 overflow-hidden">
-
                         <img
-                            src="https://picsum.photos/id/1018/1920/1080"
-                            alt="Seascape"
+                            src="media/img/fondo focas.jpg"
+                            alt="fondo focas"
                             class="galeria-imagen-principal w-full h-full object-cover">
-
+                        <div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
                     </div>
 
                     <!-- SPONSOR A SEAL SECTION -->
@@ -409,73 +435,72 @@
                         </div>
 
 
-                            <!-- HORIZONTAL CAROUSEL -->
-                            <div class="w-full overflow-visible">
+                        <!-- HORIZONTAL CAROUSEL -->
+                        <div class="w-full overflow-visible">
 
-                                <div class="apadrinamiento-track flex w-max gap-5 md:gap-8 px-8 md:px-16">
+                            <div class="apadrinamiento-track flex w-max gap-5 md:gap-8 px-8 md:px-16">
 
-                                    <!-- AGU -->
-                                    <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
-                                        <img src="media/img/Agu.webp" alt="Agu" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                                        <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
-                                            <h3 class="font-labrada text-2xl md:text-3xl mb-2">Agu</h3>
-                                            <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
-                                            <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
-                                        </div>
-                                    </article>
+                                <!-- AGU -->
+                                <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
+                                    <img src="media/img/Agu.webp" alt="Agu" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
+                                        <h3 class="font-labrada text-2xl md:text-3xl mb-2">Agu</h3>
+                                        <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
+                                        <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
+                                    </div>
+                                </article>
 
-                                    <!-- CLOUDBERRY -->
-                                    <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
-                                        <img src="media/img/Cloudberry.webp" alt="Cloudberry" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                                        <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
-                                            <h3 class="font-labrada text-2xl md:text-3xl mb-2">Cloudberry</h3>
-                                            <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
-                                            <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
-                                        </div>
-                                    </article>
+                                <!-- CLOUDBERRY -->
+                                <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
+                                    <img src="media/img/Cloudberry.webp" alt="Cloudberry" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
+                                        <h3 class="font-labrada text-2xl md:text-3xl mb-2">Cloudberry</h3>
+                                        <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
+                                        <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
+                                    </div>
+                                </article>
 
-                                    <!-- CORAL -->
-                                    <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
-                                        <img src="media/img/Coral.webp" alt="Coral" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                                        <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
-                                            <h3 class="font-labrada text-2xl md:text-3xl mb-2">Coral</h3>
-                                            <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
-                                            <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
-                                        </div>
-                                    </article>
+                                <!-- CORAL -->
+                                <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
+                                    <img src="media/img/Coral.webp" alt="Coral" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
+                                        <h3 class="font-labrada text-2xl md:text-3xl mb-2">Coral</h3>
+                                        <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
+                                        <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
+                                    </div>
+                                </article>
 
-                                    <!-- FRANKFURT -->
-                                    <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
-                                        <img src="media/img/Frankfurt.jpg" alt="Frankfurt" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                                        <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
-                                            <h3 class="font-labrada text-2xl md:text-3xl mb-2">Frankfurt</h3>
-                                            <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
-                                            <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
-                                        </div>
-                                    </article>
+                                <!-- FRANKFURT -->
+                                <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
+                                    <img src="media/img/Frankfurt.jpg" alt="Frankfurt" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
+                                        <h3 class="font-labrada text-2xl md:text-3xl mb-2">Frankfurt</h3>
+                                        <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
+                                        <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
+                                    </div>
+                                </article>
 
-                                    <!-- GOOSE -->
-                                    <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
-                                        <img src="media/img/Goose.png" alt="Goose" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                                        <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
-                                            <h3 class="font-labrada text-2xl md:text-3xl mb-2">Goose</h3>
-                                            <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
-                                            <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
-                                        </div>
-                                    </article>
+                                <!-- GOOSE -->
+                                <article class="relative flex-shrink-0 w-[78vw] md:w-[32vw] h-[55svh] overflow-hidden rounded-xl group">
+                                    <img src="media/img/Goose.png" alt="Goose" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
+                                        <h3 class="font-labrada text-2xl md:text-3xl mb-2">Goose</h3>
+                                        <p class="text-xs md:text-sm mb-6 max-w-sm">Discover their story and find out how you can help.</p>
+                                        <a href="#" class="inline-flex items-center justify-center border border-white px-6 py-3 text-xs md:text-sm hover:bg-white hover:text-black transition-colors duration-300">Learn more</a>
+                                    </div>
+                                </article>
 
-                                </div>
                             </div>
-
                         </div>
-                    </section>
 
-                </div>
+                    </div>
+                </section>
+
             </div>
         </div>
     </section>
@@ -483,149 +508,36 @@
 
 <!-- =========================================
      ABOUT US — MISSION, VISION & VALUES
-========================================= -->
 
-<section id="aboutus" class="mvv-section">
+            <form class="flex flex-col gap-4">
 
-    <!-- MISSION / VISION / VALUES DIAGRAM -->
-    
+                <input type="text" placeholder="Your name"
+                    class="w-full bg-detalleclaro dark:bg-detalleoscuro text-negro dark:text-blanco placeholder:text-detalleoscuro dark:placeholder:text-blanco/70 px-4 py-3 text-sm outline-none rounded-sm">
 
-<div class="mvv-diagram">
+                <input type="email" placeholder="Your email"
+                    class="w-full bg-detalleclaro dark:bg-detalleoscuro text-negro dark:text-blanco placeholder:text-detalleoscuro dark:placeholder:text-blanco/70 px-4 py-3 text-sm outline-none rounded-sm">
 
-    <!-- BEIGE BACKGROUND BAND -->
-    <div class="mvv-band">
+                <textarea rows="5" placeholder="Write your message..."
+                    class="w-full resize-none bg-detalleclaro dark:bg-detalleoscuro text-negro dark:text-blanco placeholder:text-detalleoscuro dark:placeholder:text-blanco/70 px-4 py-4 text-sm outline-none rounded-sm"></textarea>
 
-        <!-- BACKGROUND IMAGE -->
-        <div class="mvv-image-container">
-            <img
-                src="media/img/foca-mission.jpg"
-                alt="Seal swimming underwater"
-                class="mvv-background-image"
-            >
-        </div>
+                <button type="button"
+                    class="self-start border border-negro dark:border-blanco px-6 py-2 text-sm hover:bg-negro hover:text-blanco dark:hover:bg-blanco dark:hover:text-negro transition-colors duration-300">
+                    Send message
+                </button>
 
-        <!-- IMAGE OVERLAY -->
-        <div class="mvv-image-overlay"></div>
-
-        <!-- CENTRAL PHRASE -->
-        <div class="mvv-phrase">
-            <span>SEALS & STORIES</span>
-            <p>Every life has a story worth saving.</p>
-        </div>
-
-        <!-- DECORATIVE DETAIL -->
-        <span class="mvv-decoration">01 — 03</span>
-
-    </div>
-
-    <!-- MISSION -->
-    <button class="mvv-card mvv-mission" type="button"
-        aria-expanded="false">
-
-        <span class="mvv-card-title">MISSION</span>
-
-        <span class="mvv-card-description">
-            Rescue, care and rehabilitate seals,
-            giving every animal a safe place
-            to recover and thrive.
-        </span>
-
-    </button>
-
-    <!-- VISION -->
-    <button class="mvv-card mvv-vision" type="button"
-        aria-expanded="false">
-
-        <span class="mvv-card-title">VISION</span>
-
-        <span class="mvv-card-description">
-            A future where every seal can live
-            safely, freely and in harmony
-            with its natural environment.
-        </span>
-
-    </button>
-
-    <!-- VALUES -->
-    <button class="mvv-card mvv-values" type="button"
-        aria-expanded="false">
-
-        <span class="mvv-card-title">VALUES</span>
-
-        <span class="mvv-card-description">
-            Compassion, respect and commitment
-            guide everything we do for seals
-            and our oceans.
-        </span>
-
-    </button>
-
-</div>
-
-
-
-    <!-- TEXT CONTENT -->
-    <div id="info" class="mvv-content">
-
-        <h2 class="mvv-heading titulo-animado">
-            EVERY SEAL DESERVES<br class="hidden md:block">
-            A SECOND CHANCE
-        </h2>
-
-        <p class="mvv-description">
-            At Seals & Stories, we believe every seal has a story
-            worth protecting. Our sanctuary is committed to
-            providing care, rehabilitation and a safe environment
-            where every animal has the opportunity to thrive.
-            Through compassion and awareness, we work towards
-            a future where seals and their natural habitats are
-            respected and protected.
-        </p>
-
-        <!-- THREE PILLARS -->
-        <div class="mvv-pillars">
-
-            <article class="mvv-pillar titulo-animado">
-                <span class="mvv-number">01</span>
-                <h3>RESCUE</h3>
-                <p>
-                    Providing safety and immediate care
-                    to seals in need.
-                </p>
-            </article>
-
-            <article class="mvv-pillar titulo-animado">
-                <span class="mvv-number">02</span>
-                <h3>REHABILITATE</h3>
-                <p>
-                    Supporting their recovery in a
-                    peaceful and protected environment.
-                </p>
-            </article>
-
-            <article class="mvv-pillar titulo-animado">
-                <span class="mvv-number">03</span>
-                <h3>PROTECT</h3>
-                <p>
-                    Raising awareness and defending
-                    marine wildlife and its habitats.
-                </p>
-            </article>
-
+            </form>
         </div>
 
     </div>
 
-</section>
-
-
+</section> 
     <!-- ======================================
          FOOTER
     ====================================== -->
 
     <footer class="flex min-h-dvh flex-col justify-between gap-8 bg-blanco px-6 py-8 font-mona text-azuloscuro md:px-[5%] md:py-10">
 
-        <p class="text-2xl titulo-animado uppercase leading-snug text-detalleoscuro md:text-3xl">
+        <p class="text-2xl titulo-animado leading-snug text-detalleoscuro md:text-3xl">
             Welcome to<br class="md:hidden">
             our<br class="md:hidden">
             sanctuary<br>
@@ -634,7 +546,7 @@
         <div class="grid grid-cols-1 gap-10 md:grid-cols-[12rem_14rem_minmax(0,32rem)] md:gap-x-24 md:px-5">
 
             <nav aria-label="Contents">
-                <h2 class="mb-5 text-base md:text-lg">Contents</h2>
+                <h2 class="mb-5 text-base md:text-lg titulo-animado">Contents</h2>
 
                 <ul class="space-y-0.5 whitespace-nowrap text-base md:text-lg">
                     <li>
@@ -650,23 +562,17 @@
             </nav>
 
             <div>
-                <h2 class="mb-5 text-base md:text-lg">Contact</h2>
+                <h2 class="mb-5 text-base md:text-lg titulo-animado">Contact</h2>
 
                 <ul class="space-y-0.5 whitespace-nowrap text-base md:text-lg">
-
-                    <li class="flex items-center gap-3">
-                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="mailto:" class="transition-colors hover:text-hovernegro">Email</a>
+                    <li>
+                        <a href="mailto:" class="transition-colors                 hover:text-hovernegro">Email</a>
                     </li>
-
-                    <li class="flex items-center gap-3">
-                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="tel:" class="transition-colors hover:text-hovernegro">Number</a>
+                    <li>
+                        <a href="tel:" class="transition-colors                 hover:text-hovernegro">Number</a>
                     </li>
-
-                    <li class="flex items-center gap-3">
-                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-                        <a href="#" class="transition-colors hover:text-hovernegro">Socials</a>
+                    <li>
+                        <a href="#" class="transition-colors                 hover:text-hovernegro">Socials</a>
                     </li>
 
                 </ul>
@@ -678,6 +584,7 @@
                 </label>
 
                 <input
+                    placeholder="Your email"
                     id="footer-email"
                     type="email"
                     autocomplete="email"
@@ -692,7 +599,7 @@
                 Seal & Stories
             </p>
 
-            <small class="mt-4 block text-sm uppercase md:text-base titulo-animado">
+            <small class="mt-4 block text-sm  md:text-base titulo-animado">
                 Copyright © 2018-2026 Seal & Stories. All rights reserved.
             </small>
         </div>

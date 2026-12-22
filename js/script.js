@@ -11,6 +11,15 @@ const lenis = new Lenis({
 // Lenis permanece parado mientras se muestra el loader.
 lenis.stop();
 
+// Evitar recuperar una posición de scroll anterior.
+history.scrollRestoration = "manual";
+
+window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant"
+});
+
 
 /* MODO CLARO Y OSCURO */
 
@@ -114,6 +123,9 @@ const apadrinamiento = $("#apadrinamiento");
 const apadrinamientoContenido = $(".apadrinamiento-contenido");
 const apadrinamientoTrack = $(".apadrinamiento-track");
 
+
+let timelineGaleria = null;
+
 if (
     galeria.length &&
     galeriaScroll.length &&
@@ -129,6 +141,7 @@ if (
 
     // Calcular la distancia del desplazamiento horizontal.
     function calcularDistanciaCarrusel() {
+
         const track = apadrinamientoTrack[0];
 
         return Math.max(
@@ -241,7 +254,8 @@ if (
         autoAlpha: 1,
         ease: "none",
         duration: 0.3
-    }, 1.15);
+    }, "apadrinamiento");
+
 
     // Desplazamiento horizontal del carrusel.
     timelineGaleria.to(apadrinamientoTrack[0], {
@@ -249,9 +263,38 @@ if (
         ease: "none",
         duration: () => Math.max(
             1,
-            calcularDistanciaCarrusel() / 350
+            calcularDistanciaCarrusel() / 250
         )
     }, 1.5);
+
+
+    /* =========================================
+       IR DIRECTAMENTE A SPONSOR
+    ========================================= */
+
+    window.irAApadrinamiento = function () {
+
+        const trigger = timelineGaleria.scrollTrigger;
+
+        if (!trigger) return;
+
+        // Obtener el punto de aparición del contenido
+        const progreso = timelineGaleria.labels.apadrinamiento;
+
+        const progresoTotal = progreso / timelineGaleria.duration();
+
+        // Calcular la posición real de scroll
+        const posicionDestino = trigger.start +
+            (trigger.end - trigger.start) * progresoTotal;
+
+        // Desplazarse hasta el apadrinamiento
+        lenis.scrollTo(posicionDestino, {
+            duration:  2.5,
+            force: true
+        });
+
+    };
+
 }
 
 

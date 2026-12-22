@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -11,24 +10,24 @@
     <!-- FAVICON -->
     <link href="" rel="icon" type="image/x-icon">
 
-    <!-- LIBRERÍAS CSS -->
+    <!-- CSS LIBRARIES -->
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" rel="stylesheet">
 
-    <!-- CSS PROPIO -->
+    <!-- CUSTOM CSS -->
     <link href="css/styles.css" rel="stylesheet">
 
     <!-- TAILWIND CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- VARIABLES Y TEMA -->
+    <!-- VARIABLES AND THEME -->
     <style type="text/tailwindcss">
 
         @custom-variant dark (&:where(.dark, .dark *));
 
         @theme static {
 
-            /* COLORES */
+            /* COLORS */
             --color-azulclaro: #C8D2DC;
             --color-azuloscuro: #54749A;
             --color-blanco: #E2DCD7;
@@ -38,7 +37,7 @@
             --color-hovernegro: #1C1C1C;
             --color-hoverblanco: #E2DCD7;
 
-            /* FUENTES */
+            /* FONTS */
             --font-mona: "Mona Sans", sans-serif;
             --font-labrada: "Labrada", serif;
         }
@@ -48,85 +47,184 @@
 </head>
 
 
-<body class="">
+<body class="m-0 w-full overflow-x-hidden bg-azulclaro font-mona">
 
-  
 
-<!-- ====================================== -->
-    <!-- FOOTER -->
-    <!-- ====================================== -->
+    <!-- =====================================
+       NAVIGATION
+    ====================================== -->
+
+    <header class="absolute inset-x-0 top-0 z-50 font-mona text-negro">
+
+        <div class="flex items-center justify-between px-6 py-4 md:px-8 xl:px-[5%]">
+
+            <a href="index.html"
+                class="enlace-nav enlace-logo absolute left-1/2 z-10 -translate-x-1/2 md:hidden"
+                aria-label="Home">
+                <span class="block h-12 w-10 border border-azuloscuro"></span>
+            </a>
+
+            <button
+                id="boton-menu"
+                type="button"
+                class="group enlace-nav relative z-10 ml-auto md:hidden"
+                aria-expanded="false"
+                aria-controls="menu"
+                aria-label="Open or close menu"
+            >
+                <i data-feather="menu" class="group-aria-expanded:hidden"></i>
+                <i data-feather="x" class="hidden group-aria-expanded:block"></i>
+            </button>
+
+            <nav
+                id="menu"
+                aria-label="Main navigation"
+                data-abierto="false"
+                class="invisible fixed inset-0 translate-x-full grid grid-cols-2 grid-rows-[auto_1fr] gap-y-6 bg-azulclaro px-6 pt-24 pb-10 transition-[translate,visibility] duration-500 ease-out motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:translate-x-0 md:visible md:static md:flex md:flex-1 md:translate-x-0 md:items-center md:justify-between md:gap-6 md:bg-transparent md:p-0 md:transition-none"
+            >
+
+                <button type="button"
+                    class="btn-claro enlace-nav col-start-1 row-start-1 justify-self-start"
+                    aria-label="Light mode"
+                    aria-pressed="true">
+                    <i data-feather="sun"></i>
+                </button>
+
+                <ul class="col-span-2 row-start-2 flex flex-col justify-evenly text-3xl uppercase text-detalleoscuro md:flex-1 md:flex-row md:items-start md:justify-center md:gap-6 md:text-sm md:lowercase md:text-negro lg:gap-10 lg:text-base xl:gap-14 xl:text-lg">
+
+                    <li class="pl-8 md:hidden">
+                        <a href="index.html" class="enlace-nav enlace-texto">Home</a>
+                    </li>
+
+                    <li class="self-end pr-2 md:self-auto md:pr-0">
+                        <a href="#aboutus" class="enlace-nav enlace-texto">About us</a>
+                    </li>
+
+                    <li class="md:translate-y-3 md:text-center lg:translate-y-4">
+                        <a href="#galeria" class="enlace-nav enlace-texto">Seals</a>
+                    </li>
+
+                    <li class="hidden md:block md:translate-y-6 lg:translate-y-8">
+                        <a href="index.html" class="enlace-nav enlace-logo" aria-label="Home">
+                            <span class="block h-12 w-10 border border-azuloscuro"></span>
+                        </a>
+                    </li>
+
+                    <li class="self-end pr-12 md:translate-y-3 md:self-auto md:pr-0 lg:translate-y-4">
+                        <a href="#apadrinamiento" class="enlace-nav enlace-texto">Sponsor</a>
+                    </li>
+
+                    <li class="pl-8 md:pl-0">
+                        <a href="#info" class="enlace-nav enlace-texto">Info</a>
+                    </li>
+
+                </ul>
+
+                <button type="button"
+                    class="btn-oscuro enlace-nav col-start-2 row-start-1 justify-self-end"
+                    aria-label="Dark mode"
+                    aria-pressed="false">
+                    <i data-feather="moon"></i>
+                </button>
+
+            </nav>
+        </div>
+
+    </header>
+
+
+
+
+    <!-- ======================================
+         FOOTER
+    ====================================== -->
 
     <footer class="flex min-h-dvh flex-col justify-between gap-8 bg-blanco px-6 py-8 font-mona text-azuloscuro md:px-[5%] md:py-10">
 
-  <p class="text-2x1 uppercase leading-snug text-detalleoscuro md:text-3x1">
-    Bienvenido a<br class="md:hidden">
-    nuestro<br class="md:hidden">
-    refugio<br>
-    bla bla bla
-  </p>
+        <p class="text-2xl titulo-animado leading-snug text-detalleoscuro md:text-3xl">
+            Welcome to<br class="md:hidden">
+            our<br class="md:hidden">
+            sanctuary<br>
+        </p>
 
-  <div class="grid grid-cols-1 gap-10 md:grid-cols-[12rem_14rem_minmax(0,32rem)] md:gap-x-24 md:px-5">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-[12rem_14rem_minmax(0,32rem)] md:gap-x-24 md:px-5">
 
-    <nav aria-label="Índice">
-      <h2 class="mb-5 text-base uppercase md:text-lg">Índice</h2>
-      <ul class="space-y-0.5 whitespace-nowrap text-base uppercase md:text-lg">
-        <li><a href="aboutus.html" class="transition-colors hover:text-hovernegro">About us</a></li>
-        <li><a href="#" class="transition-colors hover:text-hovernegro">Animales</a></li>
-        <li><a href="#" class="transition-colors hover:text-hovernegro">Info</a></li>
-      </ul>
-    </nav>
+            <nav aria-label="Contents">
+                <h2 class="mb-5 text-base md:text-lg titulo-animado">Contents</h2>
 
-    <div>
-      <h2 class="mb-5 text-base uppercase md:text-lg">Contact</h2>
-      <ul class="space-y-0.5 whitespace-nowrap text-base uppercase md:text-lg">
-        <li class="flex items-center gap-3">
-          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-          <a href="mailto:" class="transition-colors hover:text-hovernegro">Email</a>
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-          <a href="tel:" class="transition-colors hover:text-hovernegro">Number</a>
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-          <a href="#" class="transition-colors hover:text-hovernegro">Socials</a>
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
-          <a href="#" class="transition-colors hover:text-hovernegro">Whatever</a>
-        </li>
-      </ul>
-    </div>
+                <ul class="space-y-0.5 whitespace-nowrap text-base md:text-lg">
+                    <li>
+                        <a href="aboutus.html" class="transition-colors hover:text-hovernegro">About us</a>
+                    </li>
+                    <li>
+                        <a href="#" class="transition-colors hover:text-hovernegro">Animals</a>
+                    </li>
+                    <li>
+                        <a href="#" class="transition-colors hover:text-hovernegro">Info</a>
+                    </li>
+                </ul>
+            </nav>
 
-    <div>
-      <label for="footer-email" class="mb-4 block text-base uppercase md:text-lg">
-        Suscríbete o ns
-      </label>
-      <input
-        id="footer-email"
-        type="email"
-        autocomplete="email"
-        class="h-16 w-full bg-azulclaro px-4 text-negro outline-none focus-visible:ring-2 focus-visible:ring-azuloscuro"
-      >
-    </div>
+            <div>
+                <h2 class="mb-5 text-base md:text-lg titulo-animado">Contact</h2>
 
-  </div>
+                <ul class="space-y-0.5 whitespace-nowrap text-base md:text-lg">
 
-  <div>
-    <p class="text-[13vw] uppercase leading-[0.95] text-detalleoscuro md:whitespace-nowrap md:text-[7.5vw] md:leading-none">
-      Meet our Animals
-    </p>
-    <small class="mt-4 block text-sm uppercase md:text-base">
-      Copyright
-    </small>
-  </div>
+                    <li class="flex items-center gap-3">
+                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+                        <a href="mailto:" class="transition-colors hover:text-hovernegro">Email</a>
+                    </li>
 
-</footer>
+                    <li class="flex items-center gap-3">
+                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+                        <a href="tel:" class="transition-colors hover:text-hovernegro">Number</a>
+                    </li>
+
+                    <li class="flex items-center gap-3">
+                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+                        <a href="#" class="transition-colors hover:text-hovernegro">Socials</a>
+                    </li>
+
+                    <li class="flex items-center gap-3">
+                        <span class="size-2.5 shrink-0 rounded-full bg-azuloscuro"></span>
+                        <a href="#" class="transition-colors hover:text-hovernegro">Write us a message</a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div>
+                <label for="footer-email" class="mb-4 block text-base  md:text-lg titulo-animado">
+                    Subscribe
+                </label>
+
+                <input
+                    placeholder="Your email"
+                    id="footer-email"
+                    type="email"
+                    autocomplete="email"
+                    class="h-16 w-full bg-azulclaro px-4 text-negro outline-none focus-visible:ring-2 focus-visible:ring-azuloscuro"
+                >
+            </div>
+
+        </div>
+
+        <div>
+            <p class="text-[13vw] uppercase leading-[0.95] text-detalleoscuro md:whitespace-nowrap md:text-[7.5vw] md:leading-none titulo-animado">
+                Seal & Stories
+            </p>
+
+            <small class="mt-4 block text-sm  md:text-base titulo-animado">
+                Copyright © 2018-2026 Seal & Stories. All rights reserved.
+            </small>
+        </div>
+
+    </footer>
 
 
-    <!-- ====================================== -->
-    <!-- SCRIPTS -->
-    <!-- ====================================== -->
+    <!-- ======================================
+         SCRIPTS
+    ====================================== -->
 
     <!-- JQUERY -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -146,13 +244,14 @@
 
     <!-- GSAP -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
 
-    <!-- Lenis: smooth scroll -->
-<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+    <!-- LENIS: SMOOTH SCROLL -->
+    <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 
-    <!-- JAVASCRIPT PROPIO -->
+    <!-- CUSTOM JAVASCRIPT -->
     <script src="js/carga.js"></script>
-     <script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

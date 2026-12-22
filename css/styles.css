@@ -1,5 +1,6 @@
 
 @layer theme, base, components, utilities;
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 html.dark {
@@ -33,6 +34,11 @@ body {
 body {
     overflow-x: hidden;
 }
+
+
+/* =========================================
+   4. LOADER
+========================================= */
 
 #loader {
     transform: translate3d(0, 0, 0);

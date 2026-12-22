@@ -1,6 +1,20 @@
-getComputedStyle(document.documentElement).getPropertyValue('--color-blanco')
 
-// pantalla de carga 
+/* =========================================
+   POSICIÓN INICIAL DE LA PÁGINA
+========================================= */
+
+// Evitar que el navegador restaure el último scroll visitado.
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+// Forzar el inicio antes de inicializar el loader.
+window.scrollTo(0, 0);
+
+// Bloquear el scroll mientras se muestra el loader.
+document.documentElement.style.overflow = "hidden";
+document.body.style.overflow = "hidden";
+
 
 /* =========================================
    ELEMENTOS
@@ -11,6 +25,11 @@ const canvas = document.querySelector("#waterCanvas");
 const percentageText = document.querySelector("#percentage");
 const loaderInfo = document.querySelector("#loaderInfo");
 const waterFallback = document.querySelector("#waterFallback");
+
+if (!loader || !canvas || !percentageText || !loaderInfo || !waterFallback) {
+  console.error("No se han encontrado todos los elementos del loader.");
+  throw new Error("No se puede iniciar el loader.");
+}
 
 let gl = canvas.getContext("webgl", {
   alpha: false,
@@ -547,9 +566,6 @@ function addRipple(clientX, clientY, strength = 1) {
   const index = rippleIndex % MAX_RIPPLES;
   const offset = index * 4;
 
-  // Coordenadas normalizadas.
-  // WebGL tiene el origen abajo a la izquierda.
-
   rippleData[offset] = clientX / window.innerWidth;
 
   rippleData[offset + 1] =
@@ -564,8 +580,6 @@ function addRipple(clientX, clientY, strength = 1) {
 
 
 window.addEventListener("pointermove", (event) => {
-
-  // No generar ondas cuando el loader ya se ha retirado.
 
   if (curtainFinished || reopening) return;
 
@@ -590,8 +604,6 @@ window.addEventListener("pointermove", (event) => {
   const distance = Math.sqrt(dx * dx + dy * dy);
 
   const elapsed = performance.now() - lastRippleTime;
-
-  // Crear ondas según la distancia recorrida.
 
   if (distance > 22 || elapsed > 90) {
 
@@ -762,12 +774,24 @@ function finishCurtain() {
   loader.style.transform =
     "translate3d(0, -100%, 0)";
 
-  document.body.style.overflow = "auto";
-  document.documentElement.style.overflow = "auto";
-
+  // Asegurar que la página empieza desde el principio.
   window.scrollTo(0, 0);
 
-  lenis.start();
+  // Sincronizar también la posición interna de Lenis.
+  if (typeof lenis !== "undefined") {
+    lenis.scrollTo(0, {
+      immediate: true,
+      force: true
+    });
+  }
+
+  document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
+
+  // Iniciar Lenis después de fijar la posición.
+  if (typeof lenis !== "undefined") {
+    lenis.start();
+  }
 }
 
 
@@ -783,11 +807,11 @@ function reopenLoader() {
   curtainFinished = false;
 
   // Detener Lenis antes de bloquear el scroll.
-
-  lenis.stop();
+  if (typeof lenis !== "undefined") {
+    lenis.stop();
+  }
 
   // Recuperar el loader.
-
   loader.style.display = "block";
 
   liftCurrent = 1;
@@ -802,7 +826,6 @@ function reopenLoader() {
   loaderInfo.style.opacity = "0";
 
   // Animar el agua hacia abajo.
-
   requestAnimationFrame(() => {
     liftTarget = 0;
   });
@@ -831,8 +854,6 @@ function finishReopening() {
 
 function handleWheel(event) {
 
-  // Loader todavía abierto.
-
   if (!curtainFinished) {
 
     event.preventDefault();
@@ -840,7 +861,6 @@ function handleWheel(event) {
     if (!loadingComplete || reopening) return;
 
     // Bajar: levantar persiana.
-
     if (event.deltaY > 0) {
 
       liftTarget = Math.min(
@@ -851,7 +871,6 @@ function handleWheel(event) {
     }
 
     // Subir: volver a cubrir.
-
     if (event.deltaY < 0) {
 
       liftTarget = Math.max(
@@ -1011,6 +1030,9 @@ window.addEventListener("keydown", (event) => {
 /* =========================================
    INICIAR
 ========================================= */
+
+// Reafirmar la posición inicial antes de iniciar las animaciones.
+window.scrollTo(0, 0);
 
 const webglReady = initWebGL();
 
