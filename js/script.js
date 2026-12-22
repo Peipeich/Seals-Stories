@@ -16,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
    2. LENIS — SMOOTH SCROLL
 ========================================= */
 
+// Crear una única instancia de Lenis.
 const lenis = new Lenis({
     autoRaf: true,
     smoothWheel: true,
@@ -23,13 +24,16 @@ const lenis = new Lenis({
     wheelMultiplier: 1
 });
 
-// Una única conexión entre Lenis y ScrollTrigger.
+// Hacer Lenis accesible desde otros scripts.
+window.lenis = lenis;
+
+// Sincronizar Lenis con ScrollTrigger.
 lenis.on("scroll", ScrollTrigger.update);
 
-// Limpiar memoria de scroll anterior.
+// Evitar recuperar posiciones anteriores.
 ScrollTrigger.clearScrollMemory("manual");
 
-// Detener el scroll mientras se muestra el loader.
+// Mantener Lenis parado durante el loader.
 lenis.stop();
 
 
@@ -68,8 +72,8 @@ window.addEventListener("pageshow", () => {
    4. FINALIZAR LOADER
 ========================================= */
 
-// Llama a esta función cuando termine la animación
-// de salida del loader.
+// Esta función puede llamarse desde el script del loader
+// cuando termine su animación de apertura.
 
 window.activarScrollDespuesDelLoader = function () {
 
@@ -93,6 +97,7 @@ const raiz = $("html");
 const botonClaro = $(".btn-claro");
 const botonOscuro = $(".btn-oscuro");
 
+// Actualizar estado visual de los botones.
 function actualizarTema() {
 
     const oscuro = raiz.hasClass("dark");
@@ -102,6 +107,7 @@ function actualizarTema() {
 
 }
 
+// Activar modo claro.
 botonClaro.on("click", function () {
 
     raiz.removeClass("dark");
@@ -112,6 +118,7 @@ botonClaro.on("click", function () {
 
 });
 
+// Activar modo oscuro.
 botonOscuro.on("click", function () {
 
     raiz.addClass("dark");
@@ -122,7 +129,7 @@ botonOscuro.on("click", function () {
 
 });
 
-// Recuperar el tema guardado.
+// Recuperar tema guardado.
 const temaGuardado = localStorage.getItem("tema");
 
 if (temaGuardado === "oscuro") {
@@ -141,6 +148,7 @@ actualizarTema();
 const menu = $("#menu");
 const botonMenu = $("#boton-menu");
 
+// Controlar el estado del menú.
 function alternarMenu(abrir) {
 
     if (!menu.length || !botonMenu.length) return;
@@ -167,7 +175,7 @@ botonMenu.on("click", function () {
 
 });
 
-// Cerrar menú con Escape.
+// Cerrar con Escape.
 $(document).on("keydown", function (e) {
 
     if (
@@ -211,47 +219,73 @@ if (galeriaElement) {
         "(max-width: 767px), (hover: none) and (pointer: coarse)"
     );
 
-    const galeriaItems = galeriaElement.querySelectorAll(
-        ".galeria-item"
-    );
+    const galeriaItems =
+        galeriaElement.querySelectorAll(".galeria-item");
 
+    let ultimoItemActivo = null;
+
+    // Cerrar todas las tarjetas.
     function cerrarTarjetasGaleria() {
 
         galeriaItems.forEach((item) => {
+
+            item.classList.remove("active");
             item.classList.remove("is-active");
+
         });
+
+        ultimoItemActivo = null;
 
     }
 
-    // Delegación de eventos para las tarjetas.
     galeriaElement.addEventListener("click", (e) => {
 
         const item = e.target.closest(".galeria-item");
 
-        // No hacer nada si no se ha tocado una tarjeta.
         if (!item || !galeriaEsMovil.matches) return;
 
-        const yaActiva = item.classList.contains("is-active");
+        const yaActiva =
+            item.classList.contains("is-active") &&
+            ultimoItemActivo === item;
 
-        // Primer toque: mostrar el texto.
+        // PRIMER TOQUE: mostrar información.
         if (!yaActiva) {
 
             e.preventDefault();
 
             cerrarTarjetasGaleria();
 
-            item.classList.add("is-active");
+            item.classList.add("active", "is-active");
+
+            ultimoItemActivo = item;
 
             return;
 
         }
 
-        // Segundo toque: permitir la navegación.
-        item.classList.remove("is-active");
+        // SEGUNDO TOQUE: navegar.
+        const href = item.getAttribute("href");
+
+        if (!href || !href.startsWith("#")) return;
+
+        const destino = document.querySelector(href);
+
+        if (destino) {
+
+            e.preventDefault();
+
+            cerrarTarjetasGaleria();
+
+            lenis.scrollTo(destino, {
+                offset: -20,
+                duration: 1
+            });
+
+        }
 
     });
 
-    // Tocar fuera de una tarjeta cierra el texto.
+    // Tocar fuera de las tarjetas cierra la selección.
     document.addEventListener("click", (e) => {
 
         if (!galeriaEsMovil.matches) return;
@@ -262,7 +296,7 @@ if (galeriaElement) {
 
     });
 
-    // Limpiar estados al cambiar entre móvil y escritorio.
+    // Limpiar estados al cambiar de dispositivo.
     galeriaEsMovil.addEventListener("change", () => {
         cerrarTarjetasGaleria();
     });
@@ -271,46 +305,44 @@ if (galeriaElement) {
 
 
 /* =========================================
-   8. GALERÍA Y APADRINAMIENTO
+   8. GALERÍA Y APADRINAMIENTO — GSAP
 ========================================= */
 
-const galeria = document.querySelector("#galeria");
-const galeriaScroll = document.querySelector(".galeria-scroll");
-const galeriaMarco = document.querySelector(".galeria-marco");
-const galeriaCollage = document.querySelector(".galeria-collage");
-const galeriaTitulo = document.querySelector(".galeria-titulo");
-const galeriaProtagonista = document.querySelector(".galeria-protagonista");
-const galeriaImagen = document.querySelector(".galeria-imagen-principal");
+const galeria = $("#galeria");
+const galeriaScroll = $(".galeria-scroll");
+const galeriaMarco = $(".galeria-marco");
+const galeriaCollage = $(".galeria-collage");
+const galeriaTitulo = $(".galeria-titulo");
+const galeriaProtagonista = $(".galeria-protagonista");
+const galeriaImagen = $(".galeria-imagen-principal");
 
-const apadrinamiento = document.querySelector("#apadrinamiento");
-const apadrinamientoContenido = document.querySelector(".apadrinamiento-contenido");
-const apadrinamientoTrack = document.querySelector(".apadrinamiento-track");
+const apadrinamiento = $("#apadrinamiento");
+const apadrinamientoContenido = $(".apadrinamiento-contenido");
+const apadrinamientoTrack = $(".apadrinamiento-track");
 
 let timelineGaleria = null;
 
+// Comprobar que existen todos los elementos necesarios.
 if (
-    galeria &&
-    galeriaScroll &&
-    galeriaMarco &&
-    galeriaCollage &&
-    galeriaTitulo &&
-    galeriaProtagonista &&
-    galeriaImagen &&
-    apadrinamiento &&
-    apadrinamientoContenido &&
-    apadrinamientoTrack
+    galeria.length &&
+    galeriaScroll.length &&
+    galeriaMarco.length &&
+    galeriaCollage.length &&
+    galeriaTitulo.length &&
+    galeriaProtagonista.length &&
+    galeriaImagen.length &&
+    apadrinamiento.length &&
+    apadrinamientoContenido.length &&
+    apadrinamientoTrack.length
 ) {
 
-    /* -----------------------------------------
-       CALCULAR RECORRIDO DEL CARRUSEL
-    ----------------------------------------- */
-
+    // Calcular recorrido horizontal del carrusel.
     function calcularDistanciaCarrusel() {
 
         return Math.max(
             0,
-            apadrinamientoTrack.scrollWidth -
-            apadrinamiento.clientWidth
+            apadrinamientoTrack[0].scrollWidth -
+            document.documentElement.clientWidth
         );
 
     }
@@ -320,23 +352,23 @@ if (
        ESTADO INICIAL
     ----------------------------------------- */
 
-    gsap.set(galeriaMarco, {
+    gsap.set(galeriaMarco[0], {
         width: "94vw",
         height: "86svh",
         borderRadius: "1rem"
     });
 
-    gsap.set(galeriaCollage, {
+    gsap.set(galeriaCollage[0], {
         autoAlpha: 1,
         scale: 1
     });
 
-    gsap.set(galeriaTitulo, {
+    gsap.set(galeriaTitulo[0], {
         autoAlpha: 0,
         y: 60
     });
 
-    gsap.set(galeriaProtagonista, {
+    gsap.set(galeriaProtagonista[0], {
         left: "50%",
         top: "50%",
         width: "18vw",
@@ -346,15 +378,15 @@ if (
         autoAlpha: 1
     });
 
-    gsap.set(galeriaImagen, {
+    gsap.set(galeriaImagen[0], {
         scale: 1
     });
 
-    gsap.set(apadrinamientoContenido, {
+    gsap.set(apadrinamientoContenido[0], {
         autoAlpha: 0
     });
 
-    gsap.set(apadrinamientoTrack, {
+    gsap.set(apadrinamientoTrack[0], {
         x: 0
     });
 
@@ -367,19 +399,17 @@ if (
 
         scrollTrigger: {
 
-            trigger: galeria,
+            trigger: galeria[0],
 
             start: "top top",
 
-            end: () => {
-                return "+=" + (
-                    1800 + calcularDistanciaCarrusel()
-                );
-            },
+            end: () => "+=" + (
+                1500 + calcularDistanciaCarrusel()
+            ),
 
             scrub: 1,
 
-            pin: galeriaScroll,
+            pin: galeriaScroll[0],
 
             pinSpacing: true,
 
@@ -393,10 +423,10 @@ if (
 
 
     /* -----------------------------------------
-       1. EXPANSIÓN DE LA IMAGEN
+       1. LA IMAGEN CRECE
     ----------------------------------------- */
 
-    timelineGaleria.to(galeriaMarco, {
+    timelineGaleria.to(galeriaMarco[0], {
 
         width: "100vw",
         height: "100svh",
@@ -413,7 +443,7 @@ if (
        2. APARECE EL TÍTULO
     ----------------------------------------- */
 
-    timelineGaleria.to(galeriaTitulo, {
+    timelineGaleria.to(galeriaTitulo[0], {
 
         autoAlpha: 1,
         y: 0,
@@ -429,7 +459,7 @@ if (
        3. DESAPARECE EL COLLAGE
     ----------------------------------------- */
 
-    timelineGaleria.to(galeriaCollage, {
+    timelineGaleria.to(galeriaCollage[0], {
 
         autoAlpha: 0,
         scale: 1.05,
@@ -445,7 +475,7 @@ if (
        4. DESAPARECE EL TÍTULO
     ----------------------------------------- */
 
-    timelineGaleria.to(galeriaTitulo, {
+    timelineGaleria.to(galeriaTitulo[0], {
 
         autoAlpha: 0,
         y: -30,
@@ -462,7 +492,7 @@ if (
        OCUPA TODA LA PANTALLA
     ----------------------------------------- */
 
-    timelineGaleria.to(galeriaProtagonista, {
+    timelineGaleria.to(galeriaProtagonista[0], {
 
         left: "0%",
         top: "0%",
@@ -481,14 +511,12 @@ if (
 
 
     /* =========================================
-       APADRINAMIENTO
+       6. APADRINAMIENTO
     ========================================= */
 
-    // Punto de aparición del contenido.
-    timelineGaleria.addLabel("apadrinamiento", 3);
+    timelineGaleria.addLabel("apadrinamiento", 1.15);
 
-    // Aparece el contenido.
-    timelineGaleria.to(apadrinamientoContenido, {
+    timelineGaleria.to(apadrinamientoContenido[0], {
 
         autoAlpha: 1,
 
@@ -498,16 +526,24 @@ if (
 
     }, "apadrinamiento");
 
-    // Desplazamiento horizontal del carrusel.
-    timelineGaleria.to(apadrinamientoTrack, {
+
+    /* -----------------------------------------
+       7. DESPLAZAMIENTO HORIZONTAL
+       DEL CARRUSEL
+    ----------------------------------------- */
+
+    timelineGaleria.to(apadrinamientoTrack[0], {
 
         x: () => -calcularDistanciaCarrusel(),
 
         ease: "none",
 
-        duration: 2
+        duration: () => Math.max(
+            1,
+            calcularDistanciaCarrusel() / 250
+        )
 
-    }, "apadrinamiento+=0.3");
+    }, 1.5);
 
 
     /* =========================================
@@ -516,27 +552,48 @@ if (
 
     window.irAApadrinamiento = function () {
 
+        if (!timelineGaleria) return;
+
         const trigger = timelineGaleria.scrollTrigger;
 
         if (!trigger) return;
 
+        // Punto de aparición del contenido.
         const progreso =
             timelineGaleria.labels.apadrinamiento;
 
         const progresoTotal =
             progreso / timelineGaleria.duration();
 
+        // Posición real del scroll.
         const posicionDestino =
             trigger.start +
             (trigger.end - trigger.start) * progresoTotal;
 
+        // Desplazamiento hasta apadrinamiento.
         lenis.scrollTo(posicionDestino, {
 
-            duration: 2.5,
+            duration: 2,
 
             force: true
 
         });
+
+    };
+
+} else {
+
+    // Evitar errores si falta alguna sección.
+    window.irAApadrinamiento = function () {
+
+        const destino = document.querySelector("#apadrinamiento");
+
+        if (destino) {
+            lenis.scrollTo(destino, {
+                offset: -20,
+                duration: 1.2
+            });
+        }
 
     };
 
@@ -553,7 +610,6 @@ document.querySelectorAll('#menu a[href^="#"]').forEach((link) => {
 
         const targetId = this.getAttribute("href");
 
-        // Ignorar enlaces vacíos.
         if (!targetId || targetId === "#") return;
 
         const target = document.querySelector(targetId);
@@ -562,10 +618,10 @@ document.querySelectorAll('#menu a[href^="#"]').forEach((link) => {
 
         e.preventDefault();
 
-        // Cerrar el menú móvil.
+        // Cerrar menú.
         alternarMenu(false);
 
-        // Apadrinamiento: ir al punto de la animación.
+        // Apadrinamiento: reproducir la animación.
         if (targetId === "#apadrinamiento") {
 
             if (typeof window.irAApadrinamiento === "function") {
@@ -579,7 +635,7 @@ document.querySelectorAll('#menu a[href^="#"]').forEach((link) => {
         // Resto de secciones.
         lenis.scrollTo(target, {
 
-            offset: 0,
+            offset: -20,
 
             duration: 1.2
 
@@ -629,8 +685,9 @@ if (titulosAnimados.length) {
 
 }
 
+
 /* =========================================
-   13. ACTUALIZAR SCROLLTRIGGER
+   11. ACTUALIZAR MEDIDAS Y SCROLLTRIGGER
 ========================================= */
 
 // Refrescar al terminar de cargar los recursos.
@@ -654,4 +711,3 @@ window.addEventListener("resize", () => {
     });
 
 });
-

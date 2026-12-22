@@ -9,8 +9,18 @@
 
 
 /* =========================================
-   2. VARIABLES — MODO OSCURO
+   2. MODO OSCURO
 ========================================= */
+
+/* COLORES */
+/*
+--color-beige: #E2DCD7;
+--color-blue: #C8D2DC;
+--color-darkblue: #54749A;
+--color-pink: #E8D4D3;
+--color-brown: #5C4747;
+--color-black: #1C1C1C;
+*/
 
 html.dark {
     --color-azulclaro: #54749A;
@@ -44,16 +54,16 @@ html,
 body {
     width: 100%;
     max-width: 100%;
-    min-height: 100%;
     margin: 0;
-    overflow-x: clip;
+    min-height: 100%;
 }
 
 body {
     position: relative;
+    overflow-x: hidden;
 }
 
-/* Tipografía de títulos */
+/* Tipografía */
 
 h1,
 h2,
@@ -111,6 +121,8 @@ h6,
 
 @layer components {
 
+    /* Enlaces */
+
     .enlace-nav:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 4px;
@@ -132,6 +144,9 @@ h6,
     .enlace-logo:hover {
         opacity: 0.6;
     }
+
+
+    /* Botones de tema */
 
     .btn-claro,
     .btn-oscuro {
@@ -168,6 +183,7 @@ h6,
             transparent
         );
     }
+
 }
 
 
@@ -189,66 +205,69 @@ h6,
     display: block;
 }
 
-/* Overlay de las tarjetas */
 
-.galeria-overlay {
-    opacity: 0;
-    visibility: hidden;
+/* Tarjetas */
 
-    transition:
-        opacity 0.35s ease,
-        visibility 0.35s ease;
+#galeria .galeria-item {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Escritorio: mostrar texto al pasar el ratón */
+
+/* Overlay */
+
+#galeria .galeria-item .galeria-overlay {
+    opacity: 0;
+}
+
+
+/* Hover en ordenador */
 
 @media (hover: hover) and (pointer: fine) {
 
-    .galeria-item:hover .galeria-overlay {
+    #galeria .galeria-item:hover .galeria-overlay {
         opacity: 1;
-        visibility: visible;
     }
 
 }
 
-/* Móvil: interacción táctil */
+
+/* Interacción táctil */
+
+@media (hover: none) {
+
+    #galeria .galeria-item.active .galeria-overlay,
+    #galeria .galeria-item.is-active .galeria-overlay {
+        opacity: 1;
+    }
+
+}
+
+
+/* Comportamiento táctil mejorado */
 
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
 
-    .galeria-item {
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Neutralizar los efectos hover */
-
-    .galeria-item:hover {
+    #galeria .galeria-item:hover {
         transform: none;
-        z-index: auto;
         box-shadow: none;
     }
 
-    .galeria-item .galeria-overlay {
-        opacity: 0;
-        visibility: hidden;
-    }
-
-    /* Tarjeta seleccionada */
-
-    .galeria-item.is-active {
-        transform: scale(1.12) !important;
+    #galeria .galeria-item.active,
+    #galeria .galeria-item.is-active {
         z-index: 999 !important;
-
+        transform: scale(1.08);
         box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
     }
 
-    /* Mostrar texto de la tarjeta seleccionada */
-
-    .galeria-item.is-active .galeria-overlay {
-        opacity: 1;
-        visibility: visible;
+    #galeria .galeria-item.active .galeria-overlay,
+    #galeria .galeria-item.is-active .galeria-overlay {
+        opacity: 1 !important;
+        visibility: visible !important;
     }
 
 }
+
 
 /* Tamaño de tarjetas en móvil */
 
@@ -311,6 +330,7 @@ h6,
     box-sizing: border-box;
 }
 
+
 /* Carrusel horizontal */
 
 .apadrinamiento-track {
@@ -352,18 +372,15 @@ h6,
    10. MISSION, VISION & VALUES
 ========================================= */
 
-/* Sección */
-
 .mvv-section {
     position: relative;
-
     width: 100%;
     height: auto;
-
     overflow: clip;
 }
 
-/* Escenario fijado */
+
+/* Escenario */
 
 .mvv-stage {
     position: relative;
@@ -376,6 +393,7 @@ h6,
 
     background: var(--color-negro);
 }
+
 
 /* Imagen de fondo */
 
@@ -390,6 +408,7 @@ h6,
     background-repeat: no-repeat;
 }
 
+
 /* Oscurecimiento */
 
 .mvv-overlay {
@@ -399,6 +418,7 @@ h6,
 
     background: rgba(0, 0, 0, 0.48);
 }
+
 
 /* Paneles */
 
@@ -419,6 +439,7 @@ h6,
     will-change: transform;
 }
 
+
 /* Introducción */
 
 .mvv-panel-content {
@@ -433,6 +454,7 @@ h6,
     color: var(--color-hoverblanco);
     text-align: center;
 }
+
 
 /* Tarjetas */
 
@@ -453,6 +475,7 @@ h6,
     border-radius: 1rem;
 }
 
+
 /* Etiqueta */
 
 .mvv-label {
@@ -464,6 +487,7 @@ h6,
     text-transform: uppercase;
 }
 
+
 /* Título */
 
 .mvv-card h2 {
@@ -472,6 +496,7 @@ h6,
     font-size: clamp(3rem, 7vw, 5rem);
     line-height: 1;
 }
+
 
 /* Texto */
 
@@ -517,6 +542,7 @@ h6,
     margin-inline: auto;
 }
 
+
 /* Cabecera */
 
 .impact-header {
@@ -557,7 +583,8 @@ h6,
     line-height: 1.8;
 }
 
-/* Cuadrícula de estadísticas */
+
+/* Cuadrícula */
 
 .impact-grid {
     display: grid;
@@ -566,13 +593,15 @@ h6,
     gap: clamp(2rem, 5vw, 6rem);
 }
 
-/* Cada estadística */
+
+/* Estadísticas */
 
 .impact-item {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
+
 
 /* Números */
 
@@ -603,6 +632,7 @@ h6,
     line-height: 1;
 }
 
+
 /* Separador */
 
 .impact-line {
@@ -615,7 +645,8 @@ h6,
     opacity: 0.35;
 }
 
-/* Títulos de estadísticas */
+
+/* Títulos */
 
 .impact-title {
     margin: 0 0 0.8rem;
@@ -624,6 +655,7 @@ h6,
     font-weight: 400;
     letter-spacing: 0.08em;
 }
+
 
 /* Descripciones */
 
@@ -636,7 +668,8 @@ h6,
     line-height: 1.8;
 }
 
-/* Nota inferior */
+
+/* Nota */
 
 .impact-footnote {
     margin-top: clamp(3rem, 6vh, 5rem);
@@ -678,6 +711,7 @@ h6,
         transform: none;
         font-size: 1.125rem;
     }
+
 
     /* Galería */
 
@@ -722,6 +756,7 @@ h6,
     .mvv-card p {
         font-size: 0.95rem;
     }
+
 
     /* Our Impact */
 
@@ -769,6 +804,29 @@ h6,
 
     .impact-footnote {
         margin-top: 3rem;
+    }
+
+}
+
+
+/* =========================================
+   14. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enlace-texto,
+    .enlace-logo,
+    .btn-claro,
+    .btn-oscuro,
+    .enlace-footer,
+    #galeria .galeria-item .galeria-overlay {
+        transition: none;
+    }
+
+    .btn-claro:hover,
+    .btn-oscuro:hover {
+        transform: none;
     }
 
 }
